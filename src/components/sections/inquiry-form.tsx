@@ -1,0 +1,267 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { CircleCheck, Send, TriangleAlert } from "lucide-react";
+import { site } from "@/lib/site-data";
+
+type FieldName =
+  | "customerName"
+  | "phone"
+  | "email"
+  | "weddingDate"
+  | "eventType"
+  | "guests"
+  | "lunch"
+  | "additionalFood"
+  | "specialRequests";
+
+const fieldClass =
+  "mt-2 w-full rounded-xl border border-gold/25 bg-ivory px-4 py-3 text-sm text-ink placeholder:text-muted/60 transition focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none";
+
+const labelClass =
+  "block text-[11px] font-semibold tracking-wide text-forest uppercase";
+
+function buildWhatsAppMessage(values: Record<string, string>) {
+  return [
+    `Wedding Booking Inquiry — ${site.name}`,
+    "",
+    `Name: ${values.customerName || "—"}`,
+    `Phone: ${values.phone || "—"}`,
+    `Email: ${values.email || "—"}`,
+    `Wedding Date: ${values.weddingDate || "—"}`,
+    `Event Type: ${values.eventType || "—"}`,
+    `Number of Guests: ${values.guests || "—"}`,
+    `Lunch Requirements: ${values.lunch || "—"}`,
+    `Additional Items / Requests: ${values.additionalFood || "—"}`,
+    `Special Requests: ${values.specialRequests || "—"}`,
+  ].join("\n");
+}
+
+export function InquiryForm() {
+  const [status, setStatus] = useState<"idle" | "submitting" | "sent" | "error">(
+    "idle",
+  );
+  const [message, setMessage] = useState("");
+
+  // Optional future backend. When set, submissions are POSTed as JSON to this URL.
+  const endpoint = process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT;
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+
+    const values = Object.fromEntries(
+      new FormData(form).entries(),
+    ) as Record<FieldName, string>;
+
+    setStatus("submitting");
+    setMessage("");
+
+    if (!endpoint) {
+      // No backend configured — open a real, prefilled WhatsApp message.
+      const url = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(buildWhatsAppMessage(values))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+      setStatus("sent");
+      setMessage(
+        "Your inquiry has been prepared in WhatsApp. Please press Send in WhatsApp to complete your booking inquiry.",
+      );
+      return;
+    }
+
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      if (!response.ok) throw new Error("Request failed");
+      setStatus("sent");
+      setMessage(
+        "Thank you. Your booking inquiry has been received — the management will contact you shortly.",
+      );
+      form.reset();
+    } catch {
+      setStatus("error");
+      setMessage(
+        "We could not send your inquiry right now. Please call or message us on WhatsApp instead.",
+      );
+    }
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="rounded-[1.75rem] border border-gold/25 bg-ivory p-6 shadow-lux sm:p-9"
+      noValidate={false}
+    >
+      <div className="mb-7">
+        <span className="text-[10px] font-semibold tracking-[0.28em] text-gold-deep uppercase">
+          Booking inquiry
+        </span>
+        <h3 className="font-display mt-2 text-3xl font-semibold text-forest sm:text-4xl">
+          Tell us about your wedding
+        </h3>
+        <p className="mt-2 text-xs leading-6 text-muted">
+          Share a few details and we will help you check availability and plan
+          your celebration.
+        </p>
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="customerName" className={labelClass}>
+            Customer Name *
+          </label>
+          <input
+            id="customerName"
+            name="customerName"
+            type="text"
+            required
+            autoComplete="name"
+            placeholder="Your full name"
+            className={fieldClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="phone" className={labelClass}>
+            Phone Number *
+          </label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            required
+            autoComplete="tel"
+            placeholder="7845 37 4747"
+            className={fieldClass}
+          />
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="email" className={labelClass}>
+            Email Address
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            className={fieldClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="weddingDate" className={labelClass}>
+            Wedding Date *
+          </label>
+          <input
+            id="weddingDate"
+            name="weddingDate"
+            type="date"
+            required
+            className={fieldClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="eventType" className={labelClass}>
+            Event Type *
+          </label>
+          <select id="eventType" name="eventType" required defaultValue="" className={fieldClass}>
+            <option value="" disabled>
+              Select an event type
+            </option>
+            <option value="Wedding">Wedding</option>
+            <option value="Reception">Reception</option>
+            <option value="Other ceremony">Other traditional ceremony</option>
+          </select>
+        </div>
+        <div>
+          <label htmlFor="guests" className={labelClass}>
+            Number of Guests *
+          </label>
+          <input
+            id="guests"
+            name="guests"
+            type="number"
+            required
+            min={1}
+            max={10000}
+            placeholder="e.g. 300"
+            className={fieldClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="lunch" className={labelClass}>
+            Traditional Meals (Lunch) Requirements
+          </label>
+          <select id="lunch" name="lunch" defaultValue="" className={fieldClass}>
+            <option value="">Please select</option>
+            <option value="Included for 300 guests as per package">
+              Included for 300 guests as per package
+            </option>
+            <option value="Need additional items / arrangements">
+              Need additional items / arrangements
+            </option>
+            <option value="Need details from management">Need details from management</option>
+          </select>
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="additionalFood" className={labelClass}>
+            Additional Items / Special Requests
+          </label>
+          <textarea
+            id="additionalFood"
+            name="additionalFood"
+            rows={3}
+            placeholder="Any additional items or special arrangements needed from mandapam, or brought directly"
+            className={fieldClass}
+          />
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="specialRequests" className={labelClass}>
+            Special Requests
+          </label>
+          <textarea
+            id="specialRequests"
+            name="specialRequests"
+            rows={3}
+            placeholder="Anything else the management should know"
+            className={fieldClass}
+          />
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        disabled={status === "submitting"}
+        className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-4 text-sm font-semibold text-forest-deep transition duration-300 hover:-translate-y-0.5 hover:bg-gold-soft disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        <Send className="size-4" aria-hidden="true" />
+        Submit Booking Inquiry
+      </button>
+
+      <p className="mt-3 text-center text-[10px] leading-5 text-muted">
+        Required fields are marked with *. No payment is collected on this website.
+      </p>
+
+      {message ? (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`mt-5 flex items-start gap-3 rounded-xl border p-4 text-xs leading-6 ${
+            status === "error"
+              ? "border-maroon/30 bg-maroon/5 text-maroon"
+              : "border-gold/30 bg-gold/10 text-forest"
+          }`}
+        >
+          {status === "error" ? (
+            <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          ) : (
+            <CircleCheck className="mt-0.5 size-4 shrink-0 text-gold-deep" aria-hidden="true" />
+          )}
+          {message}
+        </div>
+      ) : null}
+    </form>
+  );
+}

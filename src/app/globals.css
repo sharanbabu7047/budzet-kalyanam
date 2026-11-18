@@ -1,26 +1,192 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: #fcf8f1;
+  --color-cream: #f6efe3;
+  --color-sand: #eadcc4;
+  --color-gold: #c39a3e;
+  --color-gold-soft: #e4c98d;
+  --color-gold-deep: #9a7423;
+  --color-maroon: #6f1d34;
+  --color-maroon-deep: #4c1124;
+  --color-forest: #12372e;
+  --color-forest-deep: #0a251f;
+  --color-ink: #2c211b;
+  --color-muted: #6d6057;
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+
+  --shadow-lux: 0 24px 70px -28px rgba(18, 55, 46, 0.35);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: #fff;
+}
+
+/* ---------- Reusable visual helpers ---------- */
+
+.font-display {
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(100deg, #a97d25 0%, #e3c483 45%, #b58d31 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-justify {
+  text-align: justify !important;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.bg-paper {
+  background-color: var(--color-ivory);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(195, 154, 62, 0.07), transparent 32%),
+    radial-gradient(circle at 88% 8%, rgba(111, 29, 52, 0.05), transparent 28%);
+}
+
+.bg-forest-texture {
+  background-color: var(--color-forest-deep);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(195, 154, 62, 0.12), transparent 34%),
+    radial-gradient(circle at 85% 85%, rgba(111, 29, 52, 0.32), transparent 42%);
+}
+
+.hairline-gold {
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+.ornament-border {
+  position: relative;
+}
+
+.ornament-border::before,
+.ornament-border::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  height: 3.5rem;
+  background: linear-gradient(180deg, transparent, var(--color-gold));
+  opacity: 0.55;
+}
+
+.ornament-border::before {
+  top: -3.5rem;
+}
+
+.ornament-border::after {
+  bottom: -3.5rem;
+  transform: rotate(180deg);
+}
+
+/* ---------- Reveal on scroll ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+
+/* ---------- Gallery ---------- */
+
+.gallery-item img {
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.07);
+}
+
+/* ---------- Accessibility ---------- */
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-float-slow,
+  .animate-pulse-soft {
+    animation: none;
+  }
+
+  .gallery-item img,
+  .gallery-item:hover img {
+    transition: none;
+    transform: none;
+  }
 }
