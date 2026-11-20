@@ -61,7 +61,7 @@ export function BookingGateway() {
       label: "Date Reservation Token",
       amount: "₹25,000",
       numeric: 25000,
-      note: "Lock and reserve your wedding date immediately",
+      note: "Lock and reserve your event date immediately",
     },
     half: {
       label: "50% Package Advance",
@@ -82,7 +82,7 @@ export function BookingGateway() {
     if (!selectedDate) return;
     const today = new Date().toISOString().split("T")[0];
     if (selectedDate < today) {
-      alert("Please select an upcoming wedding date.");
+      alert("Please select an upcoming event date.");
       return;
     }
     setCheckingDate(true);
@@ -119,28 +119,30 @@ export function BookingGateway() {
     if (!confirmedBookingId) return "";
     const tier = paymentTiers[paymentTier];
     const text = [
-      `*Wedding Booking Confirmation — ${site.name}*`,
+      `*Event Booking Confirmation — ${site.name}*`,
       `*Booking ID:* ${confirmedBookingId}`,
       `---------------------------------`,
       `*Customer:* ${customerName}`,
       `*Phone:* ${phone}`,
       `*Email:* ${email || "—"}`,
       `*Event Date:* ${formattedDate}`,
-      `*Event Timing:* 6:00 AM – 2:00 PM`,
+      `*Event Timing:* ${site.bookingTiming}`,
       `*Event Type:* ${eventType}`,
-      `*Guests Catered:* ${guests} Guests`,
+      `*Guests Catered:* ${guests} Members`,
       `---------------------------------`,
       `*Package Inclusions:*`,
-      `• Hall Rent & Current (Electricity)`,
+      `• Hall Rent & Electricity – 100 Units FREE`,
       `• Purohit & Pooja Items`,
-      `• Dol + Nadha Swaram & Channel Music`,
-      `• Traditional 12-Item Feast for 300 Guests`,
+      `• Melam + Nadhaswaram & Channel Music`,
+      `• Breakfast OR Lunch for 300 Members`,
+      `• One Room Each for Bride and Groom`,
       `---------------------------------`,
       `*Amount Paid (${tier.label}):* ${tier.amount}`,
       `*Payment Mode:* ${paymentMethod.toUpperCase()}`,
       transactionRef ? `*Ref / UTR No.:* ${transactionRef}` : "",
-      `*Refundable Security Deposit:* ${site.securityDeposit} (Payable before event)`,
+      `*Security Deposit:* ${site.securityDeposit} (Payable before event)`,
       `*GST:* ${site.gst} applicable`,
+      `*Policy:* ${site.cancellationPolicy}`,
       `---------------------------------`,
       `*Mandapam Address:* ${site.address}`,
       `*Contact:* ${site.phoneDisplay}`,
@@ -161,10 +163,10 @@ export function BookingGateway() {
             Online Booking &amp; Date Availability
           </span>
           <h2 className="font-display mt-4 text-3xl font-semibold tracking-tight text-forest sm:text-5xl">
-            Book Your Wedding at <span className="text-gold-deep">{site.shortName}</span>
+            Book Your Event at <span className="text-gold-deep">{site.shortName}</span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted text-justify sm:text-base">
-            Check date availability in real-time, review the complete ₹1,00,000 package inclusions, and reserve your auspicious wedding date securely online.
+            Check date availability in real-time, review the complete ₹1,00,000 package inclusions, and reserve your auspicious event date securely online.
           </p>
         </div>
 
@@ -178,7 +180,7 @@ export function BookingGateway() {
                   1
                 </span>
                 <h3 className="font-display text-xl font-semibold sm:text-2xl">
-                  Check Wedding Date Availability
+                  Check Event Date Availability
                 </h3>
               </div>
               <span className="text-[11px] font-semibold tracking-wider text-gold-soft uppercase">
@@ -189,12 +191,12 @@ export function BookingGateway() {
             <div className="p-6 sm:p-8">
               <form onSubmit={handleCheckDate} className="grid gap-6 md:grid-cols-[1fr_auto]">
                 <div>
-                  <label htmlFor="wedding-date" className="block text-xs font-semibold tracking-wide text-forest uppercase">
-                    Select Auspicious Wedding / Event Date *
+                  <label htmlFor="event-date" className="block text-xs font-semibold tracking-wide text-forest uppercase">
+                    Select Auspicious Event Date *
                   </label>
                   <div className="relative mt-2">
                     <input
-                      id="wedding-date"
+                      id="event-date"
                       type="date"
                       required
                       onFocus={(e) => {
@@ -365,6 +367,9 @@ export function BookingGateway() {
                     >
                       <option value="Wedding (Muhurtham)">Wedding (Muhurtham)</option>
                       <option value="Reception &amp; Wedding">Reception &amp; Wedding</option>
+                      <option value="Conference / Seminar">Conference / Seminar</option>
+                      <option value="Corporate Event / AGM">Corporate Event / AGM</option>
+                      <option value="Club Event / Gala">Club Event / Gala</option>
                       <option value="Engagement / Nichayathartham">Engagement / Nichayathartham</option>
                       <option value="Other Traditional Ceremony">Other Traditional Ceremony</option>
                     </select>
@@ -408,16 +413,16 @@ export function BookingGateway() {
                 {/* Package Inclusions Quick Bar */}
                 <div className="border-t border-gold/20 bg-cream/70 p-6">
                   <p className="text-xs font-bold text-forest uppercase">
-                    All-Inclusive ₹1,00,000 Wedding Package Includes:
+                    All-Inclusive ₹1,00,000 Event Package Includes:
                   </p>
                   <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                     {[
-                      "Hall Rent & Electricity Included",
+                      "Hall Rent & 100 Units Electricity FREE",
                       "Purohit & Sacred Pooja Items",
-                      "Dol + Nadha Swaram & Channel Music",
-                      "12-Item Traditional Feast for 300 Guests",
-                      "RO Drinking Water Provided",
-                      "Timings: 6:00 AM – 2:00 PM",
+                      "Melam + Nadhaswaram & Channel Music",
+                      "Breakfast OR Lunch for 300 Members",
+                      "One Room Each for Bride & Groom",
+                      `Timings: ${site.bookingTiming}`,
                     ].map((inc) => (
                       <div key={inc} className="flex items-center gap-2 text-xs text-forest/90">
                         <CheckCircle2 className="size-3.5 shrink-0 text-gold-deep" />
@@ -588,7 +593,7 @@ export function BookingGateway() {
                                 </span>
                               </div>
                               <p className="mt-1 text-[11px] text-muted">
-                                Merchant Name: Sri Seetha Ramar Thirumana Mandapam
+                                Merchant Name: {site.name}
                               </p>
                             </div>
 
@@ -705,7 +710,7 @@ export function BookingGateway() {
                           {paymentTiers[paymentTier].amount}
                         </p>
                         <p className="mt-1 text-xs text-ivory/75">
-                          {paymentTiers[paymentTier].label} · Remaining balance settled before wedding date
+                          {paymentTiers[paymentTier].label} · Remaining balance settled before event date
                         </p>
                       </div>
 
@@ -729,7 +734,7 @@ export function BookingGateway() {
                     </div>
 
                     <div className="mt-4 border-t border-gold/20 pt-3 text-[11px] leading-relaxed text-ivory/70 text-justify">
-                      Note: The ₹1,00,000 refundable security deposit is collected separately for security &amp; damage prevention, and refunded fully after the event if returned without issues. Applicable 18% GST is extra.
+                      Note: The ₹1,00,000 Security Deposit is collected separately for security &amp; damage prevention, and refunded as per policy if returned without issues. Applicable 18% GST is extra. Policy: {site.cancellationPolicy}
                     </div>
                   </div>
                 </div>
@@ -753,7 +758,7 @@ export function BookingGateway() {
                   {site.name}
                 </h3>
                 <p className="mt-1 text-xs text-ivory/75">
-                  Official Wedding Booking Receipt · Reference: <strong className="font-mono text-gold-soft">{confirmedBookingId}</strong>
+                  Official Event Booking Receipt · Reference: <strong className="font-mono text-gold-soft">{confirmedBookingId}</strong>
                 </p>
               </div>
 
@@ -767,9 +772,9 @@ export function BookingGateway() {
                     {email && <p className="text-xs text-muted">Email: {email}</p>}
                   </div>
                   <div className="sm:text-right">
-                    <span className="text-[10px] font-semibold tracking-wider text-muted uppercase">Confirmed Wedding Date</span>
+                    <span className="text-[10px] font-semibold tracking-wider text-muted uppercase">Confirmed Event Date</span>
                     <p className="mt-1 font-display text-xl font-bold text-forest">{formattedDate}</p>
-                    <p className="mt-1 text-xs font-semibold text-gold-deep">Event Timings: 6:00 AM to 2:00 PM</p>
+                    <p className="mt-1 text-xs font-semibold text-gold-deep">Event Timings: {site.bookingTiming}</p>
                   </div>
                 </div>
 
@@ -779,7 +784,7 @@ export function BookingGateway() {
                   <div className="mt-3 grid gap-2 sm:grid-cols-2 text-xs text-forest">
                     <div className="flex items-center gap-2">
                       <Check className="size-3.5 text-gold-deep" />
-                      <span>Complete Wedding Hall Rent &amp; Electricity</span>
+                      <span>Complete Hall Rent &amp; 100 Units Electricity FREE</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Check className="size-3.5 text-gold-deep" />
@@ -787,11 +792,19 @@ export function BookingGateway() {
                     </div>
                     <div className="flex items-center gap-2">
                       <Check className="size-3.5 text-gold-deep" />
-                      <span>Dol + Nadha Swaram &amp; Channel Music</span>
+                      <span>Melam + Nadhaswaram &amp; Channel Music</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Check className="size-3.5 text-gold-deep" />
-                      <span>12-Item Traditional Feast for 300 Guests</span>
+                      <span>Breakfast OR Lunch for 300 Members</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="size-3.5 text-gold-deep" />
+                      <span>One Room Each for Bride &amp; Groom</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="size-3.5 text-gold-deep" />
+                      <span>Cooking with RO Water &amp; Water Bottles</span>
                     </div>
                   </div>
                 </div>

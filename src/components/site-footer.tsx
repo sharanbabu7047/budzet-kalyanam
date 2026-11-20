@@ -14,14 +14,14 @@ export function SiteFooter() {
                 <Flower2 className="size-5" strokeWidth={1.4} aria-hidden="true" />
               </span>
               <div>
-                <p className="font-display text-xl font-semibold">{site.name}</p>
+                <p className="font-display text-lg font-semibold">{site.name}</p>
                 <p className="text-[9px] tracking-[0.28em] text-gold-soft uppercase">
                   Kalyana Mandapam
                 </p>
               </div>
             </div>
-            <p className="mt-5 max-w-sm text-xs leading-6 text-ivory/60">
-              {site.description} Complete wedding package for {site.packagePrice} with hall, rituals, music and food for 300 guests.
+            <p className="mt-5 max-w-sm text-xs leading-6 text-ivory/60 text-justify">
+              {site.description} Complete event package for {site.packagePrice} with hall rent, 100 units electricity free, purohit, pooja items, Melam + Nadhaswaram, channel music, bride &amp; groom rooms, and food for 300 members.
             </p>
             <div className="mt-6 space-y-2.5 text-xs">
               <a
@@ -48,7 +48,7 @@ export function SiteFooter() {
             <h3 className="text-[11px] font-semibold tracking-[0.25em] text-gold-soft uppercase">
               Quick Navigation
             </h3>
-            <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-1">
+            <ul className="mt-5 grid grid-cols-1 gap-2.5">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -66,32 +66,39 @@ export function SiteFooter() {
             <h3 className="text-[11px] font-semibold tracking-[0.25em] text-gold-soft uppercase">
               Package Information
             </h3>
-            <ul className="mt-5 space-y-3 text-xs text-ivory/65">
-              <li>Complete Wedding Package — {site.packagePrice}</li>
-              <li>Hall rent, rituals, music &amp; food included</li>
-              <li>Traditional meals for {site.guestCount} guests</li>
+            <ul className="mt-5 space-y-2.5 text-xs text-ivory/65">
+              <li>Complete Event Package — {site.packagePrice}</li>
+              <li>Hall rent &amp; 100 Units electricity free</li>
+              <li>Purohit, pooja items, Melam + Nadhaswaram</li>
+              <li>Breakfast OR Lunch for {site.guestCount} members</li>
+              <li>One room each for bride &amp; groom included</li>
               <li>Event timings — {site.bookingTiming}</li>
-              <li>Refundable deposit — {site.securityDeposit}</li>
+              <li>Security Deposit — {site.securityDeposit}</li>
               <li>GST — {site.gst}</li>
-              <li>Optional additional items — on request</li>
+              <li>Policy — {site.cancellationPolicy}</li>
             </ul>
           </div>
 
           <div>
             <h3 className="text-[11px] font-semibold tracking-[0.25em] text-gold-soft uppercase">
-              Plan Your Wedding
+              Plan Your Event
             </h3>
-            <p className="mt-5 text-xs leading-6 text-ivory/60">
+            <p className="mt-5 text-xs leading-6 text-ivory/60 text-justify">
               Share your date and requirements. We&apos;ll help you confirm
-              availability and plan a beautiful traditional celebration.
+              availability and plan a beautiful celebration or conference.
             </p>
-            <Link
-              href="/book"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-xs font-semibold text-forest-deep transition hover:bg-gold-soft"
-            >
-              Check Availability &amp; Book
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </Link>
+            <div className="mt-6 flex flex-col gap-3">
+              <Link
+                href="/book"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-xs font-semibold text-forest-deep transition hover:bg-gold-soft"
+              >
+                Check Availability &amp; Book
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </Link>
+              <p className="text-[10px] text-gold-soft/80 text-center">
+                {site.cancellationPolicy}
+              </p>
+            </div>
           </div>
         </div>
 
@@ -100,7 +107,7 @@ export function SiteFooter() {
             © {site.copyrightYear} {site.name}. All rights reserved.
           </p>
           <p className="text-[11px] text-ivory/45">
-            Traditional South Indian Wedding Venue
+            Traditional South Indian Event &amp; Convention Venue · Korattur, Chennai
           </p>
         </div>
       </div>

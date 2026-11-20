@@ -16,7 +16,7 @@ import { containerClass, goldButtonClass } from "@/lib/ui";
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "WeddingVenue",
+  "@type": "EventVenue",
   name: site.name,
   description: site.description,
   telephone: site.phoneDisplay,
@@ -46,7 +46,7 @@ export default function Home() {
       {/* 3. About the Mandapam */}
       <About />
 
-      {/* 4. Wedding Package Section */}
+      {/* 4. Event Package Section */}
       <WeddingPackage />
 
       {/* Landing Page Quick Discovery & Booking Action */}
@@ -55,13 +55,13 @@ export default function Home() {
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-gold-soft/30 bg-forest-deep/60 px-4 py-1.5 text-[10px] font-semibold tracking-[0.25em] text-gold-soft uppercase">
               <Sparkles className="size-3" aria-hidden="true" />
-              Explore More &amp; Plan Your Wedding
+              Explore More &amp; Plan Your Event
             </span>
             <h2 className="font-display mt-5 text-3xl font-semibold text-ivory sm:text-5xl">
               Everything you need for an unforgettable celebration.
             </h2>
             <p className="mt-4 text-sm leading-7 text-ivory/70 sm:text-base">
-              Discover our traditional banana-leaf lunch menu, transparent pricing details, hall photos, and convenient Korattur location.
+              Discover our traditional banana-leaf menus, transparent pricing details, hall photos, conference facilities, and convenient Korattur location.
             </p>
           </div>
 
@@ -77,7 +77,7 @@ export default function Home() {
                 Package &amp; Pricing
               </h3>
               <p className="mt-2 text-xs leading-5 text-ivory/60">
-                Complete ₹1,00,000 package inclusions, deposit policy &amp; GST details.
+                Complete ₹1,00,000 package inclusions, Security Deposit &amp; GST details.
               </p>
               <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-soft transition group-hover:translate-x-1">
                 View Package Details <ArrowRight className="size-3" />
@@ -92,13 +92,13 @@ export default function Home() {
                 <UtensilsCrossed className="size-5" />
               </div>
               <h3 className="font-display mt-5 text-xl font-semibold text-ivory">
-                Traditional Lunch Menu
+                Traditional Food Menus
               </h3>
               <p className="mt-2 text-xs leading-5 text-ivory/60">
-                12-item authentic banana-leaf wedding meal included for 300 guests.
+                Breakfast OR Lunch included for 300 members, Dinner &amp; ADD-ONS.
               </p>
               <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-soft transition group-hover:translate-x-1">
-                View Lunch Menu <ArrowRight className="size-3" />
+                View Food Menus <ArrowRight className="size-3" />
               </span>
             </Link>
 
@@ -113,7 +113,7 @@ export default function Home() {
                 Mandapam Gallery
               </h3>
               <p className="mt-2 text-xs leading-5 text-ivory/60">
-                Interiors, stage decoration, seating and traditional pooja spaces.
+                Stage setups, building exterior, chair seating and traditional spaces.
               </p>
               <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-soft transition group-hover:translate-x-1">
                 Explore Photos <ArrowRight className="size-3" />
@@ -131,7 +131,7 @@ export default function Home() {
                 Location &amp; Timings
               </h3>
               <p className="mt-2 text-xs leading-5 text-ivory/60">
-                Google Maps directions in Korattur and 6:00 AM – 2:00 PM event timings.
+                {site.locationDirections} Timings: {site.bookingTiming}.
               </p>
               <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-soft transition group-hover:translate-x-1">
                 Get Directions <ArrowRight className="size-3" />
@@ -142,7 +142,7 @@ export default function Home() {
           <div className="mt-12 flex flex-col items-center justify-between gap-5 rounded-2xl border border-gold/30 bg-maroon-deep/60 p-7 sm:flex-row sm:p-9">
             <div>
               <p className="font-display text-2xl font-semibold text-ivory sm:text-3xl">
-                Check Availability for Your Wedding Date
+                Check Availability for Your Event Date
               </p>
               <p className="mt-1 text-xs text-ivory/70 sm:text-sm">
                 Call {site.phoneDisplay} or submit an online booking inquiry.

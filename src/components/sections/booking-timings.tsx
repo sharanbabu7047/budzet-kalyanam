@@ -31,9 +31,7 @@ export function BookingTimings() {
                     {site.bookingTiming}
                   </p>
                   <p className="mt-4 max-w-xl text-sm leading-7 text-ivory/70 text-justify">
-                    Plan your ceremony and celebrations within this dedicated
-                    event timing (6:00 AM to 2:00 PM). Availability for your preferred wedding date
-                    is confirmed by the management on inquiry.
+                    Plan your ceremony and celebrations within this dedicated event timing ({site.bookingTiming}). Availability for your preferred event date is confirmed by the management on inquiry.
                   </p>
                 </div>
               </div>

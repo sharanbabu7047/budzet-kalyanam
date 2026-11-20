@@ -6,7 +6,7 @@ import { site } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Check Date Availability & Online Booking Payment",
-  description: `Check live wedding date availability and securely reserve your wedding at ${site.name}. ₹1,00,000 all-inclusive package with 12-item traditional feast for 300 guests.`,
+  description: `Check live event date availability and securely reserve your booking at ${site.name}. ₹1,00,000 all-inclusive package for 300 members with Breakfast OR Lunch included.`,
 };
 
 export default function BookPage() {
@@ -15,7 +15,7 @@ export default function BookPage() {
       <PageBanner
         eyebrow="Online Date Reservation"
         title="Check Availability & Book Your Auspicious Date."
-        description={`Plan your sacred celebration with transparency. Check live date availability for 6:00 AM – 2:00 PM, review our complete ₹1,00,000 package, and secure your booking with our integrated payment gateway.`}
+        description={`Plan your sacred celebration with transparency. Check live date availability for ${site.bookingTiming}, review our complete ₹1,00,000 package, and secure your booking with our integrated payment gateway. Policy: ${site.cancellationPolicy}`}
         breadcrumbs={[{ label: "Check Availability & Book" }]}
       />
 

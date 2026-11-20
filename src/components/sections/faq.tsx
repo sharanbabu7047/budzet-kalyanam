@@ -76,7 +76,7 @@ export function Faq() {
         </Reveal>
 
         <p className="mt-8 text-center text-xs text-muted">
-          Package {site.packagePrice} · {site.gst} · Refundable deposit {site.securityDeposit}
+          Package {site.packagePrice} · {site.gst} · Security Deposit {site.securityDeposit} · {site.cancellationPolicy}
         </p>
       </div>
     </section>

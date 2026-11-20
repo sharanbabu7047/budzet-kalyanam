@@ -8,10 +8,10 @@ type FieldName =
   | "customerName"
   | "phone"
   | "email"
-  | "weddingDate"
+  | "eventDate"
   | "eventType"
   | "guests"
-  | "lunch"
+  | "cateringChoice"
   | "additionalFood"
   | "specialRequests";
 
@@ -23,16 +23,16 @@ const labelClass =
 
 function buildWhatsAppMessage(values: Record<string, string>) {
   return [
-    `Wedding Booking Inquiry — ${site.name}`,
+    `Event Booking Inquiry — ${site.name}`,
     "",
     `Name: ${values.customerName || "—"}`,
     `Phone: ${values.phone || "—"}`,
     `Email: ${values.email || "—"}`,
-    `Wedding Date: ${values.weddingDate || "—"}`,
+    `Event Date: ${values.eventDate || "—"}`,
     `Event Type: ${values.eventType || "—"}`,
     `Number of Guests: ${values.guests || "—"}`,
-    `Lunch Requirements: ${values.lunch || "—"}`,
-    `Additional Items / Requests: ${values.additionalFood || "—"}`,
+    `Catering Preference: ${values.cateringChoice || "—"}`,
+    `ADD-ONS / Additional Services: ${values.additionalFood || "—"}`,
     `Special Requests: ${values.specialRequests || "—"}`,
   ].join("\n");
 }
@@ -43,7 +43,6 @@ export function InquiryForm() {
   );
   const [message, setMessage] = useState("");
 
-  // Optional future backend. When set, submissions are POSTed as JSON to this URL.
   const endpoint = process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -59,7 +58,6 @@ export function InquiryForm() {
     setMessage("");
 
     if (!endpoint) {
-      // No backend configured — open a real, prefilled WhatsApp message.
       const url = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(buildWhatsAppMessage(values))}`;
       window.open(url, "_blank", "noopener,noreferrer");
       setStatus("sent");
@@ -100,11 +98,10 @@ export function InquiryForm() {
           Booking inquiry
         </span>
         <h3 className="font-display mt-2 text-3xl font-semibold text-forest sm:text-4xl">
-          Tell us about your wedding
+          Tell us about your event
         </h3>
         <p className="mt-2 text-xs leading-6 text-muted">
-          Share a few details and we will help you check availability and plan
-          your celebration.
+          Share a few details and we will help you check availability and plan your auspicious celebration or gathering.
         </p>
       </div>
 
@@ -133,7 +130,7 @@ export function InquiryForm() {
             type="tel"
             required
             autoComplete="tel"
-            placeholder="7845 37 4747"
+            placeholder={site.phoneDisplay}
             className={fieldClass}
           />
         </div>
@@ -151,12 +148,12 @@ export function InquiryForm() {
           />
         </div>
         <div>
-          <label htmlFor="weddingDate" className={labelClass}>
-            Wedding Date *
+          <label htmlFor="eventDate" className={labelClass}>
+            Event Date *
           </label>
           <input
-            id="weddingDate"
-            name="weddingDate"
+            id="eventDate"
+            name="eventDate"
             type="date"
             required
             className={fieldClass}
@@ -170,9 +167,12 @@ export function InquiryForm() {
             <option value="" disabled>
               Select an event type
             </option>
-            <option value="Wedding">Wedding</option>
+            <option value="Wedding / Muhurtham">Wedding / Muhurtham</option>
             <option value="Reception">Reception</option>
-            <option value="Other ceremony">Other traditional ceremony</option>
+            <option value="Conference / Seminar">Conference / Seminar</option>
+            <option value="Corporate Event / AGM">Corporate Event / AGM</option>
+            <option value="Club Event / Gala">Club Event / Gala</option>
+            <option value="Other Traditional Ceremony">Other Traditional Ceremony</option>
           </select>
         </div>
         <div>
@@ -186,46 +186,47 @@ export function InquiryForm() {
             required
             min={1}
             max={10000}
-            placeholder="e.g. 300"
+            placeholder={`e.g. ${site.guestCount}`}
             className={fieldClass}
           />
         </div>
         <div>
-          <label htmlFor="lunch" className={labelClass}>
-            Traditional Meals (Lunch) Requirements
+          <label htmlFor="cateringChoice" className={labelClass}>
+            Catering Preference (Included for 300)
           </label>
-          <select id="lunch" name="lunch" defaultValue="" className={fieldClass}>
+          <select id="cateringChoice" name="cateringChoice" defaultValue="" className={fieldClass}>
             <option value="">Please select</option>
-            <option value="Included for 300 guests as per package">
-              Included for 300 guests as per package
+            <option value="Breakfast for 300 members (Package included)">
+              Breakfast for 300 members (Package included)
             </option>
-            <option value="Need additional items / arrangements">
-              Need additional items / arrangements
+            <option value="Lunch for 300 members (Package included)">
+              Lunch for 300 members (Package included)
             </option>
-            <option value="Need details from management">Need details from management</option>
+            <option value="Need Dinner catering details">Need Dinner catering details</option>
+            <option value="Need ADD-ONS (Biryani, Chapati, Ice Cream)">Need ADD-ONS (Biryani, Chapati, Ice Cream)</option>
           </select>
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="additionalFood" className={labelClass}>
-            Additional Items / Special Requests
+            ADD-ONS &amp; On Request Services
           </label>
           <textarea
             id="additionalFood"
             name="additionalFood"
             rows={3}
-            placeholder="Any additional items or special arrangements needed from mandapam, or brought directly"
+            placeholder="e.g. Veg Biryani, Chapati, Ice cream, Stage Decoration, Video/Photo, Guest Rooms (AC), etc."
             className={fieldClass}
           />
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="specialRequests" className={labelClass}>
-            Special Requests
+            Special Requests / Notes
           </label>
           <textarea
             id="specialRequests"
             name="specialRequests"
             rows={3}
-            placeholder="Anything else the management should know"
+            placeholder="Anything else the mandapam management should know"
             className={fieldClass}
           />
         </div>
@@ -241,7 +242,7 @@ export function InquiryForm() {
       </button>
 
       <p className="mt-3 text-center text-[10px] leading-5 text-muted">
-        Required fields are marked with *. No payment is collected on this website.
+        Required fields are marked with *. Policy: {site.cancellationPolicy}
       </p>
 
       {message ? (

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Phone, UtensilsCrossed } from "lucide-react";
+import { ArrowRight, Droplets, Phone, UtensilsCrossed } from "lucide-react";
 import { PageBanner } from "@/components/ui/page-banner";
 import { Lunch } from "@/components/sections/lunch";
 import { AdditionalServices } from "@/components/sections/additional-services";
@@ -8,8 +8,8 @@ import { site } from "@/lib/site-data";
 import { containerClass, goldButtonClass } from "@/lib/ui";
 
 export const metadata: Metadata = {
-  title: "Traditional South Indian Wedding Feast Menu",
-  description: `Authentic South Indian banana-leaf wedding meals included for 300 guests at ${site.name}.`,
+  title: "Traditional South Indian Feast & Event Menus",
+  description: `Authentic South Indian banana-leaf meals included for 300 members at ${site.name}. Breakfast, Lunch, Dinner menus, ADD-ONS and On Request services.`,
 };
 
 export default function MenuPage() {
@@ -18,8 +18,8 @@ export default function MenuPage() {
       <PageBanner
         eyebrow="Traditional South Indian Feast"
         title="Authentic flavours served on sacred banana leaves."
-        description={`Food is the soul of every traditional South Indian wedding. At ${site.name}, our authentic 12-item wedding meal is prepared with devotion and included for 300 guests in our ₹1,00,000 package.`}
-        breadcrumbs={[{ label: "Wedding Feast Menu" }]}
+        description={`Food is the soul of every traditional South Indian celebration. At ${site.name}, your choice of Breakfast OR Lunch for 300 Members is prepared fresh and included in our ₹1,00,000 package. ${site.cookingWater}`}
+        breadcrumbs={[{ label: "Event Feast Menu" }]}
       />
 
       <Lunch />
@@ -32,10 +32,10 @@ export default function MenuPage() {
             <UtensilsCrossed className="size-6" />
           </div>
           <h2 className="font-display text-3xl font-semibold text-ivory sm:text-4xl">
-            Have special menu requests?
+            Have special catering or menu requests?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-ivory/70 sm:text-base">
-            We can cater additional dishes, special sweets, filter coffee, or extra guest counts upon prior discussion.
+            We can cater additional dishes, ADD-ONS (Veg Biryani, Chapati, Ice Cream), or extra guest counts upon prior discussion.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link href="/contact" className={goldButtonClass}>

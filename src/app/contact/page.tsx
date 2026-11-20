@@ -6,7 +6,7 @@ import { site } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Contact & Booking Inquiries",
-  description: `Contact ${site.name} at ${site.phoneDisplay} for wedding hall bookings, date availability, and package inquiries.`,
+  description: `Contact ${site.name} at ${site.phoneDisplay} for event hall bookings, date availability, and package inquiries.`,
 };
 
 export default function ContactPage() {
@@ -15,7 +15,7 @@ export default function ContactPage() {
       <PageBanner
         eyebrow="Direct Bookings & Inquiries"
         title="We are here to assist your auspicious celebration."
-        description={`Reach our mandapam team via direct call, WhatsApp, or through our wedding inquiry form. We'll assist with availability for your wedding dates and answer all your questions.`}
+        description={`Reach our mandapam team via direct call, WhatsApp, or through our inquiry form. We'll assist with availability for your event dates and answer all questions. ${site.cancellationPolicy}`}
         breadcrumbs={[{ label: "Contact & Bookings" }]}
       />
 

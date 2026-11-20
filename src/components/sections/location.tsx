@@ -1,12 +1,9 @@
-import { Clock3, MapPin, Navigation, Phone } from "lucide-react";
+import { Clock3, Compass, MapPin, Navigation, Phone } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { site } from "@/lib/site-data";
 import { containerClass, goldButtonClass } from "@/lib/ui";
 
-// Directions buttons use the exact short link supplied by the venue. This
-// embed target is derived from the same location and renders reliably in an
-// iframe. Override it with NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL if needed.
 const mapEmbedUrl =
   process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL || site.mapEmbedUrl;
 
@@ -61,23 +58,33 @@ export function Location() {
                   <h3 className="font-display text-3xl font-semibold text-forest">
                     Visit {site.name}
                   </h3>
-                  <p className="mt-3 max-w-md text-sm leading-7 text-muted">
-                    Conveniently located in Agraharam, Korattur. Please use the Google Maps link or call us directly for directions on your wedding day.
+                  <p className="mt-3 max-w-md text-sm leading-7 text-muted text-justify">
+                    Conveniently located in Annai Nagar, Agraharam, Korattur. Please use the Google Maps link or call us directly for directions on your event day.
                   </p>
+                  {/* Exact landmark statement as requested */}
+                  <div className="mt-4 rounded-xl border border-gold/30 bg-gold/10 p-3.5 text-xs text-forest">
+                    <p className="flex items-center gap-2 font-bold text-gold-deep uppercase tracking-wider text-[10px]">
+                      <Compass className="size-3.5" />
+                      Key Landmark &amp; Directions
+                    </p>
+                    <p className="mt-1 font-semibold text-forest">
+                      {site.locationDirections}
+                    </p>
+                  </div>
                 </div>
-                <div className="space-y-3">
+                <div className="space-y-4">
                   <div className="flex items-start gap-3">
                     <MapPin className="mt-0.5 size-4 shrink-0 text-gold-deep" aria-hidden="true" />
                     <div>
                       <p className="text-[10px] font-semibold tracking-[0.2em] text-muted uppercase">
                         Address
                       </p>
-                      <p className="mt-1 text-sm text-ink/80">
+                      <p className="mt-1 text-sm text-ink/80 font-medium">
                         {site.address}
                       </p>
-                      {site.landmark ? (
-                        <p className="text-xs text-muted mt-0.5">{site.landmark}</p>
-                      ) : null}
+                      <p className="text-xs text-muted mt-1">
+                        {site.landmark}
+                      </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
@@ -86,7 +93,7 @@ export function Location() {
                       <p className="text-[10px] font-semibold tracking-[0.2em] text-muted uppercase">
                         Booking Timings
                       </p>
-                      <p className="mt-1 text-sm text-ink/80">{site.bookingTiming}</p>
+                      <p className="mt-1 text-sm text-ink/80 font-semibold">{site.bookingTiming}</p>
                     </div>
                   </div>
                 </div>
@@ -107,7 +114,7 @@ export function Location() {
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-gold/40 px-6 py-3 text-xs font-semibold text-forest transition hover:bg-gold/10"
                 >
                   <Phone className="size-3.5" aria-hidden="true" />
-                  Call for directions
+                  Call {site.phoneDisplay}
                 </a>
               </div>
             </div>

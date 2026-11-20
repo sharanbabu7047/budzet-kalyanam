@@ -6,8 +6,8 @@ import { site } from "@/lib/site-data";
 import { containerClass, goldButtonClass } from "@/lib/ui";
 
 export const metadata: Metadata = {
-  title: "Wedding Gallery & Mandapam Photos",
-  description: `Explore photos of ${site.name} — mandapam interiors, stage decorations, guest seating, dining hall, and traditional rituals.`,
+  title: "Event Gallery & Mandapam Photos",
+  description: `Explore photos of ${site.name} — stage decorations, mandapam building, guest seating chairs, dining hall, and traditional pooja ceremonies.`,
 };
 
 export default function GalleryPage() {
@@ -16,7 +16,7 @@ export default function GalleryPage() {
       <PageBanner
         eyebrow="Mandapam Visual Gallery"
         title="Moments, décor and sacred celebrations."
-        description={`Explore the stage setups, mandapam interiors, guest seating, dining arrangements, and authentic decor captured at ${site.name}.`}
+        description={`Explore the stage setups, building exteriors, guest seating chairs, dining arrangements, and authentic decor captured at ${site.name}.`}
         breadcrumbs={[{ label: "Gallery" }]}
       />
 

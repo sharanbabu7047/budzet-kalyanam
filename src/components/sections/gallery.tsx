@@ -54,7 +54,7 @@ export function Gallery() {
                 <span className="text-gold-soft"> sacred celebrations.</span>
               </>
             }
-            description={`Every photo below is from ${site.name} in Korattur, Chennai — showcasing our stage setups, guest seating, dining spaces, and traditional ceremonies.`}
+            description={`Every photo below is from ${site.name} in Korattur, Chennai — showcasing our stage setups, building exteriors, guest seating chairs, dining spaces, and sacred pooja ceremonies.`}
           />
         </Reveal>
 
@@ -64,7 +64,7 @@ export function Gallery() {
               key={image.src}
               delay={(index % 4) * 60}
               className={
-                index === 0 || index === 7 || index === 14
+                index === 0 || index === 3 || index === 8
                   ? "col-span-2 row-span-2"
                   : ""
               }
@@ -80,7 +80,7 @@ export function Gallery() {
                   alt={image.alt}
                   fill
                   sizes={
-                    index === 0 || index === 7 || index === 14
+                    index === 0 || index === 3 || index === 8
                       ? "(max-width: 640px) 100vw, 50vw"
                       : "(max-width: 640px) 50vw, 25vw"
                   }
@@ -105,7 +105,7 @@ export function Gallery() {
           className="fixed inset-0 z-[100] flex items-center justify-center bg-forest-deep/95 p-4 backdrop-blur-md sm:p-8"
           role="dialog"
           aria-modal="true"
-          aria-label="Wedding gallery image viewer"
+          aria-label="Event gallery image viewer"
           onClick={close}
         >
           <button

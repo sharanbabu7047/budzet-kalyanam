@@ -104,7 +104,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 xl:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-3.5 2xl:gap-5 xl:flex" aria-label="Main navigation">
           {navLinks.map((link) => {
             const [targetPath, targetHash] = link.href.split("#");
             const normTargetPath = targetPath || "/";
@@ -126,7 +126,7 @@ export function SiteHeader() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative text-[13px] font-medium tracking-wide transition-colors duration-300 after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:transition-all after:duration-300 ${
+                className={`relative whitespace-nowrap text-xs 2xl:text-[13px] font-medium tracking-wide transition-colors duration-300 after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:transition-all after:duration-300 ${
                   isActive
                     ? "text-gold-soft font-semibold after:w-full after:bg-gold"
                     : scrolled
