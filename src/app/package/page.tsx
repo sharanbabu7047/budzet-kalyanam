@@ -10,18 +10,18 @@ import { site } from "@/lib/site-data";
 import { containerClass, goldButtonClass } from "@/lib/ui";
 
 export const metadata: Metadata = {
-  title: "Complete Wedding Package & Pricing",
-  description: `Complete South Indian wedding package for ₹1,00,000 at ${site.name}. Hall rent, purohit, pooja items, music and food arrangements for 300 guests.`,
+  title: "Complete Event Package & Pricing",
+  description: `Complete South Indian event package for ₹1,00,000 at ${site.name}. Hall rent, 100 units electricity free, purohit, pooja items, Melam + Nadhaswaram, channel music, bride & groom rooms, and food arrangements for 300 members.`,
 };
 
 export default function PackagePage() {
   return (
     <div className="bg-paper min-h-screen">
       <PageBanner
-        eyebrow="All-Inclusive Wedding Package"
+        eyebrow="All-Inclusive Event Package"
         title="Everything for your sacred day, in one transparent price."
-        description={`At ${site.name}, our ₹1,00,000 wedding package covers the hall, pooja arrangements, traditional music, and food for 300 guests — with zero hidden surprises.`}
-        breadcrumbs={[{ label: "Wedding Package & Pricing" }]}
+        description={`At ${site.name}, our ₹1,00,000 event package covers the hall, 100 units electricity free, pooja arrangements, Melam + Nadhaswaram, channel music, bride & groom rooms, and food for 300 members — with zero hidden surprises. ${site.cancellationPolicy}`}
+        breadcrumbs={[{ label: "Event Package & Pricing" }]}
       />
 
       <WeddingPackage />
@@ -33,7 +33,7 @@ export default function PackagePage() {
       <section className="bg-forest-texture border-t border-gold/20 py-20">
         <div className={`${containerClass} text-center`}>
           <h2 className="font-display text-3xl font-semibold text-ivory sm:text-4xl">
-            Ready to confirm your wedding date?
+            Ready to confirm your event date?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-ivory/70 sm:text-base">
             Reach out directly to check availability for your auspicious date and schedule a hall visit.

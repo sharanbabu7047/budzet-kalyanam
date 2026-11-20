@@ -1,4 +1,4 @@
-import { ArrowUpRight, CalendarCheck, MessageCircle, Navigation, Phone } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, MessageCircle, Navigation, Phone, ShieldAlert } from "lucide-react";
 import { InquiryForm } from "@/components/sections/inquiry-form";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -6,7 +6,7 @@ import { site } from "@/lib/site-data";
 import { containerClass } from "@/lib/ui";
 
 const whatsappUrl = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
-  `Hello ${site.name}, I would like to inquire about a wedding date and your package.`,
+  `Hello ${site.name}, I would like to inquire about an event date and your package.`,
 )}`;
 
 export function Contact() {
@@ -20,10 +20,10 @@ export function Contact() {
             title={
               <>
                 Let&apos;s plan your
-                <span className="text-gold-soft"> special day.</span>
+                <span className="text-gold-soft"> special event.</span>
               </>
             }
-            description="Call, message or send an inquiry — the management will help you check availability and answer your questions."
+            description="Call, message or send an inquiry — the management will help you check availability and answer all questions."
           />
         </Reveal>
 
@@ -91,6 +91,10 @@ export function Contact() {
                   Event timing is {site.bookingTiming}. Include your preferred
                   date in the inquiry form and we will confirm availability.
                 </p>
+                <div className="mt-4 pt-3 border-t border-gold/20 flex items-center gap-2 text-xs text-gold-soft font-semibold">
+                  <ShieldAlert className="size-4 shrink-0" />
+                  <span>{site.cancellationPolicy}</span>
+                </div>
               </div>
             </div>
           </Reveal>

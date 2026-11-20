@@ -1,27 +1,25 @@
 /**
  * EDITABLE SITE CONTENT
  * ---------------------
- * All venue information, pricing, package inclusions, menus, gallery captions and
- * FAQs live in this one file so the mandapam management can update them easily.
- *
- * IMPORTANT: Only information supplied by the owner is stated as fact.
- * Indicative/placeholder items are clearly labelled in the UI.
+ * All venue information, pricing, package inclusions, menus, gallery captions,
+ * add-ons, on-request services, policies and FAQs.
  */
 
 import type { IconKey } from "@/components/ui/icon";
 
 export const site = {
-  name: "Sri Seetha Ramar Thirumana Mandapam",
-  shortName: "Sri Seetha Ramar",
-  mandapamName: "Sri Seetha Ramar Thirumana Mandapam",
+  name: "SRI SEETHA RAMAR THIRUMANA MANDAPAM",
+  heroTitle: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - A/C",
+  shortName: "SRI SEETHA RAMAR",
+  mandapamName: "SRI SEETHA RAMAR THIRUMANA MANDAPAM",
   tagline: "Traditional South Indian Kalyana Mandapam",
   description:
-    "A revered, traditional Kalyana Mandapam located in Agraharam, Korattur, Chennai. Celebrating auspicious weddings with divine grace, traditional rituals, classical music, and authentic South Indian feast for 300 guests.",
+    "A revered, traditional Kalyana Mandapam located in Agraharam, Korattur, Chennai. Celebrating auspicious events with divine grace, traditional rituals, classical music, and authentic South Indian feast for 300 guests.",
   phoneDisplay: "7845 37 4747",
   phoneHref: "tel:+917845374747",
-  whatsappNumber: "917845374747", // WhatsApp country code + number (+91 for India).
+  whatsappNumber: "917845374747",
   whatsappHref:
-    "https://wa.me/917845374747?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20booking%20Sri%20Seetha%20Ramar%20Thirumana%20Mandapam%20for%20a%20wedding.",
+    "https://wa.me/917845374747?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20booking%20SRI%20SEETHA%20RAMAR%20THIRUMANA%20MANDAPAM%20for%20an%20event.",
   googleShareUrl: "https://share.google/D55550bQMpgMXFWH9",
   mapsUrl: "https://maps.app.goo.gl/N77QrpqiUnyaCMwK8?g_st=aw",
   mapEmbedUrl:
@@ -29,11 +27,16 @@ export const site = {
   packagePrice: "₹1,00,000",
   securityDeposit: "₹1,00,000",
   gst: "18% Extra",
-  bookingTiming: "6:00 AM to 2:00 PM",
+  bookingTiming: "6:00 AM to 1:00 PM",
   guestCount: "300",
   copyrightYear: 2026,
   address: "No. 1700/1, Annai Nagar, Agraharam, Korattur, Chennai, Tamil Nadu 600076",
-  landmark: "Near Kodhanda Ramalayam Temple / DRJ Hospital, Agraharam",
+  landmark:
+    "Located just half a kilometre from Inner Ring Road, after Padi Junction. Near Kodhanda Ramalayam Temple / DRJ Hospital, Agraharam",
+  locationDirections:
+    "Located just half a kilometre from Inner Ring Road, after Padi Junction.",
+  cancellationPolicy: "No Cancellation, No Refund.",
+  cookingWater: "Cooking is done using RO Water.",
 } as const;
 
 export const navLinks = [
@@ -42,6 +45,7 @@ export const navLinks = [
   { label: "Package", href: "/package" },
   { label: "Food Menu", href: "/menu" },
   { label: "Gallery", href: "/gallery" },
+  { label: "Events and Celebrations", href: "/events" },
   { label: "Location", href: "/location" },
   { label: "Contact", href: "/contact" },
 ] as const;
@@ -51,77 +55,196 @@ export const packageInclusions: {
   detail: string;
   icon: IconKey;
 }[] = [
-  { title: "Hall Rent", detail: "The wedding hall for your ceremony", icon: "building" },
-  { title: "Electricity (Current)", detail: "Power for the entire event", icon: "zap" },
-  { title: "Purohit", detail: "Priest for the wedding rituals", icon: "flame" },
-  { title: "Pooja Items", detail: "Essential items for the pooja", icon: "flower" },
-  { title: "Dol + Nadha Swaram", detail: "Traditional wedding music", icon: "drum" },
-  { title: "Channel Music", detail: "Curated background music", icon: "music" },
   {
-    title: "Traditional Meals for 300 Guests",
-    detail: "Authentic banana-leaf wedding feast for 300 guests",
+    title: "Hall Rent",
+    detail: "Spacious traditional air-conditioned event hall for your ceremony",
+    icon: "building",
+  },
+  {
+    title: "Electricity – 100 Units FREE",
+    detail: "100 units of electricity included without additional cost",
+    icon: "zap",
+  },
+  {
+    title: "Purohit",
+    detail: "Experienced Vedic priest for all sacred event rituals",
+    icon: "flame",
+  },
+  {
+    title: "Pooja Items",
+    detail: "Complete essential items and samagri for pooja & rituals",
+    icon: "flower",
+  },
+  {
+    title: "Melam + Nadhaswaram",
+    detail: "Live traditional South Indian divine auspicious music",
+    icon: "drum",
+  },
+  {
+    title: "Channel Music",
+    detail: "Curated ambient traditional and event background music",
+    icon: "music",
+  },
+  {
+    title: "Breakfast OR Lunch for 300 Members",
+    detail: "Authentic feast prepared fresh for 300 guests (Breakfast OR Lunch)",
     icon: "utensils",
+  },
+  {
+    title: "One Room Each for the Bride and Groom",
+    detail: "Dedicated, comfortable private rooms included in package",
+    icon: "heart",
   },
 ];
 
-/** TRADITIONAL WEDDING FEAST MENU (EDITABLE) — exact items supplied by the owner. */
+/** BREAKFAST MENU (Exact 8 items in requested order) */
+export const breakfastMenu: { name: string; description: string }[] = [
+  { name: "Sweet", description: "Traditional sweet delight" },
+  { name: "Idli", description: "Steamed soft rice cakes" },
+  { name: "Vada", description: "Crisp golden medu vada" },
+  { name: "Pongal", description: "Traditional ghee ven pongal" },
+  {
+    name: "Poori / Dosa / Uthappam",
+    description: "Freshly prepared varieties (select your preferred style)",
+  },
+  { name: "Coffee / Tea", description: "Hot authentic South Indian filter coffee & tea" },
+  { name: "Water Bottle", description: "Packaged drinking water bottle for each guest" },
+  { name: "300 Banana Leaves", description: "Traditional fresh banana leaf dining service" },
+];
+
+/** BREAKFAST MENU VARIETIES (Structured expandable options) */
+export const breakfastVarieties = {
+  poori: {
+    category: "Poori",
+    title: "Poori",
+    options: ["Poori + Masala/Channa/Kurma"],
+  },
+  dosa: {
+    category: "Dosa",
+    title: "Dosa",
+    options: [
+      "Plain Dosa",
+      "Masala Dosa",
+      "Podi Dosa",
+      "Onion Dosa",
+    ],
+    formatted: "Plain Dosa / Masala Dosa / Podi Dosa / Onion Dosa",
+  },
+  uthappam: {
+    category: "Uthappam",
+    title: "Uthappam",
+    options: [
+      "Onion Uthappam",
+      "Tomato Uthappam",
+      "Peas Uthappam",
+    ],
+    formatted: "Onion Uthappam / Tomato Uthappam / Peas Uthappam",
+  },
+  accompaniments: [
+    "Sambar",
+    "White Chutney",
+    "Red Chutney / Green Chutney",
+  ],
+};
+
+/** LUNCH MENU (Exact 14 items in requested order with Vadai & Payasam first) */
 export const lunchMenu: { name: string; description: string }[] = [
-  { name: "Vada", description: "Crisp traditional fritter" },
-  { name: "Payasam", description: "Classic sweet pudding" },
-  { name: "Rice", description: "Steamed white rice" },
-  { name: "Kuthu", description: "Spiced dry curry" },
+  { name: "Vadai", description: "Crisp traditional savory vadai" },
+  { name: "Payasam", description: "Auspicious rich festive sweet pudding" },
+  { name: "Rice", description: "Steamed premium white rice" },
+  { name: "Kuthu", description: "Traditional spiced vegetable kootu" },
   { name: "Poriyal", description: "Seasoned vegetable stir-fry" },
-  { name: "Sambar", description: "Lentil and vegetable curry" },
-  { name: "Rasam", description: "Tangy pepper broth" },
-  { name: "Butter Milk", description: "Cool, refreshing pairing" },
-  { name: "Pickle", description: "House-style spice accent" },
-  { name: "Salt", description: "On the meal leaf" },
-  { name: "Appadam", description: "Crisp papad" },
-  { name: "RO Water", description: "Purified drinking water" },
+  { name: "Sambar", description: "Aromatic lentil and mixed vegetable curry" },
+  { name: "Rasam", description: "Tangy pepper and tamarind digestive broth" },
+  { name: "Vatha Kolambu", description: "Spicy traditional sun-dried berry curry" },
+  { name: "Butter Milk", description: "Cool seasoned traditional spiced moru" },
+  { name: "Pickle", description: "Authentic house-style spice pickle" },
+  { name: "Salt", description: "Served traditional-style on banana leaf" },
+  { name: "Appadam", description: "Crisp fried traditional papad" },
+  { name: "Water Bottle", description: "Packaged drinking water bottle" },
+  { name: "300 Banana Leaves", description: "Sacred banana leaf dining for 300 guests" },
 ];
 
-export const additionalServices: {
-  title: string;
-  description: string;
-  icon: IconKey;
-}[] = [
+/** DINNER MENU (Exact 11 items in requested order) */
+export const dinnerMenu: { name: string; description: string }[] = [
+  { name: "Gulab Jamun", description: "Soft melt-in-the-mouth sweet dumplings" },
+  { name: "Cutlet / Vada / Pokada", description: "Hot crispy evening snack specialty" },
+  { name: "Sambar Sadam", description: "Rich flavorful bisibele/sambar rice" },
+  { name: "White Rice", description: "Steamed hot white rice" },
+  { name: "Rasam", description: "Tangy pepper and cumin digestive broth" },
+  { name: "Vatha Kolambu", description: "Traditional tangy South Indian gravy" },
+  { name: "Curd Rice", description: "Tempered soothing curd rice with mustard" },
+  { name: "Chips / Appadam", description: "Crunchy accompaniments" },
+  { name: "Pickle", description: "Tangy South Indian spiced pickle" },
+  { name: "Water Bottle", description: "Packaged drinking water bottle" },
+  { name: "300 Plates / Banana Leaves", description: "Dining service for 300 guests" },
+];
+
+/** ADD-ONS (Renamed from Toppings) */
+export const addOns = [
   {
-    title: "Additional items & arrangements",
-    description:
-      "Special items or arrangements, if requested from the mandapam management, can be provided at extra charges. Parties are also welcome to bring their own items freely at no extra charge.",
-    icon: "sparkles",
+    title: "Veg Biryani + Raita",
+    price: "₹50",
+    unit: "per person",
+    description: "Aromatic vegetable dum biryani served with chilled mixed veg raita",
   },
   {
-    title: "Special menu requirements",
-    description:
-      "Share your preferences with the management in advance so they can be discussed and confirmed.",
-    icon: "clipboard",
+    title: "Chapati + Kurma / Channa / Paneer Masala",
+    price: "₹50",
+    unit: "per person",
+    description: "Soft layered chapatis with your choice of Kurma, Channa, or Paneer Masala",
   },
   {
-    title: "Extra guest requirements",
-    description:
-      "Food arrangements beyond the 300 guests included in the package can be accommodated with prior discussion.",
-    icon: "users",
+    title: "Ice Cream",
+    price: "₹50",
+    unit: "per person",
+    description: "Delightful dessert scoop served chilled to all guests",
+  },
+];
+
+/** ON REQUEST SERVICES (Additional services available on request) */
+export const onRequestServices = [
+  {
+    title: "Garland",
+    description: "Traditional fresh floral garlands for the couple and ceremonies",
   },
   {
-    title: "Other services",
-    description:
-      "Any additional service outside the listed package is subject to availability and separate discussion.",
-    icon: "utensils",
+    title: "Stage Decoration",
+    description: "Customized floral, theme, or contemporary stage decoration",
+  },
+  {
+    title: "Backdrop",
+    description: "Elegant customized stage backdrops and thematic drapes",
+  },
+  {
+    title: "Video and Photography",
+    description: "Professional traditional and candid photography & cinematic video coverage",
+  },
+  {
+    title: "Bridal Makeup",
+    description: "Professional bridal makeup, hairstyling, and saree draping services",
+  },
+  {
+    title: "Flex Banner",
+    description: "Personalized welcome flex banners designed and mounted at entrance",
+  },
+  {
+    title: "Guest Rooms (AC)",
+    description: "Comfortable air-conditioned accommodation for family and guests",
   },
 ];
 
 export const pricingRows = [
   {
-    description: "Complete Wedding Package",
+    description: "Complete Event Package",
     amount: site.packagePrice,
-    note: "Hall, rituals, music and food for 300 guests",
+    note: "Hall rent, 100 units electricity free, purohit, pooja items, Melam + Nadhaswaram, channel music, bride & groom rooms, and Breakfast OR Lunch for 300 members",
     emphasis: true,
   },
   {
-    description: "Refundable Security Deposit",
+    description: "Security Deposit",
     amount: site.securityDeposit,
-    note: "Collected separately, refunded as per policy",
+    note: "Collected separately as security deposit for damages and liability",
   },
   {
     description: "GST",
@@ -131,169 +254,173 @@ export const pricingRows = [
 ] as const;
 
 export const depositPolicy = [
-  "A refundable security deposit of ₹1,00,000 is required separately from the package amount.",
-  "The deposit is collected for security and damage-related purposes.",
-  "After the event, if the mandapam is returned without damages, issues or pending liabilities, the full deposit is refunded.",
+  "A Security Deposit of ₹1,00,000 is required separately from the package amount.",
+  "The Security Deposit is collected for venue security and damage-related purposes.",
+  "After the event, if the mandapam is returned without damages, issues or pending liabilities, the Security Deposit is settled as per policy.",
   "If damages or other issues occur, applicable deductions may be made according to the mandapam's policies.",
+  "Policy Statement: No Cancellation, No Refund.",
 ];
 
+/**
+ * GALLERY IMAGES
+ * Ordered logically:
+ * 1. Stage photographs & Building photographs at the very top.
+ * 2. Chairs and other facilities (Dining, Rangoli, Altars, Courtyards, Pooja).
+ * Note: Conference/whiteboard presentation images have been removed from this general gallery
+ * and placed on the dedicated 'Events and Celebrations' page.
+ */
 export const galleryImages: { src: string; alt: string; caption: string }[] = [
+  // Top 1: Stage photographs
   {
-    src: "/images/gallery/mandapam-01.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Entrance & Exterior View",
-    caption: "Mandapam Entrance & Front View",
-  },
-  {
-    src: "/images/gallery/mandapam-02.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Main Marriage Stage",
-    caption: "Traditional Wedding Stage",
-  },
-  {
-    src: "/images/gallery/mandapam-03.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Grand Stage Decoration",
-    caption: "Grand Floral Stage Setup",
-  },
-  {
-    src: "/images/gallery/mandapam-04.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Main Hall Seating Area",
-    caption: "Main Hall & Guest Seating",
-  },
-  {
-    src: "/images/gallery/mandapam-05.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Rituals & Ceremonies Area",
-    caption: "Sacred Pooja & Ritual Stage",
-  },
-  {
-    src: "/images/gallery/mandapam-06.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Traditional Brass Kuthuvilakku Decor",
-    caption: "Traditional Brass Kuthuvilakku",
-  },
-  {
-    src: "/images/gallery/mandapam-07.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Dining Hall Setup",
-    caption: "Dining Hall (Bhojana Saala)",
+    src: "/images/gallery/mandapam-11.webp",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Stage Floral Backdrop with Royal Sofa",
+    caption: "Stage Floral Backdrop & Sofa Setup",
   },
   {
     src: "/images/gallery/mandapam-08.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Banana Leaf Feast Tables",
-    caption: "Traditional Feast Seating for 300 Guests",
-  },
-  {
-    src: "/images/gallery/mandapam-09.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Stage Backdrop & Lighting",
-    caption: "Stage Lighting & Backdrop",
-  },
-  {
-    src: "/images/gallery/mandapam-10.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Spacious Guest Seating Rows",
-    caption: "Spacious Guest Seating Rows",
-  },
-  {
-    src: "/images/gallery/mandapam-11.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Mandapam Architecture & Pillars",
-    caption: "Pillar Architecture & Hall View",
-  },
-  {
-    src: "/images/gallery/mandapam-12.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Traditional Entrance Welcome Arch",
-    caption: "Auspicious Welcome Arch",
-  },
-  {
-    src: "/images/gallery/mandapam-13.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Wedding Canopy View",
-    caption: "Ceremonial Wedding Canopy",
-  },
-  {
-    src: "/images/gallery/mandapam-14.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Function Hall Wide View",
-    caption: "Main Function Hall Wide View",
-  },
-  {
-    src: "/images/gallery/mandapam-15.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Traditional Floral Accents",
-    caption: "Festive Floral Accents",
-  },
-  {
-    src: "/images/gallery/mandapam-16.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Banquet Pavilion Arrangement",
-    caption: "Banquet & Dining Pavilion",
-  },
-  {
-    src: "/images/gallery/mandapam-17.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Stage Side Perspective",
-    caption: "Stage Side Perspective",
-  },
-  {
-    src: "/images/gallery/mandapam-18.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Reception Seating & Aisles",
-    caption: "Reception Seating & Aisles",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Stage Floral Decoration and Lighting",
+    caption: "Stage Decoration with Floral Backdrop & Lighting",
   },
   {
     src: "/images/gallery/mandapam-19.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Traditional Event Space",
-    caption: "Traditional Event Space",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Couple Reception on Decorated Stage",
+    caption: "Event Reception Stage with Couple Garlands",
+  },
+
+  // Top 2: Building photographs
+  {
+    src: "/images/gallery/mandapam-01.webp",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Mandapam Building & Front Entrance",
+    caption: "Mandapam Building & Front Entrance View",
+  },
+  {
+    src: "/images/gallery/mandapam-15.webp",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Building Exterior and Front Street Approach",
+    caption: "Building Exterior & Front Street Approach",
   },
   {
     src: "/images/gallery/mandapam-20.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Hall Ceiling & Lighting Decor",
-    caption: "Ceiling & Ambient Lighting",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Mandapam Building & Dedicated Parking Area",
+    caption: "Mandapam Frontage & Parking Facility",
   },
   {
     src: "/images/gallery/mandapam-21.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Guest Dining Facility",
-    caption: "Guest Dining Facilities",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Temple Complex Gated Entrance Arch",
+    caption: "Temple Complex & Mandapam Entrance Arch",
   },
   {
     src: "/images/gallery/mandapam-22.webp",
-    alt: "Sri Seetha Ramar Thirumana Mandapam - Overall Venue Perspective",
-    caption: "Sri Seetha Ramar Mandapam Overview",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Temple Gopuram and Outer Shrine at Sunset",
+    caption: "Temple Gopuram & Outer Pavilion at Sunset",
+  },
+
+  // Following: Chairs and other facilities
+  {
+    src: "/images/gallery/mandapam-04.webp",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Main Function Hall Seating with Covered Chairs",
+    caption: "Main Function Hall & Covered Chair Seating",
+  },
+  {
+    src: "/images/gallery/mandapam-05.webp",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Guest Seating Arrangement with Golden Chair Covers",
+    caption: "Guest Seating Rows with Elegant Chair Covers",
+  },
+  {
+    src: "/images/gallery/mandapam-14.webp",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Air-Conditioned Main Hall Seating and Gathering Area",
+    caption: "A/C Main Hall Seating & Gathering Area",
+  },
+  {
+    src: "/images/gallery/mandapam-09.webp",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Main Hall Seating and Gathering with Guests",
+    caption: "Spacious Function Hall Seating",
+  },
+  {
+    src: "/images/gallery/mandapam-18.webp",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Dining Hall with Traditional Dining Tables and Banana Leaves",
+    caption: "Dining Hall with Traditional Dining Tables",
+  },
+  {
+    src: "/images/gallery/mandapam-07.webp",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Traditional Rangoli and Kolam Art in Function Hall",
+    caption: "Traditional Rangoli & Kolam Art in Function Hall",
+  },
+  {
+    src: "/images/gallery/mandapam-10.webp",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Sacred SRI SEETHA RAMAR Deity Floral Altar",
+    caption: "SRI SEETHA RAMAR Sacred Deity Altar & Floral Decor",
+  },
+  {
+    src: "/images/gallery/mandapam-12.webp",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - SRI SEETHA RAMAR Hand-Carved Wall Mural",
+    caption: "SRI SEETHA RAMAR Sculpted Wall Mural",
+  },
+  {
+    src: "/images/gallery/mandapam-06.webp",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Pillared Courtyard and Open Temple Pavilion",
+    caption: "Pillared Courtyard & Open Temple Pavilion",
+  },
+  {
+    src: "/images/gallery/mandapam-13.webp",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Temple Sannidhi & Sacred Sanctum Entrance",
+    caption: "Temple Sannidhi & Sanctum Entrance",
+  },
+  {
+    src: "/images/gallery/mandapam-02.webp",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Traditional Vedic Rituals & Homam with Purohit",
+    caption: "Traditional Vedic Rituals & Homam Ceremony",
+  },
+  {
+    src: "/images/gallery/mandapam-16.webp",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Sacred Pooja Offerings and Ritual Blessings",
+    caption: "Sacred Pooja Offerings & Blessings",
   },
 ];
 
 export const faqs = [
   {
-    question: "What is included in the ₹1,00,000 wedding package?",
+    question: "What is included in the ₹1,00,000 event package?",
     answer:
-      "The package includes hall rent, electricity (current), purohit, pooja items, Dol + Nadha Swaram, channel music, and traditional wedding meals for 300 guests.",
+      "The ₹1,00,000 package includes Hall Rent, Electricity – 100 Units FREE, Purohit, Pooja Items, Melam + Nadhaswaram, Channel Music, Breakfast OR Lunch for 300 Members, and One Room Each for the Bride and Groom.",
   },
   {
     question: "How many guests are included in the food package?",
     answer:
-      "Traditional wedding meals for 300 guests are included in the ₹1,00,000 package. Additional guest requirements may incur extra charges.",
+      "The package includes your choice of Breakfast OR Lunch for 300 Members. Cooking is done using RO Water, and packaged drinking Water Bottles are served for each guest.",
   },
   {
     question: "What are the mandapam event timings?",
     answer:
-      "The dedicated event timing is 6:00 AM to 2:00 PM. Please send an inquiry to confirm availability for your wedding date.",
+      "The dedicated event timing is 6:00 AM to 1:00 PM. Please call 7845 37 4747 to confirm availability for your event date.",
   },
   {
-    question: "Are additional items or services available?",
+    question: "Are rooms included for the bride and groom?",
     answer:
-      "Yes. If specific additional items or arrangements are required and provided by the mandapam, extra charges apply. Alternatively, parties are welcome to bring their own items directly at no additional charge.",
+      "Yes, One Room Each for the Bride and Groom is completely included as part of the ₹1,00,000 package without any extra charge. Additional Guest Rooms (AC) are available on request.",
   },
   {
-    question: "Is GST included in the package?",
+    question: "What is the cancellation and refund policy?",
     answer:
-      "No. 18% GST is extra on applicable package charges.",
+      "Our clearly stated policy is: No Cancellation, No Refund.",
   },
   {
-    question: "Is the security deposit refundable?",
+    question: "What are the Security Deposit details?",
     answer:
-      "Yes. A refundable security deposit of ₹1,00,000 is collected separately from the package amount.",
+      "A Security Deposit of ₹1,00,000 is collected separately from the package amount for venue security and damage-related purposes. 18% GST is extra on applicable charges.",
   },
   {
-    question: "What are the security deposit refund conditions?",
+    question: "What ADD-ONS are available for the food menu?",
     answer:
-      "The full deposit is refunded after the event if the mandapam is returned without damages, issues or pending liabilities. If damages or other issues occur, applicable deductions may be made as per the mandapam's policies.",
+      "We offer Veg Biryani + Raita (₹50 per person), Chapati + Kurma / Channa / Paneer Masala (₹50 per person), and Ice Cream (₹50 per person).",
   },
   {
-    question: "How can I book the mandapam?",
+    question: "What additional services can be arranged on request?",
     answer:
-      "Call 7845 37 4747, send a WhatsApp inquiry, or submit the booking inquiry form on this page. The management will confirm availability and next steps.",
+      "We provide Garland, Stage Decoration, Backdrop, Video and Photography, Bridal Makeup, Flex Banner, and Guest Rooms (AC) upon request.",
   },
   {
-    question: "How can I check wedding date availability?",
+    question: "How can I book the mandapam or check date availability?",
     answer:
-      "Use the “Check Date Availability” button or the inquiry form on this page, or call 7845 37 4747 directly with your preferred date.",
+      "Call 7845 37 4747 directly, send a WhatsApp inquiry, or check availability on this website. Our team will assist you immediately.",
   },
 ];

@@ -6,19 +6,20 @@ import { site } from "@/lib/site-data";
 import { containerClass } from "@/lib/ui";
 
 const highlights = [
-  "Traditional wedding atmosphere",
+  "Traditional auspicious event atmosphere",
   "Convenient, well-organised arrangements",
-  "Hall rental and essential services",
-  "Purohit and pooja arrangements",
-  "Traditional music services",
-  "Traditional wedding meals for 300 guests",
-  "Affordable, transparent pricing",
+  "Hall rental with 100 units electricity free",
+  "Purohit and pooja samagri arrangements",
+  "Melam + Nadhaswaram and channel music",
+  "Dedicated rooms for bride and groom",
+  "Breakfast OR Lunch for 300 members",
+  "Affordable, transparent pricing (₹1,00,000)",
 ];
 
 const stats = [
-  { icon: Users, value: "300", label: "Guests catered for" },
-  { icon: Landmark, value: "7", label: "Services included" },
-  { icon: Clock3, value: "6 AM – 2 PM", label: "Timings" },
+  { icon: Users, value: "300", label: "Members catered for" },
+  { icon: Landmark, value: "8", label: "Services included" },
+  { icon: Clock3, value: "6 AM – 1 PM", label: "Timings" },
 ];
 
 export function About() {
@@ -57,11 +58,11 @@ export function About() {
                 }
                 description={
                   <>
-                    {site.name} brings together the beauty of a traditional South
-                    Indian wedding and the ease of thoughtful planning. From the
+                    {site.name} brings together the beauty of traditional South
+                    Indian culture and the ease of thoughtful planning. From the
                     moment guests arrive to the final meal served, the essentials
-                    are taken care of — so families can stay present in every
-                    ritual and every celebration.
+                    are taken care of — so families and organizers can stay present in every
+                    ritual, ceremony and celebration.
                   </>
                 }
               />

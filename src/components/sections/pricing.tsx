@@ -1,4 +1,4 @@
-import { BadgeIndianRupee, Info, ShieldCheck } from "lucide-react";
+import { BadgeIndianRupee, Info, ShieldAlert, ShieldCheck } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { depositPolicy, pricingRows, site } from "@/lib/site-data";
@@ -17,7 +17,7 @@ export function Pricing() {
                 <span className="text-gold-deep"> no surprises.</span>
               </>
             }
-            description="The package amount, refundable deposit and GST are shown separately so you can plan with confidence."
+            description="The package amount, Security Deposit and GST are shown separately so you can plan with confidence."
           />
         </Reveal>
 
@@ -64,11 +64,14 @@ export function Pricing() {
               <div className="border-t border-gold/20 bg-cream/70 px-6 py-5 sm:px-8">
                 <div className="flex items-start gap-2.5 text-[11px] leading-relaxed text-muted">
                   <Info className="mt-0.5 size-3.5 shrink-0 text-gold-deep" aria-hidden="true" />
-                  <div className="w-full">
+                  <div className="w-full space-y-1.5">
                     <p className="text-justify">
-                      <strong className="font-semibold text-forest">Note:</strong> The package amount, refundable security deposit ({site.securityDeposit}), and GST ({site.gst}) are billed separately.
+                      <strong className="font-semibold text-forest">Note:</strong> The package amount ({site.packagePrice}), Security Deposit ({site.securityDeposit}), and GST ({site.gst}) are billed separately.
                     </p>
-                    <p className="mt-1.5 text-muted/90 text-justify">
+                    <p className="text-justify text-forest font-semibold">
+                      Policy: {site.cancellationPolicy}
+                    </p>
+                    <p className="text-muted/90 text-justify">
                       Certain additional items or special arrangements, if requested and provided by the mandapam management, will incur extra charges. Parties are also welcome to bring their own items directly at no additional charge.
                     </p>
                   </div>
@@ -77,7 +80,7 @@ export function Pricing() {
             </div>
           </Reveal>
 
-          {/* Deposit + GST */}
+          {/* Deposit + Policy + GST */}
           <Reveal delay={100}>
             <div className="grid gap-6">
               <div className="rounded-[1.75rem] border border-gold/25 bg-ivory p-7 shadow-lux sm:p-8">
@@ -90,11 +93,11 @@ export function Pricing() {
                       Security Deposit Policy
                     </h3>
                     <p className="text-[11px] text-muted">
-                      Refundable · {site.securityDeposit}
+                      Security Deposit · {site.securityDeposit}
                     </p>
                   </div>
                 </div>
-                <ul className="mt-6 space-y-4">
+                <ul className="mt-6 space-y-3.5">
                   {depositPolicy.map((point) => (
                     <li key={point} className="flex gap-3 text-xs leading-6 text-ink/75 text-justify">
                       <span className="mt-2 size-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true" />
@@ -102,6 +105,22 @@ export function Pricing() {
                     </li>
                   ))}
                 </ul>
+              </div>
+
+              {/* No Cancellation Policy Card */}
+              <div className="rounded-[1.75rem] border border-maroon/30 bg-maroon-deep p-6 text-ivory">
+                <div className="flex items-center gap-2.5 text-gold-soft">
+                  <ShieldAlert className="size-4" />
+                  <span className="text-[11px] font-bold tracking-wider uppercase">
+                    Cancellation &amp; Refund Policy
+                  </span>
+                </div>
+                <p className="font-display mt-2 text-2xl font-bold text-ivory">
+                  {site.cancellationPolicy}
+                </p>
+                <p className="mt-2 text-xs leading-5 text-ivory/70">
+                  Bookings once confirmed are strictly non-cancellable and non-refundable. Please confirm your dates and requirements carefully before reserving.
+                </p>
               </div>
 
               <div className="rounded-[1.75rem] border border-gold/30 bg-forest p-7 text-ivory sm:p-8">
@@ -112,8 +131,7 @@ export function Pricing() {
                   18% GST Extra
                 </p>
                 <p className="mt-3 text-xs leading-6 text-ivory/70 text-justify">
-                  GST is not included in the ₹1,00,000 package amount. It is
-                  charged at 18% on applicable package charges.
+                  GST is not included in the ₹1,00,000 package amount. It is charged at 18% on applicable package charges.
                 </p>
               </div>
             </div>

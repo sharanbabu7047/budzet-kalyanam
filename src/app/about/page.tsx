@@ -7,8 +7,8 @@ import { site } from "@/lib/site-data";
 import { containerClass, goldButtonClass } from "@/lib/ui";
 
 export const metadata: Metadata = {
-  title: "About Us — Sri Seetha Ramar Thirumana Mandapam",
-  description: `Discover ${site.name} located in Agraharam, Korattur, Chennai. Traditional wedding hall with complete wedding package for ₹1,00,000 for 300 guests.`,
+  title: "About Us — SRI SEETHA RAMAR THIRUMANA MANDAPAM",
+  description: `Discover ${site.name} located in Agraharam, Korattur, Chennai. Traditional event hall with complete package for ₹1,00,000 for 300 members.`,
 };
 
 export default function AboutPage() {
@@ -16,8 +16,8 @@ export default function AboutPage() {
     <div className="bg-paper min-h-screen">
       <PageBanner
         eyebrow="Tradition & Grace"
-        title="About Sri Seetha Ramar Thirumana Mandapam"
-        description={`Located in Agraharam, Korattur, Chennai, ${site.name} is a revered Kalyana Mandapam offering a peaceful, traditional venue for weddings, rituals, and auspicious family celebrations.`}
+        title="About SRI SEETHA RAMAR THIRUMANA MANDAPAM"
+        description={`Located in Agraharam, Korattur, Chennai, ${site.name} is a revered Kalyana Mandapam offering a peaceful, traditional venue for events, rituals, and auspicious family celebrations. ${site.locationDirections}`}
         breadcrumbs={[{ label: "About Us" }]}
       />
 
@@ -30,7 +30,7 @@ export default function AboutPage() {
             Visit Our Mandapam in Korattur
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-ivory/70 sm:text-base">
-            We invite you and your family to tour the hall, review the seating arrangements, and discuss your wedding date.
+            We invite you and your family to tour the hall, review the seating arrangements, and discuss your event date.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link href="/contact" className={goldButtonClass}>

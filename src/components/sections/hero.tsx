@@ -22,7 +22,7 @@ export function Hero() {
     >
       <Image
         src="/images/hero-mandap.jpg"
-        alt="Elegant traditional South Indian wedding mandap decorated with flowers and chandeliers"
+        alt="Elegant traditional South Indian mandap decorated with flowers and chandeliers"
         fill
         priority
         sizes="100vw"
@@ -57,31 +57,28 @@ export function Hero() {
           <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-gold-soft/30 bg-forest-deep/40 px-4 py-2 backdrop-blur-sm">
             <Sparkles className="size-3.5 text-gold-soft" aria-hidden="true" />
             <span className="text-[10px] font-semibold tracking-[0.3em] text-gold-soft uppercase sm:text-[11px]">
-              Traditional South Indian Wedding Venue
+              Traditional South Indian Event Venue
             </span>
           </div>
 
-          <h1 className="font-display text-5xl leading-[1] font-semibold tracking-tight text-ivory text-balance sm:text-7xl lg:text-[5.5rem]">
-            {site.name}
+          <h1 className="font-display text-4xl leading-[1.05] font-semibold tracking-tight text-ivory text-balance sm:text-6xl lg:text-[4.75rem]">
+            {site.heroTitle}
           </h1>
           <p className="font-display mt-5 max-w-2xl text-2xl leading-tight text-gold-soft sm:text-3xl">
-            Where sacred traditions are celebrated with grace, music and the
-            warmth of a thousand blessings.
+            Where sacred traditions and auspicious celebrations are hosted with grace, Melam + Nadhaswaram and divine blessings.
           </p>
           <p className="mt-6 max-w-xl text-sm leading-7 text-ivory/75 sm:text-base text-justify">
-            A complete Kalyana Mandapam package — hall, rituals, music and
-            traditional food for 300 guests — all in one clear, transparent
-            price.
+            A complete Kalyana Mandapam package — hall rent, 100 units electricity free, purohit, pooja items, Melam + Nadhaswaram, channel music, bride &amp; groom rooms, and Breakfast OR Lunch for 300 members — all in one clear, transparent price.
           </p>
 
           {/* Premium package highlight */}
           <div className="mt-9 flex max-w-2xl flex-col gap-5 rounded-2xl border border-gold/45 bg-forest-deep/60 p-5 shadow-lux backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div>
               <span className="text-[10px] font-semibold tracking-[0.28em] text-gold-soft uppercase">
-                Complete Wedding Package
+                Complete Event Package
               </span>
               <p className="mt-1.5 text-xs leading-5 text-ivory/65">
-                Hall rent · rituals · music · traditional meals for 300 guests
+                Hall rent · Electricity 100 units free · Purohit · Pooja · Melam + Nadhaswaram · Channel music · 2 Rooms · Food for 300
               </p>
             </div>
             <div className="shrink-0 border-gold/30 sm:border-l sm:pl-6">
@@ -89,7 +86,7 @@ export function Hero() {
                 {site.packagePrice}
               </span>
               <span className="mt-1 block text-[10px] tracking-[0.2em] text-ivory/55 uppercase">
-                All-inclusive package price
+                Timings: {site.bookingTiming}
               </span>
             </div>
           </div>
@@ -105,7 +102,7 @@ export function Hero() {
             </Link>
             <Link href="/book" className={darkOutlineButtonClass}>
               <CalendarCheck className="size-4" aria-hidden="true" />
-              Book Your Wedding
+              Book Your Event
             </Link>
             <a
               href={site.mapsUrl}

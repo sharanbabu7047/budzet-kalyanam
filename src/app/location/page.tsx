@@ -6,7 +6,7 @@ import { site } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Mandapam Location & Directions",
-  description: `Find ${site.name} on Google Maps in Korattur, Chennai. Get driving directions, address details, and booking timings.`,
+  description: `Find ${site.name} on Google Maps in Korattur, Chennai. ${site.locationDirections} Driving directions, address details, and booking timings.`,
 };
 
 export default function LocationPage() {
@@ -15,7 +15,7 @@ export default function LocationPage() {
       <PageBanner
         eyebrow="Easy Accessibility"
         title="Located conveniently in Korattur, Chennai."
-        description={`Nestled in a peaceful, traditional neighborhood, ${site.name} is readily accessible for your family, relatives, and wedding guests.`}
+        description={`Nestled in a peaceful, traditional neighborhood, ${site.name} is readily accessible for your family, relatives, and event guests. ${site.locationDirections}`}
         breadcrumbs={[{ label: "Location & Directions" }]}
       />
 
