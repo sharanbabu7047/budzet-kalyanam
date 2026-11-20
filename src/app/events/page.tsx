@@ -105,7 +105,7 @@ const facilities = [
     title: "Other Event Facilities",
     icon: Building,
     detail:
-      "Central air-conditioning, generator power backup, elevated presentation stage with whiteboard, private organizer rooms, separate banquet dining hall, and dedicated vehicle parking.",
+      "Central air-conditioning, generator power backup, elevated presentation stage with whiteboard, private organizer rooms, and separate banquet dining hall.",
   },
 ];
 
@@ -288,7 +288,7 @@ export default function EventsAndCelebrationsPage() {
           </div>
 
           {/* Quick specs grid */}
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-4 sm:grid-cols-3">
             <div className="flex items-center gap-3 rounded-xl border border-gold/25 bg-forest-deep/60 p-4">
               <Wind className="size-5 text-gold-soft shrink-0" />
               <div>
@@ -308,13 +308,6 @@ export default function EventsAndCelebrationsPage() {
               <div>
                 <p className="text-xs font-bold text-ivory">Sound System &amp; Mics</p>
                 <p className="text-[11px] text-ivory/60">Stage audio &amp; wireless mics</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 rounded-xl border border-gold/25 bg-forest-deep/60 p-4">
-              <ShieldCheck className="size-5 text-gold-soft shrink-0" />
-              <div>
-                <p className="text-xs font-bold text-ivory">Dedicated Parking</p>
-                <p className="text-[11px] text-ivory/60">Vehicular parking space</p>
               </div>
             </div>
           </div>

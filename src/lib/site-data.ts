@@ -300,8 +300,8 @@ export const galleryImages: { src: string; alt: string; caption: string }[] = [
   },
   {
     src: "/images/gallery/mandapam-20.webp",
-    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Mandapam Building & Dedicated Parking Area",
-    caption: "Mandapam Frontage & Parking Facility",
+    alt: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - Mandapam Frontage & Street Approach",
+    caption: "Mandapam Frontage & Street View",
   },
   {
     src: "/images/gallery/mandapam-21.webp",

@@ -181,7 +181,7 @@ export function Lunch() {
                 {/* Sub-banner caption */}
                 <div className="flex flex-wrap items-center justify-between gap-4 border-t border-gold/20 bg-forest-deep px-6 py-4 text-ivory sm:px-8">
                   <p className="text-xs leading-relaxed text-ivory/85 text-justify sm:text-sm">
-                    Traditional lunch served on fresh banana leaves — starting with auspicious <strong className="text-gold-soft font-semibold">Vadai and Payasam</strong>, followed by steamed rice, kuthu, poriyal, sambar, rasam, vatha kolambu, buttermilk, pickle, salt, appadam, packaged Water Bottle, and 300 banana leaves.
+                    Traditional lunch served on fresh banana leaves — complete with vadai, payasam, steamed rice, kuthu, poriyal, sambar, rasam, vatha kolambu, buttermilk, pickle, salt, appadam, packaged Water Bottle, and 300 banana leaves.
                   </p>
                   <span className="shrink-0 text-xs font-semibold text-gold-soft">
                     ₹1,00,000 Package Inclusive Choice
@@ -198,7 +198,7 @@ export function Lunch() {
                     Lunch Menu — In Exact Serving Order
                   </h3>
                   <p className="mt-1 text-xs text-muted">
-                    Vadai and Payasam served first · Contact: {site.phoneDisplay}
+                    Authentic banana-leaf service · Contact: {site.phoneDisplay}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
@@ -212,30 +212,13 @@ export function Lunch() {
                 {lunchMenu.map((item, index) => (
                   <div
                     key={item.name}
-                    className={`group flex items-center gap-3.5 rounded-xl border p-4 transition duration-300 hover:shadow-md ${
-                      index < 2
-                        ? "border-gold/60 bg-gradient-to-r from-gold/10 to-ivory"
-                        : "border-gold/25 bg-ivory hover:border-gold hover:bg-white"
-                    }`}
+                    className="group flex items-center gap-3.5 rounded-xl border border-gold/25 bg-ivory p-4 transition duration-300 hover:border-gold hover:bg-white hover:shadow-md"
                   >
-                    <span
-                      className={`grid size-9 shrink-0 place-items-center rounded-full font-display text-xs font-bold ${
-                        index < 2
-                          ? "bg-gold text-forest-deep shadow-sm"
-                          : "border border-gold/30 bg-cream text-gold-deep"
-                      }`}
-                    >
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full border border-gold/30 bg-cream font-display text-xs font-bold text-gold-deep">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-forest">
-                        {item.name}
-                        {index < 2 ? (
-                          <span className="ml-2 rounded bg-gold/20 px-1.5 py-0.5 text-[9px] font-bold text-forest uppercase">
-                            Served First
-                          </span>
-                        ) : null}
-                      </p>
+                      <p className="text-sm font-bold text-forest">{item.name}</p>
                       <p className="mt-0.5 truncate text-[11px] text-muted">{item.description}</p>
                     </div>
                   </div>
