@@ -38,14 +38,6 @@ export function SectionHeading({
           {description}
         </p>
       ) : null}
-      <div
-        className={`mt-7 flex items-center gap-3 ${align === "center" ? "justify-center" : ""}`}
-        aria-hidden="true"
-      >
-        <span className="h-px w-12 bg-gold/50" />
-        <span className="h-1.5 w-1.5 rotate-45 border border-gold" />
-        <span className="h-px w-12 bg-gold/50" />
-      </div>
     </div>
   );
 }
