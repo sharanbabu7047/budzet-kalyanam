@@ -62,7 +62,7 @@ export const packageInclusions: {
   },
   {
     title: "Electricity – 100 Units FREE",
-    detail: "100 units of electricity included without additional cost",
+    detail: "100 units included free (Extra usage at ₹20 per unit)",
     icon: "zap",
   },
   {
@@ -97,7 +97,7 @@ export const packageInclusions: {
   },
 ];
 
-/** BREAKFAST MENU (Exact 8 items in requested order) */
+/** BREAKFAST MENU (Exact 10 items in requested order) */
 export const breakfastMenu: { name: string; description: string }[] = [
   { name: "Sweet", description: "Traditional sweet delight" },
   { name: "Idli", description: "Steamed soft rice cakes" },
@@ -105,7 +105,12 @@ export const breakfastMenu: { name: string; description: string }[] = [
   { name: "Pongal", description: "Traditional ghee ven pongal" },
   {
     name: "Poori / Dosa / Uthappam",
-    description: "Freshly prepared varieties (select your preferred style)",
+    description: "Freshly prepared varieties (select your preferred style below)",
+  },
+  { name: "Sambar", description: "Traditional spiced lentil and vegetable sambar" },
+  {
+    name: "White Chutney + Red / Green Chutney",
+    description: "Freshly ground coconut white chutney and spicy red/green chutney",
   },
   { name: "Coffee / Tea", description: "Hot authentic South Indian filter coffee & tea" },
   { name: "Water Bottle", description: "Packaged drinking water bottle for each guest" },
@@ -117,7 +122,11 @@ export const breakfastVarieties = {
   poori: {
     category: "Poori",
     title: "Poori",
-    options: ["Poori + Masala/Channa/Kurma"],
+    options: [
+      "Poori + Masala",
+      "Poori + Channa",
+      "Poori + Kurma",
+    ],
   },
   dosa: {
     category: "Dosa",
@@ -147,9 +156,9 @@ export const breakfastVarieties = {
   ],
 };
 
-/** LUNCH MENU (Exact 14 items in requested order with Vadai & Payasam first) */
+/** LUNCH MENU (Exact 14 items in requested order with Vada & Payasam first) */
 export const lunchMenu: { name: string; description: string }[] = [
-  { name: "Vadai", description: "Crisp traditional savory vadai" },
+  { name: "Vada", description: "Crisp traditional savory vada" },
   { name: "Payasam", description: "Auspicious rich festive sweet pudding" },
   { name: "Rice", description: "Steamed premium white rice" },
   { name: "Kuthu", description: "Traditional spiced vegetable kootu" },
@@ -165,40 +174,97 @@ export const lunchMenu: { name: string; description: string }[] = [
   { name: "300 Banana Leaves", description: "Sacred banana leaf dining for 300 guests" },
 ];
 
-/** DINNER MENU (Exact 11 items in requested order) */
+/** DINNER MENU (Exact 13 items in requested order) */
 export const dinnerMenu: { name: string; description: string }[] = [
   { name: "Gulab Jamun", description: "Soft melt-in-the-mouth sweet dumplings" },
   { name: "Cutlet / Vada / Pokada", description: "Hot crispy evening snack specialty" },
-  { name: "Sambar Sadam", description: "Rich flavorful bisibele/sambar rice" },
+  { name: "Kuttu", description: "Traditional wholesome spiced vegetable dish" },
+  { name: "Poriyal", description: "Fresh tempered vegetable stir-fry" },
+  {
+    name: "Sambar Sadam / Besi Veda Bath / Kadamba Sadam",
+    description: "Rich flavorful traditional mixed specialty rice",
+  },
+  { name: "Chips / Appadam", description: "Crunchy evening accompaniments" },
   { name: "White Rice", description: "Steamed hot white rice" },
   { name: "Rasam", description: "Tangy pepper and cumin digestive broth" },
-  { name: "Vatha Kolambu", description: "Traditional tangy South Indian gravy" },
+  { name: "Vatha Kolabu", description: "Traditional tangy South Indian gravy" },
   { name: "Curd Rice", description: "Tempered soothing curd rice with mustard" },
-  { name: "Chips / Appadam", description: "Crunchy accompaniments" },
   { name: "Pickle", description: "Tangy South Indian spiced pickle" },
   { name: "Water Bottle", description: "Packaged drinking water bottle" },
   { name: "300 Plates / Banana Leaves", description: "Dining service for 300 guests" },
 ];
 
-/** ADD-ONS (Renamed from Toppings) */
-export const addOns = [
+export interface AddOnItem {
+  title: string;
+  price: string;
+  unit?: string;
+  description: string;
+  intimatedLater?: boolean;
+}
+
+/** ADD-ONS */
+export const addOns: AddOnItem[] = [
   {
-    title: "Veg Biryani + Raita",
-    price: "₹50",
+    title: "Veg Biryani + Brinjal Curry",
+    price: "₹100 each",
     unit: "per person",
-    description: "Aromatic vegetable dum biryani served with chilled mixed veg raita",
+    description: "Fragrant vegetable biryani served with authentic spiced brinjal curry (GST applicable)",
   },
   {
-    title: "Chapati + Kurma / Channa / Paneer Masala",
-    price: "₹50",
+    title: "Birinji + Kurma",
+    price: "₹100",
     unit: "per person",
-    description: "Soft layered chapatis with your choice of Kurma, Channa, or Paneer Masala",
+    description: "Flavored South Indian spiced birinji rice paired with rich vegetable kurma (GST applicable)",
   },
   {
-    title: "Ice Cream",
+    title: "Fried Rice + Ketchep",
+    price: "₹100",
+    unit: "per person",
+    description: "Wok-tossed vegetable fried rice served with tangy ketchup (GST applicable)",
+  },
+  {
+    title: "Palav + Raita",
+    price: "₹100",
+    unit: "per person",
+    description: "Aromatic vegetable palav prepared with whole spices, served with fresh raita (GST applicable)",
+  },
+  {
+    title: "Noodles + Sauce",
+    price: "₹100",
+    unit: "per person",
+    description: "Stir-fried savory vegetable noodles accompanied by delectable sauce (GST applicable)",
+  },
+  {
+    title: "Chappati + Kurma / Chenna / Panner Masala",
     price: "₹50",
     unit: "per person",
-    description: "Delightful dessert scoop served chilled to all guests",
+    description: "Soft layered chappatis with your choice of Kurma, Chenna, or Panner Masala (GST applicable)",
+  },
+  {
+    title: "Extra Desert",
+    price: "₹50",
+    unit: "per person",
+    description: "Additional sweet delicacy or dessert serving for your guests (GST applicable)",
+  },
+  {
+    title: "Extra Savory",
+    price: "₹50",
+    unit: "per person",
+    description: "Crispy additional savory snack serving to complement the feast (GST applicable)",
+  },
+  {
+    title: "Diesel",
+    price: "Price will be intimated later.",
+    unit: "Additional Service",
+    description: "Fuel provision for generator and venue operations. Price will be intimated later upon booking confirmation.",
+    intimatedLater: true,
+  },
+  {
+    title: "Generator",
+    price: "Price will be intimated later.",
+    unit: "Additional Service",
+    description: "Uninterrupted heavy-duty power backup generator facility. Price will be intimated later upon booking confirmation.",
+    intimatedLater: true,
   },
 ];
 
@@ -242,19 +308,20 @@ export const pricingRows = [
     emphasis: true,
   },
   {
-    description: "Security Deposit",
-    amount: site.securityDeposit,
-    note: "Collected separately as security deposit for damages and liability",
-  },
-  {
     description: "GST",
     amount: site.gst,
-    note: "Extra on applicable package charges",
+    note: "Extra at 18% on the package amount. GST is applicable for all ADD-ON services. (No GST on Security Deposit)",
+  },
+  {
+    description: "Security Deposit",
+    amount: site.securityDeposit,
+    note: "Collected separately as security deposit for damages and liability. No GST on Security Deposit.",
   },
 ] as const;
 
 export const depositPolicy = [
   "A Security Deposit of ₹1,00,000 is required separately from the package amount.",
+  "No GST on Security Deposit (Security Deposit is completely exempt from GST).",
   "The Security Deposit is collected for venue security and damage-related purposes.",
   "After the event, if the mandapam is returned without damages, issues or pending liabilities, the Security Deposit is settled as per policy.",
   "If damages or other issues occur, applicable deductions may be made according to the mandapam's policies.",
@@ -404,14 +471,14 @@ export const faqs = [
       "Our clearly stated policy is: No Cancellation, No Refund.",
   },
   {
-    question: "What are the Security Deposit details?",
+    question: "What are the Security Deposit and GST details?",
     answer:
-      "A Security Deposit of ₹1,00,000 is collected separately from the package amount for venue security and damage-related purposes. 18% GST is extra on applicable charges.",
+      "A Security Deposit of ₹1,00,000 is collected separately from the package amount for venue security and damage-related purposes. Strictly No GST on Security Deposit. 18% GST is extra and charged on the ₹1,00,000 package amount, and GST is applicable for all ADD-ON services.",
   },
   {
-    question: "What ADD-ONS are available for the food menu?",
+    question: "What ADD-ONS are available for the food menu and venue?",
     answer:
-      "We offer Veg Biryani + Raita (₹50 per person), Chapati + Kurma / Channa / Paneer Masala (₹50 per person), and Ice Cream (₹50 per person).",
+      "We offer Veg Biryani + Brinjal Curry (₹100 each), Birinji + Kurma (₹100), Fried Rice + Ketchep (₹100), Palav + Raita (₹100), Noodles + Sauce (₹100), Chappati + Kurma / Chenna / Panner Masala (₹50), Extra Desert (₹50), and Extra Savory (₹50). We also provide Diesel and Generator (Price will be intimated later). GST is applicable for all ADD-ON services.",
   },
   {
     question: "What additional services can be arranged on request?",

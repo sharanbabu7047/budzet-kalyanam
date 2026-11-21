@@ -11,6 +11,7 @@ import {
 import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
 import { WeddingPackage } from "@/components/sections/wedding-package";
+import { PromoPopup } from "@/components/promo-popup";
 import { site } from "@/lib/site-data";
 import { containerClass, goldButtonClass } from "@/lib/ui";
 
@@ -39,6 +40,9 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
+
+      {/* Promotional Pop-up Modal on Home Page Load */}
+      <PromoPopup />
 
       {/* 2. Hero Section */}
       <Hero />
@@ -77,7 +81,7 @@ export default function Home() {
                 Package &amp; Pricing
               </h3>
               <p className="mt-2 text-xs leading-5 text-ivory/60">
-                Complete ₹1,00,000 package inclusions, Security Deposit &amp; GST details.
+                Complete ₹1,00,000 package inclusions, GST (18%) &amp; Security Deposit (No GST).
               </p>
               <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-soft transition group-hover:translate-x-1">
                 View Package Details <ArrowRight className="size-3" />

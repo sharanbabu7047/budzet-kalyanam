@@ -85,7 +85,10 @@ export function Hero() {
               <span className="font-display text-gold-gradient block text-4xl font-bold leading-none sm:text-5xl">
                 {site.packagePrice}
               </span>
-              <span className="mt-1 block text-[10px] tracking-[0.2em] text-ivory/55 uppercase">
+              <span className="mt-1 block text-[10px] font-semibold text-gold-soft uppercase tracking-wider">
+                + {site.gst}
+              </span>
+              <span className="mt-0.5 block text-[10px] tracking-[0.18em] text-ivory/55 uppercase">
                 Timings: {site.bookingTiming}
               </span>
             </div>

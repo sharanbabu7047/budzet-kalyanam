@@ -138,10 +138,11 @@ export function BookingGateway() {
       `• One Room Each for Bride and Groom`,
       `---------------------------------`,
       `*Amount Paid (${tier.label}):* ${tier.amount}`,
+      `*Package Price:* ${site.packagePrice}`,
+      `*GST:* ${site.gst} (Applicable for package & all ADD-ON services)`,
+      `*Security Deposit:* ${site.securityDeposit} (No GST on Security Deposit - Payable before event)`,
       `*Payment Mode:* ${paymentMethod.toUpperCase()}`,
       transactionRef ? `*Ref / UTR No.:* ${transactionRef}` : "",
-      `*Security Deposit:* ${site.securityDeposit} (Payable before event)`,
-      `*GST:* ${site.gst} applicable`,
       `*Policy:* ${site.cancellationPolicy}`,
       `---------------------------------`,
       `*Mandapam Address:* ${site.address}`,
@@ -734,7 +735,7 @@ export function BookingGateway() {
                     </div>
 
                     <div className="mt-4 border-t border-gold/20 pt-3 text-[11px] leading-relaxed text-ivory/70 text-justify">
-                      Note: The ₹1,00,000 Security Deposit is collected separately for security &amp; damage prevention, and refunded as per policy if returned without issues. Applicable 18% GST is extra. Policy: {site.cancellationPolicy}
+                      Note: GST (18%) is extra on the ₹1,00,000 package amount and is applicable for all ADD-ON services. The ₹1,00,000 Security Deposit is collected separately for security &amp; damage prevention (No GST on Security Deposit), and refunded as per policy if returned without issues. Policy: {site.cancellationPolicy}
                     </div>
                   </div>
                 </div>
@@ -814,6 +815,14 @@ export function BookingGateway() {
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-muted">Total Package Price</span>
                     <span className="font-semibold text-forest">{site.packagePrice}</span>
+                  </div>
+                  <div className="mt-2 flex items-center justify-between text-sm">
+                    <span className="text-muted">GST</span>
+                    <span className="font-semibold text-forest">{site.gst} (Applicable on package &amp; all ADD-ONs)</span>
+                  </div>
+                  <div className="mt-2 flex items-center justify-between text-sm">
+                    <span className="text-muted">Security Deposit</span>
+                    <span className="font-semibold text-forest">{site.securityDeposit} (No GST on Security Deposit)</span>
                   </div>
                   <div className="mt-2 flex items-center justify-between text-sm">
                     <span className="text-muted">Payment Tier ({paymentTiers[paymentTier].label})</span>
