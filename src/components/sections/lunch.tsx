@@ -30,7 +30,7 @@ import { containerClass, goldButtonClass } from "@/lib/ui";
 type MenuTab = "breakfast" | "lunch" | "dinner" | "addons";
 
 export function Lunch() {
-  const [activeTab, setActiveTab] = useState<MenuTab>("lunch");
+  const [activeTab, setActiveTab] = useState<MenuTab>("breakfast");
   const [expandedVariety, setExpandedVariety] = useState<string | null>("all");
 
   return (
@@ -86,18 +86,6 @@ export function Lunch() {
         <div className="mt-10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
           <button
             type="button"
-            onClick={() => setActiveTab("lunch")}
-            className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition ${
-              activeTab === "lunch"
-                ? "bg-forest text-gold-soft shadow-md border border-gold/40"
-                : "bg-ivory text-forest hover:bg-white border border-gold/20"
-            }`}
-          >
-            <Sun className="size-3.5" />
-            Lunch Menu (14 Items)
-          </button>
-          <button
-            type="button"
             onClick={() => setActiveTab("breakfast")}
             className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition ${
               activeTab === "breakfast"
@@ -107,6 +95,18 @@ export function Lunch() {
           >
             <Coffee className="size-3.5" />
             Breakfast Menu &amp; Varieties (10 Items)
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("lunch")}
+            className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition ${
+              activeTab === "lunch"
+                ? "bg-forest text-gold-soft shadow-md border border-gold/40"
+                : "bg-ivory text-forest hover:bg-white border border-gold/20"
+            }`}
+          >
+            <Sun className="size-3.5" />
+            Lunch Menu (14 Items)
           </button>
           <button
             type="button"
@@ -134,101 +134,7 @@ export function Lunch() {
           </button>
         </div>
 
-        {/* 1. LUNCH MENU TAB */}
-        {activeTab === "lunch" && (
-          <div className="mt-10">
-            <Reveal delay={80}>
-              <div className="overflow-hidden rounded-[2rem] border border-gold/30 bg-ivory shadow-lux">
-                <div className="relative aspect-[16/9] w-full bg-forest-deep sm:aspect-[21/9]">
-                  <Image
-                    src="/images/traditional-lunch-spread.jpg"
-                    alt="Traditional South Indian Meals on Banana Leaf with Vadai and Payasam"
-                    fill
-                    priority
-                    sizes="(max-width: 1280px) 100vw, 1200px"
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
-
-                  {/* Top floating pill */}
-                  <div className="absolute top-4 left-4 sm:top-6 sm:left-6 flex flex-wrap gap-2">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-forest-deep/85 px-4 py-1.5 text-[11px] font-semibold tracking-wider text-gold-soft uppercase backdrop-blur-md">
-                      <Leaf className="size-3.5 text-gold" aria-hidden="true" />
-                      Authentic Banana Leaf Lunch Feast
-                    </span>
-                    <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-forest-deep/85 px-3.5 py-1.5 text-[11px] font-semibold text-ivory backdrop-blur-md">
-                      <Droplets className="size-3.5 text-gold-soft" />
-                      {site.cookingWater}
-                    </span>
-                  </div>
-
-                  {/* Bottom bar inside image */}
-                  <div className="absolute right-4 bottom-4 left-4 flex flex-wrap items-center justify-between gap-3 sm:right-6 sm:bottom-6 sm:left-6">
-                    <div className="inline-flex items-center gap-2.5 rounded-full border border-gold/50 bg-forest-deep/90 px-4 py-2 text-xs font-semibold text-ivory shadow-lg backdrop-blur-md">
-                      <Check className="size-4 text-gold-soft" aria-hidden="true" />
-                      Package Option: Lunch for {site.guestCount} Members Included
-                    </div>
-                    <a
-                      href={site.phoneHref}
-                      className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-1.5 text-xs font-bold text-forest-deep shadow-md hover:bg-gold-soft"
-                    >
-                      <Phone className="size-3.5" />
-                      Contact: {site.phoneDisplay}
-                    </a>
-                  </div>
-                </div>
-
-                {/* Sub-banner caption */}
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-gold/20 bg-forest-deep px-6 py-4 text-ivory sm:px-8">
-                  <p className="text-xs leading-relaxed text-ivory/85 text-justify sm:text-sm">
-                    Traditional lunch served on fresh banana leaves — complete with vadai, payasam, steamed rice, kuthu, poriyal, sambar, rasam, vatha kolambu, buttermilk, pickle, salt, appadam, packaged Water Bottle, and 300 banana leaves.
-                  </p>
-                  <span className="shrink-0 text-xs font-semibold text-gold-soft">
-                    ₹1,00,000 Package Inclusive Choice
-                  </span>
-                </div>
-              </div>
-            </Reveal>
-
-            {/* Lunch Items Grid */}
-            <div className="mt-10">
-              <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <h3 className="font-display text-2xl font-semibold text-forest sm:text-3xl">
-                    Lunch Menu — In Exact Serving Order
-                  </h3>
-                  <p className="mt-1 text-xs text-muted">
-                    Authentic banana-leaf service · Contact: {site.phoneDisplay}
-                  </p>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="rounded-full border border-gold/30 bg-ivory px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-gold-deep uppercase">
-                    {lunchMenu.length} items
-                  </span>
-                </div>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {lunchMenu.map((item, index) => (
-                  <div
-                    key={item.name}
-                    className="group flex items-center gap-3.5 rounded-xl border border-gold/25 bg-ivory p-4 transition duration-300 hover:border-gold hover:bg-white hover:shadow-md"
-                  >
-                    <span className="grid size-9 shrink-0 place-items-center rounded-full border border-gold/30 bg-cream font-display text-xs font-bold text-gold-deep">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-sm font-bold text-forest">{item.name}</p>
-                      <p className="mt-0.5 truncate text-[11px] text-muted">{item.description}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* 2. BREAKFAST MENU TAB */}
+        {/* 1. BREAKFAST MENU TAB */}
         {activeTab === "breakfast" && (
           <div className="mt-10">
             <Reveal delay={80}>
@@ -408,6 +314,100 @@ export function Lunch() {
                 </div>
               </div>
             </Reveal>
+          </div>
+        )}
+
+        {/* 2. LUNCH MENU TAB */}
+        {activeTab === "lunch" && (
+          <div className="mt-10">
+            <Reveal delay={80}>
+              <div className="overflow-hidden rounded-[2rem] border border-gold/30 bg-ivory shadow-lux">
+                <div className="relative aspect-[16/9] w-full bg-forest-deep sm:aspect-[21/9]">
+                  <Image
+                    src="/images/traditional-lunch-spread.jpg"
+                    alt="Traditional South Indian Meals on Banana Leaf with Vadai and Payasam"
+                    fill
+                    priority
+                    sizes="(max-width: 1280px) 100vw, 1200px"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+
+                  {/* Top floating pill */}
+                  <div className="absolute top-4 left-4 sm:top-6 sm:left-6 flex flex-wrap gap-2">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-forest-deep/85 px-4 py-1.5 text-[11px] font-semibold tracking-wider text-gold-soft uppercase backdrop-blur-md">
+                      <Leaf className="size-3.5 text-gold" aria-hidden="true" />
+                      Authentic Banana Leaf Lunch Feast
+                    </span>
+                    <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-forest-deep/85 px-3.5 py-1.5 text-[11px] font-semibold text-ivory backdrop-blur-md">
+                      <Droplets className="size-3.5 text-gold-soft" />
+                      {site.cookingWater}
+                    </span>
+                  </div>
+
+                  {/* Bottom bar inside image */}
+                  <div className="absolute right-4 bottom-4 left-4 flex flex-wrap items-center justify-between gap-3 sm:right-6 sm:bottom-6 sm:left-6">
+                    <div className="inline-flex items-center gap-2.5 rounded-full border border-gold/50 bg-forest-deep/90 px-4 py-2 text-xs font-semibold text-ivory shadow-lg backdrop-blur-md">
+                      <Check className="size-4 text-gold-soft" aria-hidden="true" />
+                      Package Option: Lunch for {site.guestCount} Members Included
+                    </div>
+                    <a
+                      href={site.phoneHref}
+                      className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-1.5 text-xs font-bold text-forest-deep shadow-md hover:bg-gold-soft"
+                    >
+                      <Phone className="size-3.5" />
+                      Contact: {site.phoneDisplay}
+                    </a>
+                  </div>
+                </div>
+
+                {/* Sub-banner caption */}
+                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-gold/20 bg-forest-deep px-6 py-4 text-ivory sm:px-8">
+                  <p className="text-xs leading-relaxed text-ivory/85 text-justify sm:text-sm">
+                    Traditional lunch served on fresh banana leaves — complete with vadai, payasam, steamed rice, kuthu, poriyal, sambar, rasam, vatha kolambu, buttermilk, pickle, salt, appadam, packaged Water Bottle, and 300 banana leaves.
+                  </p>
+                  <span className="shrink-0 text-xs font-semibold text-gold-soft">
+                    ₹1,00,000 Package Inclusive Choice
+                  </span>
+                </div>
+              </div>
+            </Reveal>
+
+            {/* Lunch Items Grid */}
+            <div className="mt-10">
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h3 className="font-display text-2xl font-semibold text-forest sm:text-3xl">
+                    Lunch Menu — In Exact Serving Order
+                  </h3>
+                  <p className="mt-1 text-xs text-muted">
+                    Authentic banana-leaf service · Contact: {site.phoneDisplay}
+                  </p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="rounded-full border border-gold/30 bg-ivory px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-gold-deep uppercase">
+                    {lunchMenu.length} items
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {lunchMenu.map((item, index) => (
+                  <div
+                    key={item.name}
+                    className="group flex items-center gap-3.5 rounded-xl border border-gold/25 bg-ivory p-4 transition duration-300 hover:border-gold hover:bg-white hover:shadow-md"
+                  >
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full border border-gold/30 bg-cream font-display text-xs font-bold text-gold-deep">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-forest">{item.name}</p>
+                      <p className="mt-0.5 truncate text-[11px] text-muted">{item.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         )}
 
