@@ -100,8 +100,8 @@ export const packageInclusions: {
 /** BREAKFAST MENU (Exact 10 items in requested order) */
 export const breakfastMenu: { name: string; description: string }[] = [
   { name: "Sweet", description: "Traditional sweet delight" },
-  { name: "Idli", description: "Steamed soft rice cakes" },
   { name: "Vada", description: "Crisp golden medu vada" },
+  { name: "Idli", description: "Steamed soft rice cakes" },
   { name: "Pongal", description: "Traditional ghee ven pongal" },
   {
     name: "Poori / Dosa / Uthappam",
