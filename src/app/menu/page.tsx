@@ -35,7 +35,7 @@ export default function MenuPage() {
             Have special catering or menu requests?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-ivory/70 sm:text-base">
-            We can cater additional dishes, ADD-ONS (Veg Biryani, Chapati, Ice Cream), or extra guest counts upon prior discussion.
+            We can cater additional dishes, ADD-ONS (Veg Biryani, Birinji, Fried Rice, Palav, Noodles, Chappati, Extra Desert, Extra Savory, Diesel, Generator), or extra guest counts upon prior discussion.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link href="/contact" className={goldButtonClass}>

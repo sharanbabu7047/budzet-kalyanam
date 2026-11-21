@@ -68,13 +68,13 @@ export function SiteFooter() {
             </h3>
             <ul className="mt-5 space-y-2.5 text-xs text-ivory/65">
               <li>Complete Event Package — {site.packagePrice}</li>
+              <li>GST — {site.gst} (Applicable for all ADD-ON Services)</li>
               <li>Hall rent &amp; 100 Units electricity free</li>
               <li>Purohit, pooja items, Melam + Nadhaswaram</li>
               <li>Breakfast OR Lunch for {site.guestCount} members</li>
               <li>One room each for bride &amp; groom included</li>
               <li>Event timings — {site.bookingTiming}</li>
-              <li>Security Deposit — {site.securityDeposit}</li>
-              <li>GST — {site.gst}</li>
+              <li>Security Deposit — {site.securityDeposit} (No GST)</li>
               <li>Policy — {site.cancellationPolicy}</li>
             </ul>
           </div>

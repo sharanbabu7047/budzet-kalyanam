@@ -106,7 +106,7 @@ export function Lunch() {
             }`}
           >
             <Coffee className="size-3.5" />
-            Breakfast Menu &amp; Varieties
+            Breakfast Menu &amp; Varieties (10 Items)
           </button>
           <button
             type="button"
@@ -118,7 +118,7 @@ export function Lunch() {
             }`}
           >
             <UtensilsCrossed className="size-3.5" />
-            Dinner Menu (11 Items)
+            Dinner Menu (13 Items)
           </button>
           <button
             type="button"
@@ -243,7 +243,7 @@ export function Lunch() {
                       Breakfast Menu
                     </h3>
                     <p className="mt-1 text-xs text-muted">
-                      Complete 8-item breakfast menu for 300 members (Package choice) · Contact: {site.phoneDisplay}
+                      Complete 10-item breakfast menu for 300 members (Package choice) · Contact: {site.phoneDisplay}
                     </p>
                   </div>
                   <div className="rounded-2xl border border-gold/30 bg-forest p-4 text-ivory text-right">
@@ -254,7 +254,7 @@ export function Lunch() {
                   </div>
                 </div>
 
-                {/* 8 Breakfast Menu Items in Exact Order */}
+                {/* 10 Breakfast Menu Items in Exact Order */}
                 <div className="mt-8">
                   <h4 className="text-xs font-bold tracking-wider text-gold-deep uppercase mb-4">
                     Breakfast Menu Items (Exact Order):
@@ -277,7 +277,7 @@ export function Lunch() {
                   </div>
                 </div>
 
-                {/* Breakfast Menu – Food Varieties (Structured as shown in handwritten reference image) */}
+                {/* Breakfast Menu – Food Varieties (Structured as requested) */}
                 <div className="mt-12 rounded-2xl border-2 border-gold/35 bg-white p-6 sm:p-8 shadow-sm">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gold/20 pb-4">
                     <div>
@@ -285,7 +285,7 @@ export function Lunch() {
                         Breakfast Menu – Food Varieties
                       </h4>
                       <p className="mt-1 text-xs text-muted">
-                        Select your preferred style from these organized options (as per handwritten reference)
+                        Select your preferred style from these organized options (Poori, Dosa, Uthappam)
                       </p>
                     </div>
                     <span className="rounded-full bg-gold/15 px-3 py-1 text-[11px] font-semibold text-gold-deep">
@@ -302,17 +302,23 @@ export function Lunch() {
                           Poori:
                         </span>
                         <span className="text-[11px] font-semibold text-gold-deep uppercase tracking-wider">
-                          Main Variety
+                          3 Varieties Available
                         </span>
                       </div>
-                      <div className="mt-3 rounded-lg bg-white border border-gold/20 p-4">
-                        <p className="text-sm font-semibold text-forest">
-                          Poori + Masala / Channa / Kurma
-                        </p>
-                        <p className="mt-1 text-xs text-muted">
-                          Fluffy hot pooris served with your choice of spiced potato masala, rich channa, or aromatic veg kurma.
-                        </p>
+                      <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
+                        {breakfastVarieties.poori.options.map((option) => (
+                          <div
+                            key={option}
+                            className="flex items-center gap-2 rounded-lg bg-white border border-gold/20 p-3"
+                          >
+                            <span className="size-2 rounded-full bg-gold-deep" />
+                            <span className="text-xs font-bold text-forest">{option}</span>
+                          </div>
+                        ))}
                       </div>
+                      <p className="mt-2.5 text-[11px] text-muted">
+                        Varieties: Poori + Masala / Poori + Channa / Poori + Kurma
+                      </p>
                     </div>
 
                     <div className="text-center">
@@ -420,7 +426,7 @@ export function Lunch() {
                       Dinner Menu
                     </h3>
                     <p className="mt-1 text-xs text-muted">
-                      Complete 11-item dinner feast · Contact: {site.phoneDisplay}
+                      Complete 13-item dinner feast · Contact: {site.phoneDisplay}
                     </p>
                   </div>
                   <div className="rounded-2xl border border-gold/30 bg-forest p-4 text-ivory text-right">
@@ -463,45 +469,70 @@ export function Lunch() {
             <Reveal delay={80}>
               <div className="overflow-hidden rounded-[2rem] border-2 border-gold/40 bg-ivory shadow-lux p-6 sm:p-10">
                 <div className="border-b border-gold/20 pb-6">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/15 px-3.5 py-1 text-[11px] font-bold tracking-wider text-gold-deep uppercase">
-                    <Plus className="size-3.5" />
-                    Menu Enhancements
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/15 px-3.5 py-1 text-[11px] font-bold tracking-wider text-gold-deep uppercase">
+                      <Plus className="size-3.5" />
+                      Menu Enhancements
+                    </span>
+                    <span className="inline-flex items-center rounded-full border border-forest/30 bg-forest/10 px-3 py-1 text-[11px] font-bold text-forest uppercase tracking-wider">
+                      GST Applicable for all ADD-ON Services
+                    </span>
+                  </div>
                   <h3 className="font-display mt-2 text-3xl font-bold text-forest sm:text-4xl">
                     ADD-ONS
                   </h3>
                   <p className="mt-1 text-xs text-muted max-w-xl">
-                    Upgrade and complement your event menu with these delicious add-on options. Simple, transparent per-person pricing.
+                    Upgrade and complement your event menu with these delicious add-on options. Simple, transparent per-person pricing. GST (18%) is applicable for all ADD-ON services.
                   </p>
                 </div>
 
-                <div className="mt-8 grid gap-6 sm:grid-cols-3">
+                <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {addOns.map((item) => (
                     <div
                       key={item.title}
-                      className="group rounded-2xl border-2 border-gold/30 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-lux"
+                      className="group flex flex-col justify-between rounded-2xl border-2 border-gold/30 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-lux"
                     >
-                      <div className="flex items-center justify-between border-b border-gold/15 pb-4">
-                        <span className="font-display text-4xl font-bold text-gold-deep">
-                          {item.price}
-                        </span>
-                        <span className="rounded-full bg-cream px-3 py-1 text-[11px] font-bold text-forest uppercase tracking-wider">
-                          {item.unit}
-                        </span>
+                      <div>
+                        <div className="flex items-start justify-between border-b border-gold/15 pb-4 gap-2">
+                          {item.intimatedLater ? (
+                            <div>
+                              <span className="inline-block rounded-lg bg-gold/20 px-3 py-1.5 text-xs font-bold text-forest border border-gold/40">
+                                {item.price}
+                              </span>
+                              <p className="mt-1 text-[11px] font-medium text-muted">
+                                Pricing to be confirmed
+                              </p>
+                            </div>
+                          ) : (
+                            <div>
+                              <span className="font-display text-3xl font-bold text-gold-deep">
+                                {item.price}
+                              </span>
+                              <span className="ml-2 text-[11px] font-bold text-muted uppercase">
+                                + 18% GST
+                              </span>
+                            </div>
+                          )}
+                          {item.unit && (
+                            <span className="rounded-full bg-cream px-3 py-1 text-[11px] font-bold text-forest uppercase tracking-wider shrink-0">
+                              {item.unit}
+                            </span>
+                          )}
+                        </div>
+                        <h4 className="font-display mt-5 text-xl font-bold text-forest">
+                          {item.title}
+                        </h4>
+                        <p className="mt-2 text-xs leading-5 text-muted text-justify">
+                          {item.description}
+                        </p>
                       </div>
-                      <h4 className="font-display mt-5 text-xl font-bold text-forest">
-                        {item.title}
-                      </h4>
-                      <p className="mt-2 text-xs leading-5 text-muted text-justify">
-                        {item.description}
-                      </p>
                     </div>
                   ))}
                 </div>
 
                 <div className="mt-8 rounded-xl border border-gold/30 bg-cream/70 p-4 text-xs text-muted flex items-center justify-between flex-wrap gap-3">
-                  <p>
-                    Add-ons can be selected and combined with any Breakfast, Lunch or Dinner catering.
+                  <p className="font-medium text-forest">
+                    <strong>Note:</strong> GST (18%) is applicable for all ADD-ON services. Diesel and Generator prices will be intimated later based on specific event requirements. Add-ons can be selected and combined with any Breakfast, Lunch or Dinner catering.
                   </p>
                   <a href={site.phoneHref} className="font-semibold text-gold-deep hover:underline">
                     Inquire at {site.phoneDisplay}

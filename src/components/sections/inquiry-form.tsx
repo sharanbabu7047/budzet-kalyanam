@@ -214,7 +214,7 @@ export function InquiryForm() {
             id="additionalFood"
             name="additionalFood"
             rows={3}
-            placeholder="e.g. Veg Biryani, Chapati, Ice cream, Stage Decoration, Video/Photo, Guest Rooms (AC), etc."
+            placeholder="e.g. Veg Biryani, Birinji, Fried Rice, Chappati, Diesel, Generator, Stage Decoration, Video/Photo, Guest Rooms (AC), etc."
             className={fieldClass}
           />
         </div>
