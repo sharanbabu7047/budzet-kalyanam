@@ -19,7 +19,7 @@ const highlights = [
 const stats = [
   { icon: Users, value: "300", label: "Members catered for" },
   { icon: Landmark, value: "8", label: "Services included" },
-  { icon: Clock3, value: "6 AM – 1 PM", label: "Timings" },
+  { icon: Clock3, value: "2 Slots", label: "6 AM – 2 PM | 2 PM – 10 PM" },
 ];
 
 export function About() {

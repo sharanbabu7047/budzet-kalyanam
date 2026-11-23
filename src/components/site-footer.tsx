@@ -66,14 +66,15 @@ export function SiteFooter() {
             <h3 className="text-[11px] font-semibold tracking-[0.25em] text-gold-soft uppercase">
               Package Information
             </h3>
-            <ul className="mt-5 space-y-2.5 text-xs text-ivory/65">
-              <li>Complete Event Package — {site.packagePrice}</li>
-              <li>GST — {site.gst} (Applicable for all ADD-ON Services)</li>
+            <ul className="mt-5 space-y-2 text-xs text-ivory/65">
+              <li>Package 1 (Morning: 6 AM – 2 PM) — {site.packagePrice}</li>
+              <li>Package 2 (Evening: 2 PM – 10 PM with DJ) — {site.packagePrice}</li>
+              <li>GST — {site.gst}</li>
               <li>Hall rent &amp; 100 Units electricity free</li>
-              <li>Purohit, pooja items, Melam + Nadhaswaram</li>
-              <li>Breakfast OR Lunch for {site.guestCount} members</li>
+              <li>Breakfast / Lunch / Dinner for {site.guestCount} members</li>
               <li>One room each for bride &amp; groom included</li>
-              <li>Event timings — {site.bookingTiming}</li>
+              <li>Add-on: Podi, Pachadi &amp; Ghee @ ₹25</li>
+              <li>Add-on: Extra AC Rooms @ ₹1,000/night</li>
               <li>Security Deposit — {site.securityDeposit} (No GST)</li>
               <li>Policy — {site.cancellationPolicy}</li>
             </ul>

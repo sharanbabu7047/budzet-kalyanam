@@ -66,7 +66,10 @@ export function Pricing() {
                   <Info className="mt-0.5 size-3.5 shrink-0 text-gold-deep" aria-hidden="true" />
                   <div className="w-full space-y-1.5">
                     <p className="text-justify">
-                      <strong className="font-semibold text-forest">Note:</strong> GST ({site.gst}) is applicable on the ₹1,00,000 package and for all ADD-ON services. There is strictly <strong className="text-forest">No GST on Security Deposit</strong>.
+                      <strong className="font-semibold text-forest">Note:</strong> GST ({site.gst}) is extra and applicable on all packages and services. There is strictly <strong className="text-forest">No GST on Security Deposit</strong>.
+                    </p>
+                    <p className="text-justify text-xs text-forest/90 font-medium">
+                      Popular Add-Ons: Podi, Pachadi and Ghee @ ₹25 per person · Additional AC Rooms @ ₹1,000 / night.
                     </p>
                     <p className="text-justify text-forest font-semibold">
                       Policy: {site.cancellationPolicy}

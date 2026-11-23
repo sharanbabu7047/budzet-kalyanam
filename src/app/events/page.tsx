@@ -5,14 +5,12 @@ import {
   ArrowRight,
   Briefcase,
   Building,
-  Calendar,
   CheckCircle2,
   Mic,
   MonitorPlay,
   PartyPopper,
   Phone,
   Presentation,
-  ShieldCheck,
   Sparkles,
   Users2,
   Volume2,
@@ -23,7 +21,7 @@ import { PageBanner } from "@/components/ui/page-banner";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { site } from "@/lib/site-data";
-import { containerClass, goldButtonClass, darkOutlineButtonClass } from "@/lib/ui";
+import { containerClass, goldButtonClass } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Events and Celebrations",
