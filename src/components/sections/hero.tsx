@@ -78,18 +78,18 @@ export function Hero() {
                 Complete Event Package
               </span>
               <p className="mt-1.5 text-xs leading-5 text-ivory/65">
-                Hall rent · Electricity 100 units free · Purohit · Pooja · Melam + Nadhaswaram · Channel music · 2 Rooms · Food for 300
+                Hall rent · Electricity 100 units free · Purohit / DJ · Channel music · 2 Rooms · Food for 300
               </p>
             </div>
             <div className="shrink-0 border-gold/30 sm:border-l sm:pl-6">
-              <span className="font-display text-gold-gradient block text-4xl font-bold leading-none sm:text-5xl">
+              <span className="font-sans text-gold-gradient block text-4xl font-bold leading-none sm:text-5xl">
                 {site.packagePrice}
               </span>
               <span className="mt-1 block text-[10px] font-semibold text-gold-soft uppercase tracking-wider">
                 + {site.gst}
               </span>
-              <span className="mt-0.5 block text-[10px] tracking-[0.18em] text-ivory/55 uppercase">
-                Timings: {site.bookingTiming}
+              <span className="mt-0.5 block text-[10px] tracking-[0.12em] text-ivory/65 uppercase font-medium">
+                6 AM – 2 PM | 2 PM – 10 PM
               </span>
             </div>
           </div>

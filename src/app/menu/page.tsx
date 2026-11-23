@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Droplets, Phone, UtensilsCrossed } from "lucide-react";
+import { ArrowRight, Phone, UtensilsCrossed } from "lucide-react";
 import { PageBanner } from "@/components/ui/page-banner";
 import { Lunch } from "@/components/sections/lunch";
 import { AdditionalServices } from "@/components/sections/additional-services";
