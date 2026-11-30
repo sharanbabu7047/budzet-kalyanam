@@ -1,25 +1,25 @@
 import Image from "next/image";
-import { CheckCircle2, Clock3, Landmark, Users } from "lucide-react";
+import { CheckCircle2, Landmark, Sparkles, Users } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
 import { site } from "@/lib/site-data";
 import { containerClass } from "@/lib/ui";
 
 const highlights = [
-  "Traditional auspicious event atmosphere",
-  "Convenient, well-organised arrangements",
-  "Hall rental with 100 units electricity free",
-  "Purohit and pooja samagri arrangements",
-  "Melam + Nadhaswaram and channel music",
-  "Dedicated rooms for bride and groom",
-  "Breakfast OR Lunch for 300 members",
-  "Affordable, transparent pricing (₹1,00,000)",
+  "Directly adjacent to Sri Kodhanda Ramar Temple",
+  "Sacred spiritual aura and Vedic tranquility",
+  "Auspicious Agraharam heritage setting in Korattur",
+  "Concept: Complete event within your specific budget",
+  "Spacious air-conditioned traditional ceremony hall",
+  "Dedicated dining hall with fresh banana-leaf service",
+  "Traditional cooking prepared hygienically using RO water",
+  "Convenient location near Thadan Kuppam Bus Stop",
 ];
 
 const stats = [
-  { icon: Users, value: "300", label: "Members catered for" },
-  { icon: Landmark, value: "8", label: "Services included" },
-  { icon: Clock3, value: "6 AM – 1 PM", label: "Timings" },
+  { icon: Landmark, value: "Adjacent", label: "To Sri Ramar Temple" },
+  { icon: Sparkles, value: "Budget", label: "Specific Budget Planning" },
+  { icon: Users, value: "300+", label: "Dining Hall Capacity" },
 ];
 
 export function About() {
@@ -33,7 +33,7 @@ export function About() {
               <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-gold/25 shadow-lux">
                 <Image
                   src="/images/gallery/mandapam-01.webp"
-                  alt={`${site.name} — Authentic Mandapam View`}
+                  alt={`${site.name} — Authentic Mandapam View Adjacent to Sri Ramar Temple`}
                   fill
                   priority
                   sizes="(max-width: 1024px) 90vw, 45vw"
@@ -48,26 +48,40 @@ export function About() {
           <Reveal delay={120}>
             <div>
               <SectionHeading
-                eyebrow="About the mandapam"
+                eyebrow="Spiritual Sanctuary · Adjacent to Sri Ramar Temple"
                 align="left"
                 title={
                   <>
-                    A sacred space for
-                    <span className="text-gold-deep"> every tradition.</span>
+                    Sacred Divine Presence,
+                    <span className="text-gold-deep"> Celebrations Within Your Budget.</span>
                   </>
                 }
                 description={
                   <>
-                    {site.name} brings together the beauty of traditional South
-                    Indian culture and the ease of thoughtful planning. From the
-                    moment guests arrive to the final meal served, the essentials
-                    are taken care of — so families and organizers can stay present in every
-                    ritual, ceremony and celebration.
+                    Located directly adjacent to the historic Sri Kodhanda Ramalayam Temple
+                    in the peaceful heritage Agraharam of Korattur, {site.name} carries a
+                    revered spiritual aura. Every marriage and sacred ceremony begins under the
+                    divine blessings of Lord Sri Rama, surrounded by traditional devotion, Vedic
+                    sanctity, and classical Melam + Nadhaswaram.
                   </>
                 }
               />
 
-              <ul className="mt-9 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              {/* Concept Sales Highlight Box */}
+              <div className="mt-6 rounded-2xl border-2 border-gold/30 bg-gold/10 p-5 text-forest">
+                <p className="text-[11px] font-bold text-gold-deep uppercase tracking-[0.2em]">
+                  Concept Sales: Event Completion Within Specific Budget
+                </p>
+                <p className="mt-2 text-xs leading-6 text-ink/85 text-justify">
+                  Our core philosophy is simple: enabling every family to achieve the complete,
+                  flawless fulfillment of their marriage, reception, or sacred function within their
+                  specific planned budget. Through transparent terms, dedicated coordination, and
+                  all-inclusive planning, we eliminate financial anxiety so you can focus entirely on
+                  celebrating with sacred joy.
+                </p>
+              </div>
+
+              <ul className="mt-7 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                 {highlights.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2

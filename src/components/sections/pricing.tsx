@@ -66,7 +66,7 @@ export function Pricing() {
                   <Info className="mt-0.5 size-3.5 shrink-0 text-gold-deep" aria-hidden="true" />
                   <div className="w-full space-y-1.5">
                     <p className="text-justify">
-                      <strong className="font-semibold text-forest">Note:</strong> GST ({site.gst}) is applicable on the ₹1,00,000 package and for all ADD-ON services. There is strictly <strong className="text-forest">No GST on Security Deposit</strong>.
+                      <strong className="font-semibold text-forest">Note:</strong> GST ({site.gst}) is applicable on Package A, Package B, Package A &amp; B, Package C, and for all ADD-ON services. There is strictly <strong className="text-forest">No GST on Security Deposit</strong>.
                     </p>
                     <p className="text-justify text-forest font-semibold">
                       Policy: {site.cancellationPolicy}
@@ -131,7 +131,7 @@ export function Pricing() {
                   18% GST Extra
                 </p>
                 <p className="mt-3 text-xs leading-6 text-ivory/80 text-justify">
-                  GST is charged at 18% on the ₹1,00,000 package amount and is applicable for all ADD-ON services. Strictly No GST on Security Deposit.
+                  GST is charged at 18% on Package A/B (₹1,00,000), Package A&amp;B (₹2,00,000), Package C (₹20,000/₹40,000), and is applicable for all ADD-ON services. Strictly No GST on Security Deposit.
                 </p>
               </div>
             </div>

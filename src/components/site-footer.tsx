@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Flower2, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Flower2, Mail, MapPin, Phone } from "lucide-react";
 import { navLinks, site } from "@/lib/site-data";
 import { containerClass } from "@/lib/ui";
 
@@ -16,12 +16,12 @@ export function SiteFooter() {
               <div>
                 <p className="font-display text-lg font-semibold">{site.name}</p>
                 <p className="text-[9px] tracking-[0.28em] text-gold-soft uppercase">
-                  Kalyana Mandapam
+                  Kalyana Mandapam - A/C
                 </p>
               </div>
             </div>
             <p className="mt-5 max-w-sm text-xs leading-6 text-ivory/60 text-justify">
-              {site.description} Complete event package for {site.packagePrice} with hall rent, 100 units electricity free, purohit, pooja items, Melam + Nadhaswaram, channel music, bride &amp; groom rooms, and food for 300 members.
+              Adjacent to the sacred Sri Kodhanda Ramar Temple in Agraharam, Korattur. Fulfilling your marriage, reception, or family event within your specific planned budget with spiritual sanctity and transparent service.
             </p>
             <div className="mt-6 space-y-2.5 text-xs">
               <a
@@ -30,6 +30,13 @@ export function SiteFooter() {
               >
                 <Phone className="size-3.5 text-gold-soft" aria-hidden="true" />
                 {site.phoneDisplay}
+              </a>
+              <a
+                href={site.emailHref}
+                className="flex items-center gap-2.5 text-ivory/80 transition hover:text-gold-soft"
+              >
+                <Mail className="size-3.5 text-gold-soft" aria-hidden="true" />
+                {site.email}
               </a>
               <a
                 href={site.mapsUrl}
@@ -64,18 +71,16 @@ export function SiteFooter() {
 
           <div>
             <h3 className="text-[11px] font-semibold tracking-[0.25em] text-gold-soft uppercase">
-              Package Information
+              Venue Standards &amp; Policies
             </h3>
             <ul className="mt-5 space-y-2.5 text-xs text-ivory/65">
-              <li>Complete Event Package — {site.packagePrice}</li>
-              <li>GST — {site.gst} (Applicable for all ADD-ON Services)</li>
-              <li>Hall rent &amp; 100 Units electricity free</li>
-              <li>Purohit, pooja items, Melam + Nadhaswaram</li>
-              <li>Breakfast OR Lunch for {site.guestCount} members</li>
-              <li>One room each for bride &amp; groom included</li>
-              <li>Event timings — {site.bookingTiming}</li>
-              <li>Security Deposit — {site.securityDeposit} (No GST)</li>
-              <li>Policy — {site.cancellationPolicy}</li>
+              <li>Air-conditioned event hall &amp; dining hall</li>
+              <li>{site.cookingWater}</li>
+              <li>Packaged drinking water bottle for guests</li>
+              <li>Security Deposit: {site.securityDeposit} (Strictly No GST)</li>
+              <li>Policy: {site.cancellationPolicy}</li>
+              <li>Landmark: Near {site.busStop}</li>
+              <li>{site.highwayAccess}</li>
             </ul>
           </div>
 

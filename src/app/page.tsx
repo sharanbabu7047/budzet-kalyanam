@@ -81,7 +81,7 @@ export default function Home() {
                 Package &amp; Pricing
               </h3>
               <p className="mt-2 text-xs leading-5 text-ivory/60">
-                Complete ₹1,00,000 package inclusions, GST (18%) &amp; Security Deposit (No GST).
+                Transparent packages with all core inclusions and flexible event options.
               </p>
               <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-soft transition group-hover:translate-x-1">
                 View Package Details <ArrowRight className="size-3" />
@@ -96,10 +96,10 @@ export default function Home() {
                 <UtensilsCrossed className="size-5" />
               </div>
               <h3 className="font-display mt-5 text-xl font-semibold text-ivory">
-                Traditional Food Menus
+                Catering &amp; Menus
               </h3>
               <p className="mt-2 text-xs leading-5 text-ivory/60">
-                Breakfast OR Lunch included for 300 members, Dinner &amp; ADD-ONS.
+                Traditional banana-leaf meals, varieties, and custom event ADD-ONS.
               </p>
               <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-soft transition group-hover:translate-x-1">
                 View Food Menus <ArrowRight className="size-3" />
@@ -135,7 +135,7 @@ export default function Home() {
                 Location &amp; Timings
               </h3>
               <p className="mt-2 text-xs leading-5 text-ivory/60">
-                {site.locationDirections} Timings: {site.bookingTiming}.
+                Korattur Agraharam landmark near Thadan Kuppam Bus Stop and Sri Ramar Temple.
               </p>
               <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-soft transition group-hover:translate-x-1">
                 Get Directions <ArrowRight className="size-3" />

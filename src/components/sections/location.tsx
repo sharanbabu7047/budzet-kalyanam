@@ -62,14 +62,24 @@ export function Location() {
                     Conveniently located in Annai Nagar, Agraharam, Korattur. Please use the Google Maps link or call us directly for directions on your event day.
                   </p>
                   {/* Exact landmark statement as requested */}
-                  <div className="mt-4 rounded-xl border border-gold/30 bg-gold/10 p-3.5 text-xs text-forest">
+                  <div className="mt-4 rounded-xl border border-gold/30 bg-gold/10 p-4 text-xs text-forest">
                     <p className="flex items-center gap-2 font-bold text-gold-deep uppercase tracking-wider text-[10px]">
                       <Compass className="size-3.5" />
-                      Key Landmark &amp; Directions
+                      LOCATION: GPS &amp; Landmarks
                     </p>
-                    <p className="mt-1 font-semibold text-forest">
-                      {site.locationDirections}
-                    </p>
+                    <div className="mt-2 space-y-1.5 font-semibold text-forest">
+                      <p className="flex items-center gap-2">
+                        <span className="size-1.5 rounded-full bg-gold-deep shrink-0" />
+                        <span><strong>Bus Stop:</strong> {site.busStop}</span>
+                      </p>
+                      <p className="flex items-center gap-2">
+                        <span className="size-1.5 rounded-full bg-gold-deep shrink-0" />
+                        <span><strong>Highway Access:</strong> {site.highwayAccess}</span>
+                      </p>
+                      <p className="text-[11px] font-normal text-forest/80 pt-1 border-t border-gold/20">
+                        {site.locationDirections}
+                      </p>
+                    </div>
                   </div>
                 </div>
                 <div className="space-y-4">

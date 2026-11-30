@@ -7,17 +7,17 @@ import { site } from "@/lib/site-data";
 import { containerClass, goldButtonClass } from "@/lib/ui";
 
 export const metadata: Metadata = {
-  title: "About Us — SRI SEETHA RAMAR THIRUMANA MANDAPAM",
-  description: `Discover ${site.name} located in Agraharam, Korattur, Chennai. Traditional event hall with complete package for ₹1,00,000 for 300 members.`,
+  title: "About Us — Sacred Mandapam Adjacent to Sri Ramar Temple",
+  description: `Discover ${site.name} located adjacent to Sri Kodhanda Ramalayam Temple in Agraharam, Korattur, Chennai. Complete marriage and event execution within your specific planned budget.`,
 };
 
 export default function AboutPage() {
   return (
     <div className="bg-paper min-h-screen">
       <PageBanner
-        eyebrow="Tradition & Grace"
+        eyebrow="Spiritual Sanctity &amp; Budget Fulfillment"
         title="About SRI SEETHA RAMAR THIRUMANA MANDAPAM"
-        description={`Located in Agraharam, Korattur, Chennai, ${site.name} is a revered Kalyana Mandapam offering a peaceful, traditional venue for events, rituals, and auspicious family celebrations. ${site.locationDirections}`}
+        description={`Located immediately adjacent to the revered Sri Kodhanda Ramalayam Temple in Agraharam, Korattur, Chennai. Our core concept is simple: enabling families to achieve the complete fulfillment of their marriage, reception, or family function within a specific, transparent budget. ${site.locationDirections}`}
         breadcrumbs={[{ label: "About Us" }]}
       />
 

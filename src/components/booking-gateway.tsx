@@ -37,6 +37,8 @@ export function BookingGateway() {
   const [eventType, setEventType] = useState("Wedding (Muhurtham)");
   const [guests, setGuests] = useState("300");
   const [specialRequests, setSpecialRequests] = useState("");
+  const [selectedSchedule, setSelectedSchedule] = useState("Schedule A: 6.00 am to 1.00 pm");
+  const [selectedPackage, setSelectedPackage] = useState("Package A (Morning Event) — Rs. 1,00,000 + GST");
 
   // Payment selection
   const [paymentTier, setPaymentTier] = useState<PaymentTier>("token");
@@ -126,7 +128,8 @@ export function BookingGateway() {
       `*Phone:* ${phone}`,
       `*Email:* ${email || "—"}`,
       `*Event Date:* ${formattedDate}`,
-      `*Event Timing:* ${site.bookingTiming}`,
+      `*Timing Schedule:* ${selectedSchedule}`,
+      `*Selected Package:* ${selectedPackage}`,
       `*Event Type:* ${eventType}`,
       `*Guests Catered:* ${guests} Members`,
       `---------------------------------`,
@@ -277,14 +280,14 @@ export function BookingGateway() {
                           </span>
                         </div>
                         <p className="mt-1 text-xs text-forest/80">
-                          {formattedDate} · Dedicated Event Timing:{" "}
-                          <strong className="font-semibold text-forest">6:00 AM to 2:00 PM</strong>
+                          {formattedDate} · Dedicated Event Timing Slots:{" "}
+                          <strong className="font-semibold text-forest">Schedule A (6 AM - 1 PM) | Schedule B (2 PM - 10 PM) | Schedule C (24 Hrs)</strong>
                         </p>
                       </div>
                     </div>
                     <div className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gold/40 bg-white px-3.5 py-1.5 text-[11px] font-semibold text-gold-deep shadow-sm">
                       <Clock3 className="size-3.5" />
-                      6:00 AM – 2:00 PM
+                      3 Flexible Slots
                     </div>
                   </div>
                 </div>
@@ -377,6 +380,40 @@ export function BookingGateway() {
                   </div>
 
                   <div>
+                    <label htmlFor="event-schedule" className="block text-[11px] font-semibold tracking-wide text-forest uppercase">
+                      Select Timing Schedule *
+                    </label>
+                    <select
+                      id="event-schedule"
+                      value={selectedSchedule}
+                      onChange={(e) => setSelectedSchedule(e.target.value)}
+                      className="mt-2 w-full rounded-xl border border-gold/25 bg-white px-4 py-3 text-sm text-ink focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
+                    >
+                      <option value="Schedule A: 6.00 am to 1.00 pm">Schedule A: 6.00 am to 1.00 pm (Morning Slot)</option>
+                      <option value="Schedule B: 2.00 pm to 10.00 pm">Schedule B: 2.00 pm to 10.00 pm (Evening / DJ Slot)</option>
+                      <option value="Schedule C: 2.00 pm to next day 1.00 pm">Schedule C: 2.00 pm to next day 1.00 pm (24 Hours)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="event-package" className="block text-[11px] font-semibold tracking-wide text-forest uppercase">
+                      Select Event Package *
+                    </label>
+                    <select
+                      id="event-package"
+                      value={selectedPackage}
+                      onChange={(e) => setSelectedPackage(e.target.value)}
+                      className="mt-2 w-full rounded-xl border border-gold/25 bg-white px-4 py-3 text-sm text-ink focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
+                    >
+                      <option value="Package A (Morning Event) — Rs. 1,00,000 + GST">Package A: Rs. 1,00,000 + GST (Purohit, Melam, Food for 300)</option>
+                      <option value="Package B (Evening / DJ Event) — Rs. 1,00,000 + GST">Package B: Rs. 1,00,000 + GST (DJ, Music, Food for 300)</option>
+                      <option value="Package A &amp; B (Full Day Grand Event) — Rs. 2,00,000 + GST">Package A &amp; B: Rs. 2,00,000 + GST (Full Day Celebration)</option>
+                      <option value="Package C (Hall Rent Only - 8 Hours) — Rs. 20,000 + GST">Package C: Rs. 20,000 + GST (8 Hours Hall Rent Only)</option>
+                      <option value="Package C (Hall Rent Only - 24 Hours) — Rs. 40,000 + GST">Package C: Rs. 40,000 + GST (24 Hours Hall Rent Only)</option>
+                    </select>
+                  </div>
+
+                  <div>
                     <label htmlFor="guest-count" className="block text-[11px] font-semibold tracking-wide text-forest uppercase">
                       Guests Catered For *
                     </label>
@@ -391,7 +428,7 @@ export function BookingGateway() {
                         className="w-full rounded-xl border border-gold/25 bg-white px-4 py-3 text-sm text-ink focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
                       />
                       <span className="pointer-events-none absolute top-3 right-4 text-xs font-semibold text-gold-deep">
-                        300 Included
+                        300 Included (Pkg A/B)
                       </span>
                     </div>
                   </div>
@@ -414,16 +451,16 @@ export function BookingGateway() {
                 {/* Package Inclusions Quick Bar */}
                 <div className="border-t border-gold/20 bg-cream/70 p-6">
                   <p className="text-xs font-bold text-forest uppercase">
-                    All-Inclusive ₹1,00,000 Event Package Includes:
+                    Package Options &amp; Timing Schedules Overview:
                   </p>
                   <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                     {[
-                      "Hall Rent & 100 Units Electricity FREE",
-                      "Purohit & Sacred Pooja Items",
-                      "Melam + Nadhaswaram & Channel Music",
-                      "Breakfast OR Lunch for 300 Members",
-                      "One Room Each for Bride & Groom",
-                      `Timings: ${site.bookingTiming}`,
+                      "Package A: 6.00 AM - 1.00 PM (Rs. 1,00,000 + GST)",
+                      "Package B: 2.00 PM - 10.00 PM (Rs. 1,00,000 + GST)",
+                      "Package A & B: Full Day (Rs. 2,00,000 + GST)",
+                      "Package C: Hall Rent (Rs. 20k / 8h, Rs. 40k / 24h)",
+                      "Food for 300 Persons Included in A & B",
+                      "Current 100 Units FREE (A/B) · Current ₹20/Unit (C)",
                     ].map((inc) => (
                       <div key={inc} className="flex items-center gap-2 text-xs text-forest/90">
                         <CheckCircle2 className="size-3.5 shrink-0 text-gold-deep" />
