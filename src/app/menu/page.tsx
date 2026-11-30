@@ -8,17 +8,17 @@ import { site } from "@/lib/site-data";
 import { containerClass, goldButtonClass } from "@/lib/ui";
 
 export const metadata: Metadata = {
-  title: "Traditional South Indian Feast & Event Menus",
-  description: `Authentic South Indian banana-leaf meals included for 300 members at ${site.name}. Breakfast, Lunch, Dinner menus, ADD-ONS and On Request services.`,
+  title: "Food Menus: Breakfast, Lunch, Dinner & North Indian",
+  description: `Authentic feasts catered for 300 members at ${site.name}. Breakfast, Lunch, Dinner, North Indian menus, and ADD-ONS.`,
 };
 
 export default function MenuPage() {
   return (
     <div className="bg-paper min-h-screen">
       <PageBanner
-        eyebrow="Traditional South Indian Feast"
+        eyebrow="Food Menus & Catering"
         title="Authentic flavours served on sacred banana leaves."
-        description={`Food is the soul of every traditional South Indian celebration. At ${site.name}, your choice of Breakfast OR Lunch for 300 Members is prepared fresh and included in our ₹1,00,000 package. ${site.cookingWater}`}
+        description={`Food is the soul of every auspicious celebration. At ${site.name}, explore our Breakfast, Lunch, Dinner, and North Indian menus catered for 300 members. ${site.cookingWater}`}
         breadcrumbs={[{ label: "Event Feast Menu" }]}
       />
 

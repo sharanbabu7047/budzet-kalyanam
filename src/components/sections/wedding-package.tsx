@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, Clock3, Moon, Phone, ShieldAlert, Sparkles, Sun } from "lucide-react";
+import { Building, Check, Clock3, Moon, Phone, ShieldAlert, Sparkles, Sun } from "lucide-react";
 import { Icon } from "@/components/ui/icon";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -21,43 +21,67 @@ export function WeddingPackage() {
       <div className={`${containerClass} relative`}>
         <Reveal>
           <SectionHeading
-            eyebrow="All-Inclusive Event Packages"
+            eyebrow="Mandapam Event Packages &amp; Pricing"
             light
             title={
               <>
-                Two Distinct Packages,
-                <span className="text-gold-soft"> One Clear Price.</span>
+                Transparent Packages,
+                <span className="text-gold-soft"> Clear Fixed Pricing.</span>
               </>
             }
-            description="Whether you are planning a traditional sacred morning Muhurtham or an energetic evening Reception, Conference, or Party with DJ music — choose your preferred slot at ₹1,00,000."
+            description="Choose PACKAGE A or B at ₹1,00,000 + GST, combined PACKAGE A & B at ₹2,00,000 + GST for full day grand celebrations, or PACKAGE C for Hall Rent Only starting from ₹20,000."
           />
         </Reveal>
 
         {/* Package Selector Tabs */}
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-12 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={() => setSelectedPkgIndex(0)}
-            className={`inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-xs font-bold uppercase tracking-wider transition ${
+            className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition ${
               selectedPkgIndex === 0
                 ? "bg-gold text-forest-deep shadow-lg ring-2 ring-gold-soft"
                 : "bg-forest-deep/80 text-ivory/80 border border-gold/30 hover:bg-forest-deep hover:text-ivory"
             }`}
           >
-            <Sun className="size-4" />
-            Package 1: Morning (6:00 AM – 2:00 PM)
+            <Sun className="size-3.5" />
+            Package A (6 AM – 1 PM)
           </button>
           <button
             type="button"
             onClick={() => setSelectedPkgIndex(1)}
-            className={`inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-xs font-bold uppercase tracking-wider transition ${
+            className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition ${
               selectedPkgIndex === 1
                 ? "bg-gold text-forest-deep shadow-lg ring-2 ring-gold-soft"
                 : "bg-forest-deep/80 text-ivory/80 border border-gold/30 hover:bg-forest-deep hover:text-ivory"
             }`}
           >
-            <Moon className="size-4" />
-            Package 2: Evening (2:00 PM – 10:00 PM with DJ)
+            <Moon className="size-3.5" />
+            Package B (2 PM – 10 PM)
+          </button>
+          <button
+            type="button"
+            onClick={() => setSelectedPkgIndex(2)}
+            className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition ${
+              selectedPkgIndex === 2
+                ? "bg-gold text-forest-deep shadow-lg ring-2 ring-gold-soft"
+                : "bg-forest-deep/80 text-ivory/80 border border-gold/30 hover:bg-forest-deep hover:text-ivory"
+            }`}
+          >
+            <Sparkles className="size-3.5" />
+            Package A &amp; B (Full Day)
+          </button>
+          <button
+            type="button"
+            onClick={() => setSelectedPkgIndex(3)}
+            className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition ${
+              selectedPkgIndex === 3
+                ? "bg-gold text-forest-deep shadow-lg ring-2 ring-gold-soft"
+                : "bg-forest-deep/80 text-ivory/80 border border-gold/30 hover:bg-forest-deep hover:text-ivory"
+            }`}
+          >
+            <Building className="size-3.5" />
+            Package C (Hall Rent Only)
           </button>
         </div>
 
@@ -70,11 +94,11 @@ export function WeddingPackage() {
                   <Sparkles className="size-3" aria-hidden="true" />
                   {currentPkg.badge}
                 </span>
-                <h3 className="font-display mt-5 text-4xl leading-tight font-semibold text-ivory sm:text-5xl">
+                <h3 className="font-display mt-5 text-3xl leading-tight font-semibold text-ivory sm:text-5xl">
                   {currentPkg.name}
                 </h3>
                 <p className="mt-4 max-w-xl text-sm leading-7 text-ivory/70 text-justify">
-                  Ideal for {currentPkg.idealFor}. Includes Hall Rent (A/C), Electricity – 100 Units FREE, One Room Each for Bride &amp; Groom, and delicious feast for 300 Members.
+                  Ideal for {currentPkg.idealFor}. {currentPkg.id === "package-c" ? "Air-conditioned hall rent only for 8 hours (₹20,000) or 24 hours (₹40,000). Electricity at ₹20/unit + Cleaning & Maintenance: ₹5,000." : `Includes Hall Rent (A/C), Current 100 Units FREE, ${currentPkg.musicNote}, Bride & Groom Rooms, and ${currentPkg.foodNote}.`}
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-4 text-xs font-semibold text-gold-soft">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-black/20 px-3.5 py-1.5">
@@ -86,22 +110,24 @@ export function WeddingPackage() {
                     className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-black/20 px-3.5 py-1.5 transition hover:bg-gold/20 hover:text-ivory"
                   >
                     <Phone className="size-3.5" />
-                    Contact: {site.phoneDisplay}
+                    Inquiries: {site.phoneDisplay}
                   </a>
                 </div>
               </div>
               <div className="rounded-2xl border border-gold/40 bg-ivory/[0.04] p-7 text-center lg:min-w-[290px]">
                 <p className="text-[10px] font-semibold tracking-[0.28em] text-gold-soft uppercase">
-                  Package Price
+                  Package Cost
                 </p>
-                <p className="font-display text-gold-gradient mt-3 text-5xl leading-none font-bold sm:text-6xl">
+                <p className="font-display text-gold-gradient mt-3 text-4xl leading-none font-bold sm:text-5xl">
                   {currentPkg.price}
                 </p>
                 <p className="mt-2 text-xs font-semibold text-gold-soft">
                   + {site.gst}
                 </p>
                 <p className="mt-1 text-[11px] text-ivory/65">
-                  Security Deposit separately · No GST on Security Deposit
+                  {currentPkg.id === "package-c"
+                    ? "+ Current ₹20/Unit + Cleaning ₹5,000"
+                    : "Security Deposit separately · No GST on Security Deposit"}
                 </p>
                 <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[10px] font-bold text-gold-soft uppercase">
                   <ShieldAlert className="size-3" />
@@ -118,13 +144,14 @@ export function WeddingPackage() {
                     Package Inclusions
                   </h4>
                   <p className="mt-1 text-xs text-ivory/60">
-                    {selectedPkgIndex === 0
-                      ? "Traditional Vedic priest, sacred pooja samagri & live Melam + Nadhaswaram included"
-                      : "Professional DJ sound & music system included (Purohit & Pooja items not required)"}
+                    {currentPkg.id === "package-a" && "Hall Rent, Current 100 Units, Purohit + Pooja items, Melam + Nada Swaram, Channel music, Food for 300 Persons & 2 Rooms"}
+                    {currentPkg.id === "package-b" && "Hall Rent, Current 100 Units, DJ, Channel music, Food for 300 Persons & 2 Rooms"}
+                    {currentPkg.id === "package-ab" && "Full Day (Schedule A & B): Hall Rent, Current 200 Units, Purohit + Pooja, Melam + Nada Swaram, DJ, Channel music, Food for 300 (Both Meals) & 2 Rooms"}
+                    {currentPkg.id === "package-c" && "Hall Rent Only: 8 Hours (₹20,000) or 24 Hours (₹40,000) + Current ₹20/unit + Cleaning & Maintenance: ₹5,000"}
                   </p>
                 </div>
                 <span className="rounded-full bg-gold/15 px-4 py-1.5 text-[11px] font-semibold tracking-wide text-gold-soft">
-                  {currentPkg.inclusions.length} services included
+                  {currentPkg.inclusions.length} items specified
                 </span>
               </div>
 
@@ -159,7 +186,9 @@ export function WeddingPackage() {
                       <Check className="size-4" aria-hidden="true" />
                     </span>
                     <span>
-                      Includes <strong className="text-ivory">{currentPkg.foodNote}</strong> and <strong className="text-ivory">Bride &amp; Groom Rooms</strong>.
+                      {currentPkg.id === "package-c"
+                        ? "Hall Rent Only — External catering allowed. Electricity @ ₹20/unit + Cleaning: ₹5,000."
+                        : `Includes ${currentPkg.foodNote} and dedicated rooms.`}
                     </span>
                   </p>
                   <p className="text-xs text-gold-soft pl-9">

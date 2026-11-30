@@ -1,4 +1,4 @@
-"use client";
+ "use client";
 
 import { useState } from "react";
 import Image from "next/image";
@@ -22,11 +22,12 @@ import {
   breakfastVarieties,
   dinnerMenu,
   lunchMenu,
+  northIndianMenu,
   site,
 } from "@/lib/site-data";
 import { containerClass, goldButtonClass } from "@/lib/ui";
 
-type MenuTab = "breakfast" | "lunch" | "dinner" | "addons";
+type MenuTab = "breakfast" | "lunch" | "dinner" | "northindian" | "addons";
 
 export function Lunch() {
   const [activeTab, setActiveTab] = useState<MenuTab>("breakfast");
@@ -114,6 +115,17 @@ export function Lunch() {
           >
             <UtensilsCrossed className="size-3.5" />
             Dinner Menu (13 Items)
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("northindian")}
+            className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition ${activeTab === "northindian"
+              ? "bg-forest text-gold-soft shadow-md border border-gold/40"
+              : "bg-ivory text-forest hover:bg-white border border-gold/20"
+              }`}
+          >
+            <Flame className="size-3.5" />
+            North Indian (12 Items)
           </button>
           <button
             type="button"
@@ -624,7 +636,101 @@ export function Lunch() {
           </div>
         )}
 
-        {/* 4. ADD-ONS TAB (Renamed from Toppings) */}
+        {/* 4. NORTH INDIAN MENU TAB */}
+        {activeTab === "northindian" && (
+          <div className="mt-10">
+            <Reveal delay={80}>
+              <div className="overflow-hidden rounded-[2rem] border border-gold/30 bg-ivory shadow-lux p-6 sm:p-10">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-gold/20 pb-6">
+                  <div>
+                    <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-cream px-3.5 py-1 text-[11px] font-semibold tracking-wider text-gold-deep uppercase">
+                      <Flame className="size-3.5" />
+                      Authentic North Indian Celebrations
+                    </span>
+                    <h3 className="font-display mt-2 text-3xl font-semibold text-forest sm:text-4xl">
+                      North Indian Menu
+                    </h3>
+                    <p className="mt-1 text-xs text-muted">
+                      Complete 12-item authentic North Indian feast · Contact: {site.phoneDisplay}
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-gold/30 bg-forest p-4 text-ivory text-right">
+                    <p className="text-[10px] uppercase tracking-wider text-gold-soft">Inquiry Contact</p>
+                    <a href={site.phoneHref} className="font-display text-xl font-bold text-ivory hover:text-gold-soft">
+                      {site.phoneDisplay}
+                    </a>
+                  </div>
+                </div>
+
+                {/* Overview Spotlight Card */}
+                <div className="mt-8 rounded-2xl border border-gold/25 bg-white p-5 sm:p-6 shadow-sm">
+                  <div className="space-y-4">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-full bg-gold/15 px-3 py-0.5 text-[10px] font-bold tracking-wide text-forest uppercase">
+                          Authentic Specialty Menu
+                        </span>
+                        <span className="rounded-full bg-cream px-3 py-0.5 text-[10px] font-medium text-muted">
+                          {site.cookingWater}
+                        </span>
+                      </div>
+                      <h4 className="font-display mt-2 text-xl font-bold text-forest sm:text-2xl">
+                        Lavish North Indian Celebratory Feast
+                      </h4>
+                      <p className="mt-2 text-xs leading-6 text-muted text-justify">
+                        Delight your guests with a rich, authentic North Indian spread prepared fresh using purified RO water. Featuring comforting Cream of Tomato Soup or Badam Milk, tandoori Paneer Tikka or crispy Hara Bhara Kabab, warm Gulab Jamun or sweet Rasgulla, freshly baked Butter Naan, Tandoori Roti, Kulcha &amp; fluffy Pooris, royal Paneer Butter Masala, slow-simmered Dal Makhani or Dal Tadka, fragrant Jeera Rice / Veg Dum Pulao, seasonal Veg Subzi, chilled Boondi / Veg Raita, fresh Green Salad, Roasted Papad, North Indian Pickle, packaged drinking water bottles, and complete hygienic dining setup for 300 guests.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
+                      <div className="rounded-lg border border-gold/20 bg-cream/50 p-2.5">
+                        <span className="text-[10px] font-semibold text-gold-deep uppercase">Catered For</span>
+                        <p className="font-sans font-bold text-forest">300 Members</p>
+                      </div>
+                      <div className="rounded-lg border border-gold/20 bg-cream/50 p-2.5">
+                        <span className="text-[10px] font-semibold text-gold-deep uppercase">Menu Items</span>
+                        <p className="font-sans font-bold text-forest">12 Items</p>
+                      </div>
+                      <div className="rounded-lg border border-gold/20 bg-cream/50 p-2.5">
+                        <span className="text-[10px] font-semibold text-gold-deep uppercase">Cooking</span>
+                        <p className="font-sans font-bold text-forest">RO Water</p>
+                      </div>
+                      <div className="rounded-lg border border-gold/20 bg-cream/50 p-2.5">
+                        <span className="text-[10px] font-semibold text-gold-deep uppercase">Dining Service</span>
+                        <p className="font-sans font-bold text-forest">Plates / Leaves</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 12 North Indian Menu Items in Exact Order */}
+                <div className="mt-8">
+                  <h4 className="text-xs font-bold tracking-wider text-gold-deep uppercase mb-4">
+                    North Indian Menu Items:
+                  </h4>
+                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {northIndianMenu.map((item, index) => (
+                      <div
+                        key={item.name}
+                        className="group flex items-center gap-3.5 rounded-xl border border-gold/25 bg-white p-4 transition duration-300 hover:border-gold hover:shadow-md"
+                      >
+                        <span className="grid size-9 shrink-0 place-items-center rounded-full border border-gold/30 bg-cream font-display text-xs font-bold text-gold-deep">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="text-sm font-bold text-forest">{item.name}</p>
+                          <p className="mt-0.5 truncate text-[11px] text-muted">{item.description}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        )}
+
+        {/* 5. ADD-ONS TAB (Renamed from Toppings) */}
         {activeTab === "addons" && (
           <div className="mt-10">
             <Reveal delay={80}>

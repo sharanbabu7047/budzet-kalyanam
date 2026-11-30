@@ -8,16 +8,16 @@ import { containerClass, goldButtonClass } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "About Us — SRI SEETHA RAMAR THIRUMANA MANDAPAM",
-  description: `Discover ${site.name} located in Agraharam, Korattur, Chennai. Traditional event hall with complete package for ₹1,00,000 for 300 members.`,
+  description: `Discover ${site.name} located adjacent to Sri Kodhanda Ramalayam (Ramar Temple) in Agraharam, Korattur, Chennai. Complete event completion within your specific budget.`,
 };
 
 export default function AboutPage() {
   return (
     <div className="bg-paper min-h-screen">
       <PageBanner
-        eyebrow="Tradition & Grace"
+        eyebrow="Spiritual Touch & Budget Certainty"
         title="About SRI SEETHA RAMAR THIRUMANA MANDAPAM"
-        description={`Located in Agraharam, Korattur, Chennai, ${site.name} is a revered Kalyana Mandapam offering a peaceful, traditional venue for events, rituals, and auspicious family celebrations. ${site.locationDirections}`}
+        description={`Located adjacent to the sacred Sri Kodhanda Ramalayam (Ramar Temple) in Agraharam, Korattur, Chennai. Offering divine spiritual grace and Concept Sales: completion of marriage, function or event within your specific budget.`}
         breadcrumbs={[{ label: "About Us" }]}
       />
 

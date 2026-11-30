@@ -64,17 +64,17 @@ export function SiteFooter() {
 
           <div>
             <h3 className="text-[11px] font-semibold tracking-[0.25em] text-gold-soft uppercase">
-              Package Information
+              Package &amp; Schedules
             </h3>
             <ul className="mt-5 space-y-2 text-xs text-ivory/65">
-              <li>Package 1 (Morning: 6 AM – 2 PM) — {site.packagePrice}</li>
-              <li>Package 2 (Evening: 2 PM – 10 PM with DJ) — {site.packagePrice}</li>
-              <li>GST — {site.gst}</li>
-              <li>Hall rent &amp; 100 Units electricity free</li>
-              <li>Breakfast / Lunch / Dinner for {site.guestCount} members</li>
-              <li>One room each for bride &amp; groom included</li>
-              <li>Add-on: Podi, Pachadi &amp; Ghee @ ₹25</li>
-              <li>Add-on: Extra AC Rooms @ ₹1,000/night</li>
+              <li>PACKAGE A (6 AM – 1 PM) — Rs. 1.00 Lakh + GST</li>
+              <li>PACKAGE B (2 PM – 10 PM) — Rs. 1.00 Lakh + GST</li>
+              <li>PACKAGE A &amp; B Combined — Rs. 2.00 Lakhs + GST</li>
+              <li>PACKAGE C (Hall Rent Only) — From ₹20,000</li>
+              <li>Schedule C: 2 PM to Next Day 1 PM (24-Hr)</li>
+              <li>Current: 100 Units Free (Extra @ ₹20/Unit)</li>
+              <li>Food for 300 Persons (Banana Leaves)</li>
+              <li>North Indian Menu Available</li>
               <li>Security Deposit — {site.securityDeposit} (No GST)</li>
               <li>Policy — {site.cancellationPolicy}</li>
             </ul>

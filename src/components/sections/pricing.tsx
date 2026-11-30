@@ -66,7 +66,13 @@ export function Pricing() {
                   <Info className="mt-0.5 size-3.5 shrink-0 text-gold-deep" aria-hidden="true" />
                   <div className="w-full space-y-1.5">
                     <p className="text-justify">
-                      <strong className="font-semibold text-forest">Note:</strong> GST ({site.gst}) is extra and applicable on all packages and services. There is strictly <strong className="text-forest">No GST on Security Deposit</strong>.
+                      <strong className="font-semibold text-forest">Package A or B:</strong> Rs. 1,00,000 + GST | <strong className="font-semibold text-forest">A &amp; B Combined:</strong> Rs. 2,00,000 + GST.
+                    </p>
+                    <p className="text-justify">
+                      <strong className="font-semibold text-forest">Package C (Hall Rent Only):</strong> Rs. 20,000 for 8 Hours · Rs. 40,000 for 24 Hours (Schedule C: 2.00 pm to next day 1.00 pm) + Current at Rs. 20/Unit + Cleaning &amp; Maintenance: Rs. 5,000 + 18% GST.
+                    </p>
+                    <p className="text-justify">
+                      <strong className="font-semibold text-forest">Note:</strong> GST ({site.gst}) is extra and applicable on all packages and services. There is strictly <strong className="text-forest">No GST on Security Deposit</strong> ({site.securityDeposit}).
                     </p>
                     <p className="text-justify text-xs text-forest/90 font-medium">
                       Popular Add-Ons: Podi, Pachadi and Ghee @ ₹25 per person · Additional AC Rooms @ ₹1,000 / night.
@@ -134,7 +140,7 @@ export function Pricing() {
                   18% GST Extra
                 </p>
                 <p className="mt-3 text-xs leading-6 text-ivory/80 text-justify">
-                  GST is charged at 18% on the ₹1,00,000 package amount and is applicable for all ADD-ON services. Strictly No GST on Security Deposit.
+                  GST is charged at 18% on packages (Package A/B: ₹1,00,000; Package A &amp; B Combined: ₹2,00,000; Package C: ₹20,000 / ₹40,000) and is applicable for all services. Strictly No GST on Security Deposit.
                 </p>
               </div>
             </div>

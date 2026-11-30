@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, CalendarCheck, Moon, Phone, Sun } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, Clock, Moon, Phone, Sun } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { site } from "@/lib/site-data";
 import { containerClass, darkOutlineButtonClass, goldButtonClass } from "@/lib/ui";
@@ -22,48 +22,65 @@ export function BookingTimings() {
               <div className="space-y-6">
                 <div>
                   <span className="text-[10px] font-semibold tracking-[0.3em] text-gold-soft uppercase">
-                    Mandapam Event Timings &amp; Slots
+                    Mandapam Event Timings &amp; Schedules
                   </span>
                   <h3 className="font-display mt-2 text-3xl font-semibold text-ivory sm:text-4xl lg:text-5xl">
-                    Two Dedicated Slots. One Grand Venue.
+                    Three Dedicated Event Schedules
                   </h3>
                   <p className="mt-3 max-w-2xl text-sm leading-7 text-ivory/70 text-justify">
-                    Plan your traditional ceremony, auspicious wedding, corporate conference, or vibrant evening reception in our air-conditioned hall. Choose your preferred slot at ₹1,00,000 (+ 18% GST).
+                    Choose from three tailored event schedules designed to accommodate morning muhurthams, vibrant evening receptions, or full-day and overnight traditional wedding ceremonies.
                   </p>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {/* Slot 1: Morning */}
+                <div className="grid gap-4 sm:grid-cols-3">
+                  {/* Schedule A */}
                   <div className="rounded-2xl border border-gold/30 bg-ivory/5 p-5 backdrop-blur-sm">
                     <div className="flex items-center justify-between">
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/20 px-3 py-1 text-[11px] font-bold text-gold-soft uppercase">
                         <Sun className="size-3.5" />
-                        Package 1: Morning Slot
+                        Schedule A
                       </span>
-                      <span className="font-sans text-xs font-bold text-gold-soft">₹1,00,000</span>
+                      <span className="font-sans text-[10px] font-bold text-gold-soft uppercase">7 Hours</span>
                     </div>
-                    <p className="font-sans mt-3 text-2xl font-bold tracking-tight text-ivory sm:text-3xl">
-                      6:00 AM – 2:00 PM
+                    <p className="font-sans mt-3 text-xl font-bold tracking-tight text-ivory sm:text-2xl">
+                      6.00 am to 1.00 pm
                     </p>
                     <p className="mt-2 text-xs leading-5 text-ivory/75 text-justify">
-                      Includes Purohit, Sacred Pooja Items, Melam + Nadhaswaram, Channel Music, Bride &amp; Groom Rooms, and Breakfast OR Lunch for 300 Members.
+                      Morning Muhurtham Slot. Paired with Package A (₹1,00,000 + GST) including Purohit + Pooja items, Melam + Nada Swaram, and Breakfast OR Lunch for 300 Persons.
                     </p>
                   </div>
 
-                  {/* Slot 2: Evening */}
+                  {/* Schedule B */}
                   <div className="rounded-2xl border border-gold/30 bg-ivory/5 p-5 backdrop-blur-sm">
                     <div className="flex items-center justify-between">
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/20 px-3 py-1 text-[11px] font-bold text-gold-soft uppercase">
                         <Moon className="size-3.5" />
-                        Package 2: Evening Slot
+                        Schedule B
                       </span>
-                      <span className="font-sans text-xs font-bold text-gold-soft">₹1,00,000</span>
+                      <span className="font-sans text-[10px] font-bold text-gold-soft uppercase">8 Hours</span>
                     </div>
-                    <p className="font-sans mt-3 text-2xl font-bold tracking-tight text-ivory sm:text-3xl">
-                      2:00 PM – 10:00 PM
+                    <p className="font-sans mt-3 text-xl font-bold tracking-tight text-ivory sm:text-2xl">
+                      2.00 pm to 10.00 pm
                     </p>
                     <p className="mt-2 text-xs leading-5 text-ivory/75 text-justify">
-                      Includes Professional DJ Music System, Channel Music &amp; Sound, Bride &amp; Groom Rooms, and Traditional Dinner for 300 Members (Ideal for Receptions &amp; Conferences).
+                      Evening Reception Slot. Paired with Package B (₹1,00,000 + GST) including DJ Music System, Channel Music, and Traditional Dinner for 300 Persons.
+                    </p>
+                  </div>
+
+                  {/* Schedule C */}
+                  <div className="rounded-2xl border border-gold/50 bg-gradient-to-b from-gold/15 to-ivory/5 p-5 backdrop-blur-sm">
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/30 px-3 py-1 text-[11px] font-bold text-gold uppercase">
+                        <Clock className="size-3.5" />
+                        Schedule C
+                      </span>
+                      <span className="font-sans text-[10px] font-bold text-gold uppercase">23 Hours</span>
+                    </div>
+                    <p className="font-sans mt-3 text-xl font-bold tracking-tight text-ivory sm:text-2xl">
+                      2.00 pm to next day 1.00 pm
+                    </p>
+                    <p className="mt-2 text-xs leading-5 text-ivory/75 text-justify">
+                      Full Traditional Wedding Slot. Covering reception and next-day muhurtham. Available for Combined Package A &amp; B (₹2,00,000 + GST) or Package C (₹40,000 + utilities).
                     </p>
                   </div>
                 </div>

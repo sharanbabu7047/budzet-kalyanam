@@ -6,20 +6,20 @@ import { site } from "@/lib/site-data";
 import { containerClass } from "@/lib/ui";
 
 const highlights = [
-  "Traditional auspicious event atmosphere",
-  "Convenient, well-organised arrangements",
-  "Hall rental with 100 units electricity free",
-  "Purohit and pooja samagri arrangements",
-  "Melam + Nadhaswaram and channel music",
-  "Dedicated rooms for bride and groom",
-  "Breakfast OR Lunch for 300 members",
-  "Affordable, transparent pricing (₹1,00,000)",
+  "Adjacent to sacred Sri Kodhanda Ramalayam (Ramar Temple)",
+  "Concept Sales: Event completion within your specific budget",
+  "PACKAGE A (or) B at ₹1,00,000 + GST (Rs. 1.00 Lakh)",
+  "PACKAGE A & B Combined at ₹2,00,000 + GST (Rs. 2.00 Lakhs)",
+  "PACKAGE C: Hall Rent Only from ₹20,000 (+ Current & Cleaning)",
+  "Purohit + Pooja items, Melam + Nada Swaram & Channel music",
+  "Electricity 100 units included FREE (Extra at ₹20/unit)",
+  "Food for 300 persons prepared with RO water on banana leaves",
 ];
 
 const stats = [
-  { icon: Users, value: "300", label: "Members catered for" },
-  { icon: Landmark, value: "8", label: "Services included" },
-  { icon: Clock3, value: "2 Slots", label: "6 AM – 2 PM | 2 PM – 10 PM" },
+  { icon: Users, value: "300", label: "Members catered for on banana leaves" },
+  { icon: Landmark, value: "Ramar Temple", label: "Adjacent in Agraharam, Korattur" },
+  { icon: Clock3, value: "3 Schedules", label: "Schedule A, B & C (24-Hr Traditional)" },
 ];
 
 export function About() {
@@ -48,26 +48,32 @@ export function About() {
           <Reveal delay={120}>
             <div>
               <SectionHeading
-                eyebrow="About the mandapam"
+                eyebrow="About the mandapam · Spiritual Touch & Concept Sales"
                 align="left"
                 title={
                   <>
-                    A sacred space for
-                    <span className="text-gold-deep"> every tradition.</span>
+                    Sacred Grace Adjacent to Ramar Temple.
+                    <span className="text-gold-deep"> Completion within Specific Budget.</span>
                   </>
                 }
                 description={
                   <>
-                    {site.name} brings together the beauty of traditional South
-                    Indian culture and the ease of thoughtful planning. From the
-                    moment guests arrive to the final meal served, the essentials
-                    are taken care of — so families and organizers can stay present in every
-                    ritual, ceremony and celebration.
+                    {site.name} is nestled in the tranquil agraharam of Korattur, Chennai, directly adjacent to the historic Sri Kodhanda Ramalayam (Ramar Temple). This sacred neighborhood bestows a peaceful, divine spiritual touch upon every Vedic homam, muhurtham, and celebration.
                   </>
                 }
               />
 
-              <ul className="mt-9 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              {/* Concept Sales Spotlight */}
+              <div className="mt-6 rounded-2xl border border-gold/30 bg-cream/70 p-5 shadow-sm">
+                <p className="text-xs font-bold tracking-wider text-gold-deep uppercase">
+                  Concept Sales: Completion of Event within Specific Budget
+                </p>
+                <p className="mt-2 text-xs leading-6 text-ink/80 text-justify">
+                  Every family aspires to conduct their auspicious wedding or ceremony grandly without runaway costs or unexpected billing surprises. Our packages are engineered around total budget certainty: you receive the air-conditioned hall, 100 units electricity free, Purohit with pooja samagri or DJ music, Melam + Nada Swaram, private rooms, and traditional feast for 300 guests at one transparent, fixed cost.
+                </p>
+              </div>
+
+              <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                 {highlights.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2
@@ -84,7 +90,7 @@ export function About() {
                   <div key={stat.label} className="flex items-start gap-3">
                     <stat.icon className="mt-0.5 size-5 shrink-0 text-gold-deep" aria-hidden="true" />
                     <div>
-                      <p className="font-sans text-2xl font-bold tracking-tight leading-none text-forest">
+                      <p className="font-sans text-xl font-bold tracking-tight leading-none text-forest">
                         {stat.value}
                       </p>
                       <p className="mt-1.5 text-[11px] leading-4 text-muted">{stat.label}</p>
