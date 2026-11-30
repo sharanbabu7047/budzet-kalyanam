@@ -78,10 +78,10 @@ export default function Home() {
                 <Sparkles className="size-5" />
               </div>
               <h3 className="font-display mt-5 text-xl font-semibold text-ivory">
-                Package &amp; Pricing
+                Package &amp; Cost
               </h3>
               <p className="mt-2 text-xs leading-5 text-ivory/60">
-                Complete ₹1,00,000 package inclusions, GST (18%) &amp; Security Deposit (No GST).
+                Package A/B (Rs. 1.00 Lakh), Combined A&amp;B (Rs. 2.00 Lakhs), Package C from ₹20,000.
               </p>
               <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-soft transition group-hover:translate-x-1">
                 View Package Details <ArrowRight className="size-3" />
@@ -96,10 +96,10 @@ export default function Home() {
                 <UtensilsCrossed className="size-5" />
               </div>
               <h3 className="font-display mt-5 text-xl font-semibold text-ivory">
-                Traditional Food Menus
+                Food Menus
               </h3>
               <p className="mt-2 text-xs leading-5 text-ivory/60">
-                Breakfast OR Lunch included for 300 members, Dinner &amp; ADD-ONS.
+                Breakfast, Lunch, Dinner, North Indian &amp; ADD-ONS for 300 members.
               </p>
               <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-soft transition group-hover:translate-x-1">
                 View Food Menus <ArrowRight className="size-3" />

@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import {
   BadgeCheck,
+  Building,
   Calendar,
   CalendarCheck2,
   Check,
@@ -23,7 +24,7 @@ import {
 import { packagesList, site } from "@/lib/site-data";
 import { containerClass } from "@/lib/ui";
 
-type PackageId = "package-1" | "package-2";
+type PackageId = "package-a" | "package-b" | "package-ab" | "package-c";
 type PaymentMethod = "upi" | "bank";
 type PaymentTier = "token" | "half" | "full";
 
@@ -34,7 +35,7 @@ export function BookingGateway() {
   const [dateAvailable, setDateAvailable] = useState<boolean | null>(null);
 
   // Step 2: Package & Event Details
-  const [selectedPkgId, setSelectedPkgId] = useState<PackageId>("package-1");
+  const [selectedPkgId, setSelectedPkgId] = useState<PackageId>("package-a");
   const [customerName, setCustomerName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -302,11 +303,11 @@ export function BookingGateway() {
                       Select Package &amp; Timing Slot *
                     </label>
                     <div className="mt-3 grid gap-4 sm:grid-cols-2">
-                      {/* Package 1 */}
+                      {/* Package A */}
                       <div
-                        onClick={() => setSelectedPkgId("package-1")}
+                        onClick={() => setSelectedPkgId("package-a")}
                         className={`cursor-pointer rounded-2xl border-2 p-5 transition duration-200 ${
-                          selectedPkgId === "package-1"
+                          selectedPkgId === "package-a"
                             ? "border-gold bg-cream shadow-md ring-2 ring-gold/30"
                             : "border-gold/25 bg-white hover:border-gold/60"
                         }`}
@@ -314,14 +315,14 @@ export function BookingGateway() {
                         <div className="flex items-center justify-between">
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/20 px-3 py-1 text-[10px] font-bold text-forest uppercase tracking-wider">
                             <Sun className="size-3.5 text-gold-deep" />
-                            Package 1 (Morning)
+                            PACKAGE A (Morning)
                           </span>
                           <span className="font-sans text-xs font-bold text-gold-deep">
-                            {site.packagePrice}
+                            Rs. 1.00 Lakh
                           </span>
                         </div>
-                        <p className="font-sans mt-3 text-xl font-bold text-forest">
-                          6:00 AM – 2:00 PM
+                        <p className="font-sans mt-3 text-lg font-bold text-forest">
+                          6.00 am to 1.00 pm (Schedule A)
                         </p>
                         <p className="mt-1 text-xs text-muted">
                           Traditional Muhurtham &amp; Sacred Ceremonies
@@ -329,28 +330,28 @@ export function BookingGateway() {
                         <ul className="mt-3 space-y-1.5 border-t border-gold/15 pt-3 text-xs text-forest/90">
                           <li className="flex items-center gap-2">
                             <Check className="size-3.5 text-gold-deep shrink-0" />
-                            <span>Purohit &amp; Sacred Pooja Items</span>
+                            <span>Purohit + Sacred Pooja Items</span>
                           </li>
                           <li className="flex items-center gap-2">
                             <Check className="size-3.5 text-gold-deep shrink-0" />
-                            <span>Melam + Nadhaswaram &amp; Music</span>
+                            <span>Melam + Nada Swaram &amp; Channel Music</span>
                           </li>
                           <li className="flex items-center gap-2">
                             <Check className="size-3.5 text-gold-deep shrink-0" />
-                            <span>Breakfast OR Lunch for 300</span>
+                            <span>Food for 300 Persons (Breakfast OR Lunch)</span>
                           </li>
                           <li className="flex items-center gap-2">
                             <Check className="size-3.5 text-gold-deep shrink-0" />
-                            <span>Hall Rent &amp; 100 Units Power FREE</span>
+                            <span>Hall Rent (A/C) &amp; Current 100 Units FREE</span>
                           </li>
                         </ul>
                       </div>
 
-                      {/* Package 2 */}
+                      {/* Package B */}
                       <div
-                        onClick={() => setSelectedPkgId("package-2")}
+                        onClick={() => setSelectedPkgId("package-b")}
                         className={`cursor-pointer rounded-2xl border-2 p-5 transition duration-200 ${
-                          selectedPkgId === "package-2"
+                          selectedPkgId === "package-b"
                             ? "border-gold bg-cream shadow-md ring-2 ring-gold/30"
                             : "border-gold/25 bg-white hover:border-gold/60"
                         }`}
@@ -358,34 +359,114 @@ export function BookingGateway() {
                         <div className="flex items-center justify-between">
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/20 px-3 py-1 text-[10px] font-bold text-forest uppercase tracking-wider">
                             <Moon className="size-3.5 text-gold-deep" />
-                            Package 2 (Evening)
+                            PACKAGE B (Evening)
                           </span>
                           <span className="font-sans text-xs font-bold text-gold-deep">
-                            {site.packagePrice}
+                            Rs. 1.00 Lakh
                           </span>
                         </div>
-                        <p className="font-sans mt-3 text-xl font-bold text-forest">
-                          2:00 PM – 10:00 PM
+                        <p className="font-sans mt-3 text-lg font-bold text-forest">
+                          2.00 pm to 10.00 pm (Schedule B)
                         </p>
                         <p className="mt-1 text-xs text-muted">
-                          Receptions, Conferences, Meetings &amp; Galas
+                          Receptions, Conferences, Meetings &amp; Parties
                         </p>
                         <ul className="mt-3 space-y-1.5 border-t border-gold/15 pt-3 text-xs text-forest/90">
                           <li className="flex items-center gap-2">
                             <Check className="size-3.5 text-gold-deep shrink-0" />
-                            <span><strong>DJ Music System Included</strong> (Replaces Pooja)</span>
+                            <span>DJ Music System &amp; Sound Setup</span>
                           </li>
                           <li className="flex items-center gap-2">
                             <Check className="size-3.5 text-gold-deep shrink-0" />
-                            <span>Channel Music &amp; Full Sound System</span>
+                            <span>Channel Music &amp; Announcements</span>
                           </li>
                           <li className="flex items-center gap-2">
                             <Check className="size-3.5 text-gold-deep shrink-0" />
-                            <span>Traditional Dinner for 300</span>
+                            <span>Food for 300 Persons (Dinner Feast)</span>
                           </li>
                           <li className="flex items-center gap-2">
                             <Check className="size-3.5 text-gold-deep shrink-0" />
-                            <span>Hall Rent &amp; 100 Units Power FREE</span>
+                            <span>Hall Rent (A/C) &amp; Current 100 Units FREE</span>
+                          </li>
+                        </ul>
+                      </div>
+
+                      {/* Package A & B Combined */}
+                      <div
+                        onClick={() => setSelectedPkgId("package-ab")}
+                        className={`cursor-pointer rounded-2xl border-2 p-5 transition duration-200 ${
+                          selectedPkgId === "package-ab"
+                            ? "border-gold bg-cream shadow-md ring-2 ring-gold/30"
+                            : "border-gold/25 bg-white hover:border-gold/60"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/30 px-3 py-1 text-[10px] font-bold text-gold-deep uppercase tracking-wider">
+                            <Sparkles className="size-3.5 text-gold-deep" />
+                            PACKAGE A &amp; B (Full Day)
+                          </span>
+                          <span className="font-sans text-xs font-bold text-gold-deep">
+                            Rs. 2.00 Lakhs
+                          </span>
+                        </div>
+                        <p className="font-sans mt-3 text-lg font-bold text-forest">
+                          Schedule A &amp; B (Full Day)
+                        </p>
+                        <p className="mt-1 text-xs text-muted">
+                          Morning Muhurtham + Evening Reception
+                        </p>
+                        <ul className="mt-3 space-y-1.5 border-t border-gold/15 pt-3 text-xs text-forest/90">
+                          <li className="flex items-center gap-2">
+                            <Check className="size-3.5 text-gold-deep shrink-0" />
+                            <span>Purohit, Melam + Nada Swaram &amp; DJ</span>
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <Check className="size-3.5 text-gold-deep shrink-0" />
+                            <span>Food for 300 (Both Muhurtham &amp; Dinner)</span>
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <Check className="size-3.5 text-gold-deep shrink-0" />
+                            <span>Current 200 Units FREE &amp; 2 AC Rooms</span>
+                          </li>
+                        </ul>
+                      </div>
+
+                      {/* Package C */}
+                      <div
+                        onClick={() => setSelectedPkgId("package-c")}
+                        className={`cursor-pointer rounded-2xl border-2 p-5 transition duration-200 ${
+                          selectedPkgId === "package-c"
+                            ? "border-gold bg-cream shadow-md ring-2 ring-gold/30"
+                            : "border-gold/25 bg-white hover:border-gold/60"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/20 px-3 py-1 text-[10px] font-bold text-forest uppercase tracking-wider">
+                            <Building className="size-3.5 text-gold-deep" />
+                            PACKAGE C: Hall Rent Only
+                          </span>
+                          <span className="font-sans text-xs font-bold text-gold-deep">
+                            From ₹20,000
+                          </span>
+                        </div>
+                        <p className="font-sans mt-3 text-lg font-bold text-forest">
+                          8 Hours / 24 Hours (Schedule C)
+                        </p>
+                        <p className="mt-1 text-xs text-muted">
+                          Custom Catering, Seminars &amp; Gatherings
+                        </p>
+                        <ul className="mt-3 space-y-1.5 border-t border-gold/15 pt-3 text-xs text-forest/90">
+                          <li className="flex items-center gap-2">
+                            <Check className="size-3.5 text-gold-deep shrink-0" />
+                            <span>8h (₹20,000) or 24h (₹40,000)</span>
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <Check className="size-3.5 text-gold-deep shrink-0" />
+                            <span>Current: ₹20 / Unit (Metered)</span>
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <Check className="size-3.5 text-gold-deep shrink-0" />
+                            <span>Cleaning &amp; Maintenance: ₹5,000</span>
                           </li>
                         </ul>
                       </div>
