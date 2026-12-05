@@ -3,8 +3,8 @@ import Link from "next/link";
 import {
   ArrowRight,
   CalendarCheck,
+  Landmark,
   Navigation,
-  Sparkles,
   UtensilsCrossed,
 } from "lucide-react";
 import { site } from "@/lib/site-data";
@@ -55,9 +55,9 @@ export function Hero() {
       <div className={`${containerClass} relative z-10`}>
         <div className="max-w-4xl">
           <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-gold-soft/30 bg-forest-deep/40 px-4 py-2 backdrop-blur-sm">
-            <Sparkles className="size-3.5 text-gold-soft" aria-hidden="true" />
-            <span className="text-[10px] font-semibold tracking-[0.3em] text-gold-soft uppercase sm:text-[11px]">
-              Adjacent to Sacred Ramar Temple · Agraharam, Korattur
+            <Landmark className="size-3.5 text-gold-soft" aria-hidden="true" />
+            <span className="text-[10px] font-semibold tracking-[0.25em] text-gold-soft uppercase sm:text-[11px]">
+              Adjacent to Sacred Sri Ramar Temple · Agraharam, Korattur
             </span>
           </div>
 
@@ -65,72 +65,24 @@ export function Hero() {
             {site.heroTitle}
           </h1>
           <p className="font-display mt-5 max-w-2xl text-2xl leading-tight text-gold-soft sm:text-3xl">
-            Adjacent to the sacred Sri Kodhanda Ramalayam (Ramar Temple), sanctifying your auspicious celebrations with divine grace, sacred rituals, Melam + Nada Swaram and spiritual serenity.
+            Blessed by the divine presence of the adjacent Sri Ramar Temple — celebrating sacred matrimony and traditional events with spiritual sanctity and auspicious grace.
           </p>
-          <div className="mt-6 max-w-2xl space-y-3 rounded-xl border border-gold/25 bg-forest-deep/60 p-5 backdrop-blur-sm">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold-soft">
-              <Sparkles className="size-3.5 text-gold" />
-              Concept Sales: Completion of Marriage / Function / Event within Specific Budget
-            </div>
-            <p className="text-sm leading-7 text-ivory/80 text-justify">
-              Celebrate your milestone event with total budget certainty. We eliminate financial anxiety through all-inclusive, guaranteed pricing — bundling air-conditioned hall rent, 100 units electricity free, Purohit with pooja samagri or DJ music, Melam + Nada Swaram, private rooms, and an authentic South Indian feast for 300 guests on banana leaves without hidden escalations.
-            </p>
-          </div>
-
-          {/* Pricing Highlight Options */}
-          <div className="mt-8 grid max-w-3xl gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-gold/40 bg-forest-deep/70 p-4 shadow-lux backdrop-blur-md">
-              <span className="text-[10px] font-bold tracking-wider text-gold-soft uppercase">
-                PACKAGE A (or) B
-              </span>
-              <p className="mt-1 text-2xl font-bold text-ivory sm:text-3xl">
-                Rs. 1.00 Lakh
-              </p>
-              <span className="text-[10px] font-medium text-gold-soft">+ 18% GST</span>
-              <p className="mt-1.5 text-[11px] leading-4 text-ivory/70">
-                Morning Muhurtham (6 AM – 1 PM) OR Evening Reception (2 PM – 10 PM) with Food for 300
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-gold bg-gradient-to-br from-gold/20 via-forest-deep/80 to-forest-deep/90 p-4 shadow-lux backdrop-blur-md">
-              <span className="text-[10px] font-bold tracking-wider text-gold uppercase">
-                PACKAGE A &amp; B
-              </span>
-              <p className="mt-1 text-2xl font-bold text-gold-soft sm:text-3xl">
-                Rs. 2.00 Lakhs
-              </p>
-              <span className="text-[10px] font-medium text-gold-soft">+ 18% GST</span>
-              <p className="mt-1.5 text-[11px] leading-4 text-ivory/80">
-                Full Day Grand Wedding: Morning Muhurtham + Evening Reception with both feasts
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-gold/40 bg-forest-deep/70 p-4 shadow-lux backdrop-blur-md">
-              <span className="text-[10px] font-bold tracking-wider text-gold-soft uppercase">
-                PACKAGE C: HALL RENT ONLY
-              </span>
-              <p className="mt-1 text-2xl font-bold text-ivory sm:text-3xl">
-                From ₹20,000
-              </p>
-              <span className="text-[10px] font-medium text-gold-soft">+ Current &amp; Cleaning</span>
-              <p className="mt-1.5 text-[11px] leading-4 text-ivory/70">
-                8 Hours (₹20,000) or 24 Hours (₹40,000). External catering &amp; custom setups welcome
-              </p>
-            </div>
-          </div>
+          <p className="mt-6 max-w-2xl text-sm leading-7 text-ivory/80 sm:text-base text-justify">
+            <strong className="text-gold-soft font-semibold">Concept Sales:</strong> Complete fulfillment of your marriage, function, or event within your specific, planned budget. An auspicious, dignified celebration with complete peace of mind, transparent terms, and zero unexpected expenses.
+          </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/package" className={goldButtonClass}>
-              Explore Our Package
+              Explore Packages &amp; Pricing
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </Link>
             <Link href="/menu" className={darkOutlineButtonClass}>
               <UtensilsCrossed className="size-4" aria-hidden="true" />
-              View Food Menu
+              View Food Menus
             </Link>
             <Link href="/book" className={darkOutlineButtonClass}>
               <CalendarCheck className="size-4" aria-hidden="true" />
-              Book Your Event
+              Check Dates &amp; Timings
             </Link>
             <a
               href={site.mapsUrl}

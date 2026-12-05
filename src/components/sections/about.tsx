@@ -1,25 +1,25 @@
 import Image from "next/image";
-import { CheckCircle2, Clock3, Landmark, Users } from "lucide-react";
+import { CheckCircle2, Landmark, Sparkles, Users } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
 import { site } from "@/lib/site-data";
 import { containerClass } from "@/lib/ui";
 
 const highlights = [
-  "Adjacent to sacred Sri Kodhanda Ramalayam (Ramar Temple)",
-  "Concept Sales: Event completion within your specific budget",
-  "PACKAGE A (or) B at ₹1,00,000 + GST (Rs. 1.00 Lakh)",
-  "PACKAGE A & B Combined at ₹2,00,000 + GST (Rs. 2.00 Lakhs)",
-  "PACKAGE C: Hall Rent Only from ₹20,000 (+ Current & Cleaning)",
-  "Purohit + Pooja items, Melam + Nada Swaram & Channel music",
-  "Electricity 100 units included FREE (Extra at ₹20/unit)",
-  "Food for 300 persons prepared with RO water on banana leaves",
+  "Directly adjacent to Sri Kodhanda Ramar Temple",
+  "Sacred spiritual aura and Vedic tranquility",
+  "Auspicious Agraharam heritage setting in Korattur",
+  "Concept: Complete event within your specific budget",
+  "Spacious air-conditioned traditional ceremony hall",
+  "Dedicated dining hall with fresh banana-leaf service",
+  "Traditional cooking prepared hygienically using RO water",
+  "Convenient location near Thadan Kuppam Bus Stop",
 ];
 
 const stats = [
-  { icon: Users, value: "300", label: "Members catered for on banana leaves" },
-  { icon: Landmark, value: "Ramar Temple", label: "Adjacent in Agraharam, Korattur" },
-  { icon: Clock3, value: "3 Schedules", label: "Schedule A, B & C (24-Hr Traditional)" },
+  { icon: Landmark, value: "Adjacent", label: "To Sri Ramar Temple" },
+  { icon: Sparkles, value: "Budget", label: "Specific Budget Planning" },
+  { icon: Users, value: "300+", label: "Dining Hall Capacity" },
 ];
 
 export function About() {
@@ -33,7 +33,7 @@ export function About() {
               <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-gold/25 shadow-lux">
                 <Image
                   src="/images/gallery/mandapam-01.webp"
-                  alt={`${site.name} — Authentic Mandapam View`}
+                  alt={`${site.name} — Authentic Mandapam View Adjacent to Sri Ramar Temple`}
                   fill
                   priority
                   sizes="(max-width: 1024px) 90vw, 45vw"
@@ -48,32 +48,40 @@ export function About() {
           <Reveal delay={120}>
             <div>
               <SectionHeading
-                eyebrow="About the mandapam · Spiritual Touch & Concept Sales"
+                eyebrow="Spiritual Sanctuary · Adjacent to Sri Ramar Temple"
                 align="left"
                 title={
                   <>
-                    Sacred Grace Adjacent to Ramar Temple.
-                    <span className="text-gold-deep"> Completion within Specific Budget.</span>
+                    Sacred Divine Presence,
+                    <span className="text-gold-deep"> Celebrations Within Your Budget.</span>
                   </>
                 }
                 description={
                   <>
-                    {site.name} is nestled in the tranquil agraharam of Korattur, Chennai, directly adjacent to the historic Sri Kodhanda Ramalayam (Ramar Temple). This sacred neighborhood bestows a peaceful, divine spiritual touch upon every Vedic homam, muhurtham, and celebration.
+                    Located directly adjacent to the historic Sri Kodhanda Ramalayam Temple
+                    in the peaceful heritage Agraharam of Korattur, {site.name} carries a
+                    revered spiritual aura. Every marriage and sacred ceremony begins under the
+                    divine blessings of Lord Sri Rama, surrounded by traditional devotion, Vedic
+                    sanctity, and classical Melam + Nadhaswaram.
                   </>
                 }
               />
 
-              {/* Concept Sales Spotlight */}
-              <div className="mt-6 rounded-2xl border border-gold/30 bg-cream/70 p-5 shadow-sm">
-                <p className="text-xs font-bold tracking-wider text-gold-deep uppercase">
-                  Concept Sales: Completion of Event within Specific Budget
+              {/* Concept Sales Highlight Box */}
+              <div className="mt-6 rounded-2xl border-2 border-gold/30 bg-gold/10 p-5 text-forest">
+                <p className="text-[11px] font-bold text-gold-deep uppercase tracking-[0.2em]">
+                  Concept Sales: Event Completion Within Specific Budget
                 </p>
-                <p className="mt-2 text-xs leading-6 text-ink/80 text-justify">
-                  Every family aspires to conduct their auspicious wedding or ceremony grandly without runaway costs or unexpected billing surprises. Our packages are engineered around total budget certainty: you receive the air-conditioned hall, 100 units electricity free, Purohit with pooja samagri or DJ music, Melam + Nada Swaram, private rooms, and traditional feast for 300 guests at one transparent, fixed cost.
+                <p className="mt-2 text-xs leading-6 text-ink/85 text-justify">
+                  Our core philosophy is simple: enabling every family to achieve the complete,
+                  flawless fulfillment of their marriage, reception, or sacred function within their
+                  specific planned budget. Through transparent terms, dedicated coordination, and
+                  all-inclusive planning, we eliminate financial anxiety so you can focus entirely on
+                  celebrating with sacred joy.
                 </p>
               </div>
 
-              <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              <ul className="mt-7 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                 {highlights.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2

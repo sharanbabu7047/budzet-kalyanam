@@ -125,7 +125,7 @@ export function Lunch() {
               }`}
           >
             <Flame className="size-3.5" />
-            North Indian (12 Items)
+            North Indian Menu (13 Items)
           </button>
           <button
             type="button"
@@ -651,7 +651,7 @@ export function Lunch() {
                       North Indian Menu
                     </h3>
                     <p className="mt-1 text-xs text-muted">
-                      Complete 12-item authentic North Indian feast · Contact: {site.phoneDisplay}
+                      Complete 13-item authentic North Indian feast for 300 persons · Contact: {site.phoneDisplay}
                     </p>
                   </div>
                   <div className="rounded-2xl border border-gold/30 bg-forest p-4 text-ivory text-right">
@@ -689,7 +689,7 @@ export function Lunch() {
                       </div>
                       <div className="rounded-lg border border-gold/20 bg-cream/50 p-2.5">
                         <span className="text-[10px] font-semibold text-gold-deep uppercase">Menu Items</span>
-                        <p className="font-sans font-bold text-forest">12 Items</p>
+                        <p className="font-sans font-bold text-forest">13 Items</p>
                       </div>
                       <div className="rounded-lg border border-gold/20 bg-cream/50 p-2.5">
                         <span className="text-[10px] font-semibold text-gold-deep uppercase">Cooking</span>

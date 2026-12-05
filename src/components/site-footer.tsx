@@ -71,19 +71,16 @@ export function SiteFooter() {
 
           <div>
             <h3 className="text-[11px] font-semibold tracking-[0.25em] text-gold-soft uppercase">
-              Package &amp; Schedules
+              Venue Standards &amp; Policies
             </h3>
-            <ul className="mt-5 space-y-2 text-xs text-ivory/65">
-              <li>PACKAGE A (6 AM – 1 PM) — Rs. 1.00 Lakh + GST</li>
-              <li>PACKAGE B (2 PM – 10 PM) — Rs. 1.00 Lakh + GST</li>
-              <li>PACKAGE A &amp; B Combined — Rs. 2.00 Lakhs + GST</li>
-              <li>PACKAGE C (Hall Rent Only) — From ₹20,000</li>
-              <li>Schedule C: 2 PM to Next Day 1 PM (24-Hr)</li>
-              <li>Current: 100 Units Free (Extra @ ₹20/Unit)</li>
-              <li>Food for 300 Persons (Banana Leaves)</li>
-              <li>North Indian Menu Available</li>
-              <li>Security Deposit — {site.securityDeposit} (No GST)</li>
-              <li>Policy — {site.cancellationPolicy}</li>
+            <ul className="mt-5 space-y-2.5 text-xs text-ivory/65">
+              <li>Air-conditioned event hall &amp; dining hall</li>
+              <li>{site.cookingWater}</li>
+              <li>Packaged drinking water bottle for guests</li>
+              <li>Security Deposit: {site.securityDeposit} (Strictly No GST)</li>
+              <li>Policy: {site.cancellationPolicy}</li>
+              <li>Landmark: Near {site.busStop}</li>
+              <li>{site.highwayAccess}</li>
             </ul>
           </div>
 
