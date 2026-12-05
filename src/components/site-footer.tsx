@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Flower2, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Flower2, Mail, MapPin, Phone } from "lucide-react";
 import { navLinks, site } from "@/lib/site-data";
 import { containerClass } from "@/lib/ui";
 
@@ -21,7 +21,7 @@ export function SiteFooter() {
               </div>
             </div>
             <p className="mt-5 max-w-sm text-xs leading-6 text-ivory/60 text-justify">
-              {site.description} Complete event package for {site.packagePrice} with hall rent, 100 units electricity free, purohit, pooja items, Melam + Nadhaswaram, channel music, bride &amp; groom rooms, and food for 300 members.
+              {site.description}
             </p>
             <div className="mt-6 space-y-2.5 text-xs">
               <a
@@ -30,6 +30,13 @@ export function SiteFooter() {
               >
                 <Phone className="size-3.5 text-gold-soft" aria-hidden="true" />
                 {site.phoneDisplay}
+              </a>
+              <a
+                href={site.emailHref}
+                className="flex items-center gap-2.5 text-ivory/80 transition hover:text-gold-soft"
+              >
+                <Mail className="size-3.5 text-gold-soft" aria-hidden="true" />
+                {site.email}
               </a>
               <a
                 href={site.mapsUrl}

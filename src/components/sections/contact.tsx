@@ -1,4 +1,4 @@
-import { ArrowUpRight, CalendarCheck, MessageCircle, Navigation, Phone, ShieldAlert } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, Mail, MessageCircle, Navigation, Phone, ShieldAlert } from "lucide-react";
 import { InquiryForm } from "@/components/sections/inquiry-form";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -52,6 +52,16 @@ export function Contact() {
                     <span className="flex items-center gap-3">
                       <Phone className="size-4 text-gold-soft" aria-hidden="true" />
                       Call the mandapam
+                    </span>
+                    <ArrowUpRight className="size-4 text-gold-soft" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={site.emailHref}
+                    className="inline-flex items-center justify-between gap-3 rounded-xl border border-gold/35 px-5 py-4 text-sm font-medium text-ivory transition hover:bg-gold/10"
+                  >
+                    <span className="flex items-center gap-3">
+                      <Mail className="size-4 text-gold-soft" aria-hidden="true" />
+                      {site.email}
                     </span>
                     <ArrowUpRight className="size-4 text-gold-soft" aria-hidden="true" />
                   </a>

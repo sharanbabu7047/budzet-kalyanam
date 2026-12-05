@@ -17,6 +17,8 @@ export const site = {
     "A revered, traditional Kalyana Mandapam located adjacent to the sacred Sri Kodhanda Ramalayam (Ramar Temple) in Agraharam, Korattur, Chennai. Celebrating auspicious events with divine spiritual grace, sacred Vedic rituals, Melam + Nada Swaram, authentic feast for 300 guests, and guaranteed completion within your specific budget.",
   phoneDisplay: "7845 37 4747",
   phoneHref: "tel:+917845374747",
+  email: "sriseetharamarmandapam@gmail.com",
+  emailHref: "mailto:sriseetharamarmandapam@gmail.com",
   whatsappNumber: "917845374747",
   whatsappHref:
     "https://wa.me/917845374747?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20booking%20SRI%20SEETHA%20RAMAR%20THIRUMANA%20MANDAPAM%20for%20an%20event.",
@@ -66,9 +68,11 @@ export const site = {
   copyrightYear: 2026,
   address: "No. 1700/1, Annai Nagar, Agraharam, Korattur, Chennai, Tamil Nadu 600076",
   landmark:
-    "Located adjacent to Sri Kodhanda Ramalayam (Ramar Temple), Agraharam, Korattur. Just half a kilometre from Inner Ring Road, after Padi Junction.",
+    "Near Thadan Kuppam Bus Stop · 1/2 Km from Inner Ring Road (Padi-Madhavaram Highway), after Padi Junction · Near Kodhanda Ramalayam Temple / DRJ Hospital, Agraharam",
   locationDirections:
-    "Located in Agraharam, Korattur, adjacent to Sri Kodhanda Ramalayam (Ramar Temple), just half a kilometre from Inner Ring Road after Padi Junction.",
+    "Located in Agraharam, Korattur, adjacent to Sri Kodhanda Ramalayam (Ramar Temple), 1/2 Km from Inner Ring Road (Padi-Madhavaram Highway) after Padi Junction. Near Thadan Kuppam Bus Stop.",
+  busStop: "Thadan Kuppam Bus Stop",
+  highwayAccess: "1/2 Km from Inner Ring Road (Padi-Madhavaram Highway)",
   cancellationPolicy: "No Cancellation, No Refund.",
   cookingWater: "Cooking is done using RO Water.",
   bankDetails: {
