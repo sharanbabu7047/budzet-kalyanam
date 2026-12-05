@@ -202,6 +202,75 @@ export function WeddingPackage() {
             </div>
           </div>
         </Reveal>
+
+        {/* 4 Packages Comparison Cards ("All Packages at a Glance") */}
+        <Reveal delay={140}>
+          <div className="mt-16">
+            <div className="mb-8 text-center">
+              <h4 className="font-display text-2xl font-bold text-ivory sm:text-3xl">
+                All Packages at a Glance
+              </h4>
+              <p className="mt-1.5 text-xs text-ivory/65">
+                Compare Package A, Package B, Package A &amp; B, and Package C
+              </p>
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {packagesList.map((pkg, idx) => (
+                <div
+                  key={pkg.id}
+                  onClick={() => setSelectedPkgIndex(idx)}
+                  className={`cursor-pointer rounded-2xl border-2 p-6 transition duration-300 flex flex-col justify-between ${
+                    selectedPkgIndex === idx
+                      ? "border-gold bg-forest-deep shadow-lux scale-[1.02]"
+                      : "border-gold/25 bg-forest-deep/50 hover:border-gold/50 hover:bg-forest-deep/80"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-bold tracking-wider text-gold-soft uppercase">
+                        {pkg.shortName}
+                      </span>
+                      <span className="rounded-full bg-black/30 border border-gold/25 px-2.5 py-0.5 text-[10px] font-medium text-ivory/80">
+                        {pkg.scheduleKey}
+                      </span>
+                    </div>
+
+                    <h5 className="font-display mt-3 text-xl font-bold text-ivory leading-snug">
+                      {pkg.name.replace(/^PACKAGE [A-C&\s]+:\s*/i, "")}
+                    </h5>
+                    <p className="mt-2 text-xs leading-5 text-ivory/65 line-clamp-2">
+                      {pkg.badge}
+                    </p>
+
+                    <div className="mt-5 border-t border-gold/15 pt-4">
+                      <p className="font-display text-2xl font-bold text-gold-soft sm:text-3xl">
+                        {pkg.id === "package-c" ? "₹20,000 / ₹40,000" : pkg.price}
+                      </p>
+                      <p className="mt-0.5 text-[11px] font-medium text-ivory/70">
+                        + {pkg.gst}
+                      </p>
+                    </div>
+
+                    <ul className="mt-4 space-y-2 text-xs text-ivory/80">
+                      {pkg.inclusions.slice(0, 4).map((inc) => (
+                        <li key={inc.title} className="flex items-start gap-2">
+                          <Check className="mt-0.5 size-3.5 shrink-0 text-gold-soft" />
+                          <span className="line-clamp-1">{inc.title}</span>
+                        </li>
+                      ))}
+                      {pkg.inclusions.length > 4 && (
+                        <li className="text-[11px] font-semibold text-gold-soft pl-5">
+                          + {pkg.inclusions.length - 4} more inclusions
+                        </li>
+                      )}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
