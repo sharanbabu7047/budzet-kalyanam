@@ -1,7 +1,7 @@
-import { Plus, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { onRequestServices, site } from "@/lib/site-data";
+import { onRequestServices } from "@/lib/site-data";
 import { containerClass, goldButtonClass } from "@/lib/ui";
 
 export function AdditionalServices() {

@@ -7,17 +7,17 @@ import { site } from "@/lib/site-data";
 import { containerClass, goldButtonClass } from "@/lib/ui";
 
 export const metadata: Metadata = {
-  title: "About Us — Sacred Mandapam Adjacent to Sri Ramar Temple",
-  description: `Discover ${site.name} located adjacent to Sri Kodhanda Ramalayam Temple in Agraharam, Korattur, Chennai. Complete marriage and event execution within your specific planned budget.`,
+  title: "About Us — SRI SEETHA RAMAR THIRUMANA MANDAPAM",
+  description: `Discover ${site.name} located adjacent to Sri Kodhanda Ramalayam (Ramar Temple) in Agraharam, Korattur, Chennai. Complete event completion within your specific budget.`,
 };
 
 export default function AboutPage() {
   return (
     <div className="bg-paper min-h-screen">
       <PageBanner
-        eyebrow="Spiritual Sanctity &amp; Budget Fulfillment"
+        eyebrow="Spiritual Touch & Budget Certainty"
         title="About SRI SEETHA RAMAR THIRUMANA MANDAPAM"
-        description={`Located immediately adjacent to the revered Sri Kodhanda Ramalayam Temple in Agraharam, Korattur, Chennai. Our core concept is simple: enabling families to achieve the complete fulfillment of their marriage, reception, or family function within a specific, transparent budget. ${site.locationDirections}`}
+        description={`Located adjacent to the sacred Sri Kodhanda Ramalayam (Ramar Temple) in Agraharam, Korattur, Chennai. Offering divine spiritual grace and Concept Sales: completion of marriage, function or event within your specific budget.`}
         breadcrumbs={[{ label: "About Us" }]}
       />
 

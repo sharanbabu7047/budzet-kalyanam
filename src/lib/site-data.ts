@@ -12,9 +12,9 @@ export const site = {
   heroTitle: "SRI SEETHA RAMAR THIRUMANA MANDAPAM - A/C",
   shortName: "SRI SEETHA RAMAR",
   mandapamName: "SRI SEETHA RAMAR THIRUMANA MANDAPAM",
-  tagline: "Sacred Kalyana Mandapam Adjacent to Sri Ramar Temple · Complete Events within Budget",
+  tagline: "Adjacent to Sacred Ramar Temple · Completion within Your Specific Budget",
   description:
-    "Located adjacent to the revered Sri Kodhanda Ramar Temple in Agraharam, Korattur, Chennai. Celebrating sacred marriages, receptions, and family events with divine spiritual grace while ensuring complete function completion within your specific planned budget.",
+    "A revered, traditional Kalyana Mandapam located adjacent to the sacred Sri Kodhanda Ramalayam (Ramar Temple) in Agraharam, Korattur, Chennai. Celebrating auspicious events with divine spiritual grace, sacred Vedic rituals, Melam + Nada Swaram, authentic feast for 300 guests, and guaranteed completion within your specific budget.",
   phoneDisplay: "7845 37 4747",
   phoneHref: "tel:+917845374747",
   email: "sriseetharamarmandapam@gmail.com",
@@ -27,30 +27,63 @@ export const site = {
   mapEmbedUrl:
     "https://www.google.com/maps?q=Sri+Seetha+Ramar+Thirumana+Mandapam+Agraharam+Korattur+Chennai&output=embed",
   packagePrice: "₹1,00,000",
-  packageAPrice: "₹1,00,000",
-  packageBPrice: "₹1,00,000",
-  packageABPrice: "₹2,00,000",
-  packageC8HrPrice: "₹20,000",
-  packageC24HrPrice: "₹40,000",
-  packageCCurrentRate: "₹20 / Unit",
-  packageCCleaningFee: "₹5,000",
+  packagePriceLakh: "Rs. 1.00 Lakh",
+  packageABCombinedPrice: "₹2,00,000",
+  packageABCombinedPriceLakh: "Rs. 2.00 Lakhs",
   securityDeposit: "₹1,00,000",
   gst: "18% Extra",
   bookingTiming: "Schedule A: 6.00 am to 1.00 pm | Schedule B: 2.00 pm to 10.00 pm | Schedule C: 2.00 pm to next day 1.00 pm",
-  scheduleA: "6.00 am to 1.00 pm",
-  scheduleB: "2.00 pm to 10.00 pm",
-  scheduleC: "2.00 pm to next day 1.00 pm",
+  morningTiming: "6:00 AM to 1:00 PM",
+  eveningTiming: "2:00 PM to 10:00 PM",
+  overnightTiming: "2:00 PM to next day 1:00 PM",
+  electricityPerUnit: "₹20 / Unit",
+  cleaningMaintenanceFee: "₹5,000",
+  schedules: [
+    {
+      id: "schedule-a",
+      name: "Schedule A",
+      timing: "6.00 am to 1.00 pm",
+      duration: "7 Hours",
+      badge: "Morning Muhurtham Slot",
+      description: "Ideal for traditional Muhurthams, Engagements, Upanayanams, and sacred ceremonies with Breakfast or Lunch.",
+    },
+    {
+      id: "schedule-b",
+      name: "Schedule B",
+      timing: "2.00 pm to 10.00 pm",
+      duration: "8 Hours",
+      badge: "Evening Reception Slot",
+      description: "Ideal for Grand Receptions, Corporate Meetings, Conferences, Birthday Celebrations & Dinner with DJ music.",
+    },
+    {
+      id: "schedule-c",
+      name: "Schedule C",
+      timing: "2.00 pm to next day 1.00 pm",
+      duration: "23 Hours",
+      badge: "Full Traditional Wedding Slot",
+      description: "Complete 23-hour traditional wedding schedule covering both evening reception and next day morning Muhurtham.",
+    },
+  ],
   guestCount: "300",
   copyrightYear: 2026,
   address: "No. 1700/1, Annai Nagar, Agraharam, Korattur, Chennai, Tamil Nadu 600076",
   landmark:
     "Near Thadan Kuppam Bus Stop · 1/2 Km from Inner Ring Road (Padi-Madhavaram Highway), after Padi Junction · Near Kodhanda Ramalayam Temple / DRJ Hospital, Agraharam",
   locationDirections:
-    "1/2 Km from Inner Ring Road (Padi-Madhavaram Highway), after Padi Junction. Near Thadan Kuppam Bus Stop.",
+    "Located in Agraharam, Korattur, adjacent to Sri Kodhanda Ramalayam (Ramar Temple), 1/2 Km from Inner Ring Road (Padi-Madhavaram Highway) after Padi Junction. Near Thadan Kuppam Bus Stop.",
   busStop: "Thadan Kuppam Bus Stop",
   highwayAccess: "1/2 Km from Inner Ring Road (Padi-Madhavaram Highway)",
   cancellationPolicy: "No Cancellation, No Refund.",
   cookingWater: "Cooking is done using RO Water.",
+  bankDetails: {
+    accountName: "SRI SEETHA RAMAR THIRUMANA MANDAPAM",
+    bankName: "State Bank of India",
+    accountNumber: "3849 0281 9281",
+    ifscCode: "SBIN0001829",
+    branch: "Korattur Branch, Chennai",
+    accountType: "Current Account",
+    upiId: "7845374747@upi",
+  },
 } as const;
 
 export const navLinks = [
@@ -64,52 +97,208 @@ export const navLinks = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
-export const packageInclusions: {
-  title: string;
-  detail: string;
-  icon: IconKey;
-}[] = [
-    {
-      title: "Hall Rent",
-      detail: "Spacious traditional air-conditioned event hall for your ceremony",
-      icon: "building",
-    },
-    {
-      title: "Electricity – 100 Units FREE",
-      detail: "100 units included free (Extra usage at ₹20 per unit)",
-      icon: "zap",
-    },
-    {
-      title: "Purohit",
-      detail: "Experienced Vedic priest for all sacred event rituals",
-      icon: "flame",
-    },
-    {
-      title: "Pooja Items",
-      detail: "Complete essential items and samagri for pooja & rituals",
-      icon: "flower",
-    },
-    {
-      title: "Melam + Nadhaswaram",
-      detail: "Live traditional South Indian divine auspicious music",
-      icon: "drum",
-    },
-    {
-      title: "Channel Music",
-      detail: "Curated ambient traditional and event background music",
-      icon: "music",
-    },
-    {
-      title: "Breakfast OR Lunch for 300 Members",
-      detail: "Authentic feast prepared fresh for 300 guests (Breakfast OR Lunch)",
-      icon: "utensils",
-    },
-    {
-      title: "One Room Each for the Bride and Groom",
-      detail: "Dedicated, comfortable private rooms included in package",
-      icon: "heart",
-    },
-  ];
+export const packagesList = [
+  {
+    id: "package-a",
+    name: "PACKAGE A: Morning / Muhurtham Event Package",
+    shortName: "Package A",
+    badge: "Traditional Muhurtham & Sacred Ceremonies",
+    timing: "Schedule A: 6.00 am to 1.00 pm",
+    scheduleKey: "Schedule A",
+    hours: "7 Hours",
+    price: "₹1,00,000",
+    priceLakh: "Rs. 1.00 Lakh",
+    gst: "18% Extra",
+    foodNote: "Food for 300 Persons (Breakfast OR Lunch)",
+    musicNote: "Melam + Nada Swaram & Channel Music",
+    idealFor: "Weddings, Muhurthams, Engagements, Upanayanams & Sacred Ceremonies",
+    inclusions: [
+      {
+        title: "Hall Rent",
+        detail: "Air-conditioned traditional event hall for your sacred morning ceremony",
+        icon: "building" as IconKey,
+      },
+      {
+        title: "Current 100 Units",
+        detail: "100 electricity units included FREE (Extra usage at ₹20 per unit)",
+        icon: "zap" as IconKey,
+      },
+      {
+        title: "Purohit + Pooja Items",
+        detail: "Vedic purohit and complete essential pooja samagri for sacred rituals",
+        icon: "flame" as IconKey,
+      },
+      {
+        title: "Melam + Nada Swaram",
+        detail: "Live traditional South Indian auspicious music and divine melodies",
+        icon: "drum" as IconKey,
+      },
+      {
+        title: "Channel Music",
+        detail: "Curated ambient classical music and sound system",
+        icon: "music" as IconKey,
+      },
+      {
+        title: "Food for 300 Persons",
+        detail: "Authentic feast prepared fresh with RO water (Breakfast OR Lunch) on 300 banana leaves",
+        icon: "utensils" as IconKey,
+      },
+      {
+        title: "One Room Each for Bride & Groom",
+        detail: "Two dedicated, comfortable air-conditioned private rooms included",
+        icon: "heart" as IconKey,
+      },
+    ],
+  },
+  {
+    id: "package-b",
+    name: "PACKAGE B: Evening / Reception & Celebrations Package",
+    shortName: "Package B",
+    badge: "Receptions, Conferences, Meetings & Parties",
+    timing: "Schedule B: 2.00 pm to 10.00 pm",
+    scheduleKey: "Schedule B",
+    hours: "8 Hours",
+    price: "₹1,00,000",
+    priceLakh: "Rs. 1.00 Lakh",
+    gst: "18% Extra",
+    foodNote: "Food for 300 Persons (Traditional Dinner)",
+    musicNote: "DJ Music System & Channel Music",
+    idealFor: "Receptions, Corporate Meetings, Conferences, Birthday Parties & Celebrations",
+    inclusions: [
+      {
+        title: "Hall Rent",
+        detail: "Air-conditioned traditional hall for your grand evening reception or conference",
+        icon: "building" as IconKey,
+      },
+      {
+        title: "Current 100 Units",
+        detail: "100 electricity units included FREE (Extra usage at ₹20 per unit)",
+        icon: "zap" as IconKey,
+      },
+      {
+        title: "DJ",
+        detail: "Professional DJ music setup with energetic reception tracks & lighting",
+        icon: "music" as IconKey,
+      },
+      {
+        title: "Channel Music",
+        detail: "High-clarity sound system for background music and announcements",
+        icon: "music" as IconKey,
+      },
+      {
+        title: "Food for 300 Persons",
+        detail: "Delicious evening dinner feast prepared fresh for 300 guests on banana leaves",
+        icon: "utensils" as IconKey,
+      },
+      {
+        title: "One Room Each for Bride & Groom / Hosts",
+        detail: "Two dedicated, comfortable air-conditioned private rooms included",
+        icon: "heart" as IconKey,
+      },
+    ],
+  },
+  {
+    id: "package-ab",
+    name: "PACKAGE A & B: Full Day Grand Wedding Package",
+    shortName: "Package A & B",
+    badge: "Full Day Wedding (Muhurtham + Reception)",
+    timing: "Schedule A & B (Full Day: Morning 6.00 am to 1.00 pm & Evening 2.00 pm to 10.00 pm)",
+    scheduleKey: "Schedule A & B",
+    hours: "Full Day (Morning + Evening)",
+    price: "₹2,00,000",
+    priceLakh: "Rs. 2.00 Lakhs",
+    gst: "18% Extra",
+    foodNote: "Food for 300 Persons (Morning Feast + Evening Dinner)",
+    musicNote: "Melam + Nada Swaram, DJ & Channel Music",
+    idealFor: "Complete traditional weddings with both morning Muhurtham and grand evening reception",
+    inclusions: [
+      {
+        title: "Hall Rent (Full Day)",
+        detail: "Air-conditioned hall access for both morning and evening celebrations",
+        icon: "building" as IconKey,
+      },
+      {
+        title: "Current 200 Units",
+        detail: "100 units included free for each slot (Total 200 units FREE)",
+        icon: "zap" as IconKey,
+      },
+      {
+        title: "Purohit + Pooja Items",
+        detail: "Complete Vedic priest and pooja samagri for sacred morning muhurtham",
+        icon: "flame" as IconKey,
+      },
+      {
+        title: "Melam + Nada Swaram",
+        detail: "Live traditional South Indian auspicious music for morning rituals",
+        icon: "drum" as IconKey,
+      },
+      {
+        title: "DJ & Channel Music",
+        detail: "Professional DJ music system for evening reception plus ambient audio",
+        icon: "music" as IconKey,
+      },
+      {
+        title: "Food for 300 Persons (2 Meals)",
+        detail: "Morning Muhurtham Feast (Breakfast/Lunch) AND Grand Evening Reception Dinner",
+        icon: "utensils" as IconKey,
+      },
+      {
+        title: "Bride & Groom AC Rooms",
+        detail: "Dedicated private rooms available throughout the entire day",
+        icon: "heart" as IconKey,
+      },
+    ],
+  },
+  {
+    id: "package-c",
+    name: "PACKAGE C: Hall Rent Only",
+    shortName: "Package C",
+    badge: "Custom Events, External Catering, Meetings & Seminars",
+    timing: "8 Hours (₹20,000) or 24 Hours Schedule C: 2.00 pm to next day 1.00 pm (₹40,000)",
+    scheduleKey: "Schedule C / 8 Hrs",
+    hours: "8 Hours or 24 Hours",
+    price: "From ₹20,000",
+    priceLakh: "Rs. 20,000 / Rs. 40,000",
+    gst: "18% Extra",
+    foodNote: "Hall Rent Only (External Catering Allowed)",
+    musicNote: "Standard Audio & Stage Setup",
+    idealFor: "Seminars, Conferences, Cultural Events, Custom Catering, or External Caterers",
+    inclusions: [
+      {
+        title: "Hall Rent (A/C)",
+        detail: "₹20,000 for 8 Hours | ₹40,000 for 24 Hours (Schedule C: 2.00 pm to next day 1.00 pm)",
+        icon: "building" as IconKey,
+      },
+      {
+        title: "Current: Rs. 20 / Unit",
+        detail: "Electricity billed as per actual meter consumption at ₹20 per unit",
+        icon: "zap" as IconKey,
+      },
+      {
+        title: "Cleaning & Maintenance: Rs. 5,000",
+        detail: "Mandatory venue sanitization and post-event waste management fee",
+        icon: "sparkles" as IconKey,
+      },
+      {
+        title: "Dining Hall & Stage Facility",
+        detail: "Full access to air-conditioned dining hall, stage, and handwash areas",
+        icon: "utensils" as IconKey,
+      },
+      {
+        title: "External Catering Allowed",
+        detail: "Complete freedom to bring your own caterer and customized menu",
+        icon: "utensils" as IconKey,
+      },
+      {
+        title: "Bride & Groom Changing Rooms",
+        detail: "Two private air-conditioned changing and preparation rooms",
+        icon: "heart" as IconKey,
+      },
+    ],
+  },
+];
+
+export const packageInclusions = packagesList[0].inclusions;
 
 /** BREAKFAST MENU (Exact 10 items in requested order) */
 export const breakfastMenu: { name: string; description: string }[] = [
@@ -208,21 +397,20 @@ export const dinnerMenu: { name: string; description: string }[] = [
   { name: "300 Plates / Banana Leaves", description: "Dining service for 300 guests" },
 ];
 
-/** NORTH INDIAN MENU (For 300 Persons) */
+/** NORTH INDIAN MENU (12 authentic items) */
 export const northIndianMenu: { name: string; description: string }[] = [
-  { name: "Sweet (Gulab Jamun / Rasgulla)", description: "Rich traditional melt-in-the-mouth sweet delicacy" },
-  { name: "Phulka / Butter Roti / Naan", description: "Freshly prepared hot tandoori & tawa Indian breads" },
-  { name: "Paneer Butter Masala", description: "Rich creamy cottage cheese cubes in aromatic tomato-cashew gravy" },
-  { name: "Dal Makhani / Dal Tadka", description: "Slow-cooked authentic spiced lentils tempered with cumin & butter" },
-  { name: "Mixed Vegetable Sabzi", description: "Seasonal fresh vegetables tossed in traditional North Indian spices" },
-  { name: "Jeera Rice / Veg Pulao", description: "Fragrant basmati rice infused with cumin seeds and whole spices" },
-  { name: "Steamed White Rice", description: "Hot steamed premium long-grain rice" },
-  { name: "Rasam", description: "Digestive tangy pepper and tamarind South-North fusion broth" },
-  { name: "Boondi Raita / Curd", description: "Chilled whisked yogurt with crisp boondi and roasted cumin powder" },
-  { name: "Green Salad & Roasted Papad", description: "Fresh garden salad slices with crunchy roasted papad" },
-  { name: "Pickle & Mint Chutney", description: "Tangy North Indian pickle and zesty fresh mint chutney" },
+  { name: "Welcome Drink / Soup", description: "Hot Cream of Tomato Soup or chilled Kesariya Badam Milk" },
+  { name: "Starter / Savory", description: "Tandoori Paneer Tikka or crispy Hara Bhara Kabab" },
+  { name: "Sweet", description: "Warm Gulab Jamun or soft Bengali Rasgulla" },
+  { name: "Indian Breads", description: "Butter Naan, Tandoori Roti, Kulcha & fluffy Pooris" },
+  { name: "Paneer Special Gravy", description: "Rich Paneer Butter Masala or royal Shahi Paneer" },
+  { name: "Dal Special", description: "Slow-simmered Dal Makhani or aromatic Dal Tadka" },
+  { name: "Seasonal Vegetable Subzi", description: "Spiced Aloo Gobi Matar or Veg Kadhai" },
+  { name: "Rice Specialty", description: "Aromatic Jeera Rice, Veg Dum Pulao or Biryani" },
+  { name: "Raita", description: "Chilled Boondi Raita or fresh Mixed Vegetable Raita" },
+  { name: "Salad, Papad & Pickle", description: "Fresh Green Salad, Roasted Masala Papad & Tangy North Indian Pickle" },
   { name: "Water Bottle", description: "Packaged drinking water bottle for each guest" },
-  { name: "300 Plates / Banana Leaves", description: "Complete dining service setup for 300 guests" },
+  { name: "300 Plates / Banana Leaves", description: "Hygienic dining setup and service for 300 guests" },
 ];
 
 export interface AddOnItem {
@@ -236,52 +424,64 @@ export interface AddOnItem {
 /** ADD-ONS */
 export const addOns: AddOnItem[] = [
   {
+    title: "Podi, Pachadi and Ghee",
+    price: "₹25",
+    unit: "per person",
+    description: "Authentic flavorful paruppu podi, traditional pachadi, and pure aromatic ghee",
+  },
+  {
+    title: "Additional AC Rooms",
+    price: "₹1,000",
+    unit: "per room / night",
+    description: "Additional air-conditioned guest accommodation. (One room each for bride & groom is already included free in the package)",
+  },
+  {
     title: "Veg Biryani + Brinjal Curry",
     price: "₹100 each",
     unit: "per person",
-    description: "Fragrant vegetable biryani served with authentic spiced brinjal curry (GST applicable)",
+    description: "Fragrant vegetable biryani served with authentic spiced brinjal curry",
   },
   {
     title: "Birinji + Kurma",
     price: "₹100",
     unit: "per person",
-    description: "Flavored South Indian spiced birinji rice paired with rich vegetable kurma (GST applicable)",
+    description: "Flavored South Indian spiced birinji rice paired with rich vegetable kurma",
   },
   {
     title: "Fried Rice + Ketchep",
     price: "₹100",
     unit: "per person",
-    description: "Wok-tossed vegetable fried rice served with tangy ketchup (GST applicable)",
+    description: "Wok-tossed vegetable fried rice served with tangy ketchup",
   },
   {
     title: "Palav + Raita",
     price: "₹100",
     unit: "per person",
-    description: "Aromatic vegetable palav prepared with whole spices, served with fresh raita (GST applicable)",
+    description: "Aromatic vegetable palav prepared with whole spices, served with fresh raita",
   },
   {
     title: "Noodles + Sauce",
     price: "₹100",
     unit: "per person",
-    description: "Stir-fried savory vegetable noodles accompanied by delectable sauce (GST applicable)",
+    description: "Stir-fried savory vegetable noodles accompanied by delectable sauce",
   },
   {
     title: "Chappati + Kurma / Chenna / Panner Masala",
     price: "₹50",
     unit: "per person",
-    description: "Soft layered chappatis with your choice of Kurma, Chenna, or Panner Masala (GST applicable)",
+    description: "Soft layered chappatis with your choice of Kurma, Chenna, or Panner Masala",
   },
   {
     title: "Extra Desert",
     price: "₹50",
     unit: "per person",
-    description: "Additional sweet delicacy or dessert serving for your guests (GST applicable)",
+    description: "Additional sweet delicacy or dessert serving for your guests",
   },
   {
     title: "Extra Savory",
     price: "₹50",
     unit: "per person",
-    description: "Crispy additional savory snack serving to complement the feast (GST applicable)",
+    description: "Crispy additional savory snack serving to complement the feast",
   },
   {
     title: "Diesel",
@@ -327,189 +527,58 @@ export const onRequestServices = [
   },
   {
     title: "Guest Rooms (AC)",
-    description: "Comfortable air-conditioned accommodation for family and guests",
-  },
-];
-
-/** TIMING SCHEDULES */
-export const eventSchedules = [
-  {
-    code: "Schedule A",
-    timing: "6.00 am to 1.00 pm",
-    slot: "Morning Session",
-    duration: "7 Hours",
-    description: "Traditional auspicious morning slot for Kalyanam, Muhurtham, and morning ceremonies.",
-  },
-  {
-    code: "Schedule B",
-    timing: "2.00 pm to 10.00 pm",
-    slot: "Evening Session",
-    duration: "8 Hours",
-    description: "Evening reception, DJ celebration, engagements, corporate events, and gala parties.",
-  },
-  {
-    code: "Schedule C",
-    timing: "2.00 pm to next day 1.00 pm",
-    slot: "Full 24 Hours Session",
-    duration: "24 Hours (Overnight)",
-    description: "Complete full-day & overnight celebration covering both reception and morning rituals.",
-  },
-] as const;
-
-export interface EventPackage {
-  id: string;
-  code: string;
-  name: string;
-  title: string;
-  price: string;
-  priceSub: string;
-  timing: string;
-  scheduleCode: string;
-  inclusions: string[];
-  options?: { label: string; price: string; note?: string }[];
-  additionalCharges?: string[];
-  description: string;
-  badge?: string;
-  popular?: boolean;
-}
-
-/** PACKAGES LIST (Package A, Package B, Package A & B, Package C) */
-export const eventPackages: EventPackage[] = [
-  {
-    id: "package-a",
-    code: "Package A",
-    name: "PACKAGE A",
-    title: "Morning Traditional Event",
-    price: "₹1,00,000",
-    priceSub: "+ 18% GST",
-    timing: "6.00 am to 1.00 pm",
-    scheduleCode: "Schedule A",
-    badge: "Traditional Muhurtham",
-    description: "Complete traditional event package with hall rent, electricity, purohit, pooja items, melam, and catering for 300 persons.",
-    inclusions: [
-      "Hall Rent",
-      "Electricity – 100 Units FREE (Extra at ₹20/Unit)",
-      "Purohit + Pooja Items",
-      "Melam + Nadhaswaram",
-      "Channel Music",
-      "Breakfast OR Lunch for 300 Members",
-      "One Room Each for Bride & Groom",
-    ],
-  },
-  {
-    id: "package-b",
-    code: "Package B",
-    name: "PACKAGE B",
-    title: "Evening Reception & DJ Party",
-    price: "₹1,00,000",
-    priceSub: "+ 18% GST",
-    timing: "2.00 pm to 10.00 pm",
-    scheduleCode: "Schedule B",
-    badge: "Reception & DJ",
-    description: "Vibrant reception and celebration package with hall rent, electricity, professional DJ, channel music, and delicious feast for 300 persons.",
-    inclusions: [
-      "Hall Rent",
-      "Electricity – 100 Units FREE (Extra at ₹20/Unit)",
-      "DJ",
-      "Channel Music",
-      "Dinner OR Lunch for 300 Members",
-      "One Room Each for Bride & Groom",
-    ],
-  },
-  {
-    id: "package-ab",
-    code: "Package A & B",
-    name: "PACKAGE A & B",
-    title: "Full Day Grand Celebration (A + B)",
-    price: "₹2,00,000",
-    priceSub: "+ 18% GST",
-    timing: "Schedule A & Schedule B (Full Day)",
-    scheduleCode: "Schedule A + B",
-    badge: "Grand All-Inclusive",
-    popular: true,
-    description: "Comprehensive celebration combining both Package A and Package B (Rs. 2.00 Lakh + GST) for a full day grand event.",
-    inclusions: [
-      "Hall Rent for Both Sessions",
-      "Electricity – 200 Units FREE (Extra at ₹20/Unit)",
-      "Purohit + Pooja Items",
-      "Melam + Nadhaswaram",
-      "DJ",
-      "Channel Music",
-      "Food for 300 Persons for both sessions",
-      "One Room Each for Bride & Groom",
-    ],
-  },
-  {
-    id: "package-c",
-    code: "Package C",
-    name: "PACKAGE C",
-    title: "Hall Rent Only",
-    price: "₹20,000 / ₹40,000",
-    priceSub: "+ 18% GST",
-    timing: "Schedule A / B (8 Hours) or Schedule C (24 Hours)",
-    scheduleCode: "Schedule C (or 8 Hrs Slot)",
-    badge: "Hall Rent Only",
-    description: "Flexible hall rental only. Options for 8 Hours or 24 Hours.",
-    inclusions: [
-      "Hall Rent only",
-    ],
-    options: [
-      {
-        label: "8 Hours Slot",
-        price: "Rs. 20,000",
-        note: "Schedule A: 6.00 am to 1.00 pm OR Schedule B: 2.00 pm to 10.00 pm",
-      },
-      {
-        label: "24 Hours Slot",
-        price: "Rs. 40,000",
-        note: "Schedule C: 2.00 pm to next day 1.00 pm (24 Hours)",
-      },
-    ],
-    additionalCharges: [
-      "Current: Rs. 20 / Unit",
-      "Cleaning & Maintenance: Rs. 5,000",
-    ],
+    description: "Additional AC rooms available @ ₹1,000 per room / night. (One room each for bride & groom is already included free in the package)",
   },
 ];
 
 export const pricingRows = [
   {
-    description: "Package A (or) B",
+    description: "Package A: Morning Event (Schedule A: 6.00 am to 1.00 pm)",
     amount: "₹1,00,000",
-    note: "Package A: 6.00 am to 1.00 pm (Hall Rent, Current 100 Units, Purohit+Pooja Items, Melam+Nadhaswaram, Food for 300). Package B: 2.00 pm to 10.00 pm (Hall Rent, Current 100 Units, DJ, Channel Music, Food for 300).",
+    note: "Hall rent, 100 units electricity free, Purohit + Pooja items, Melam + Nada Swaram, Channel music, Bride & Groom rooms, and Food for 300 persons (Breakfast OR Lunch)",
     emphasis: true,
+  },
+  {
+    description: "Package B: Evening Event (Schedule B: 2.00 pm to 10.00 pm)",
+    amount: "₹1,00,000",
+    note: "Hall rent, 100 units electricity free, DJ, Channel music, Bride & Groom / Host rooms, and Food for 300 persons (Dinner) — ideal for Receptions, Conferences & Parties",
+    emphasis: true,
+  },
+  {
+    description: "Package A & B Combined: Full Day Grand Wedding",
+    amount: "₹2,00,000",
+    note: "Full day grand wedding covering both Schedule A & B (Morning Muhurtham + Evening Reception) with both feasts, 200 units electricity, and complete music setups",
+    emphasis: true,
+  },
+  {
+    description: "Package C: Hall Rent Only (8 Hours)",
+    amount: "₹20,000",
+    note: "Air-conditioned hall rent only for 8 hours (+ Electricity @ ₹20/unit + Cleaning & Maintenance: ₹5,000 + 18% GST)",
+  },
+  {
+    description: "Package C: Hall Rent Only (24 Hours — Schedule C: 2.00 pm to next day 1.00 pm)",
+    amount: "₹40,000",
+    note: "Air-conditioned hall rent only for 24-hour traditional wedding schedule (+ Electricity @ ₹20/unit + Cleaning & Maintenance: ₹5,000 + 18% GST)",
+  },
+  {
+    description: "Current / Electricity (Package C & Extra Units)",
+    amount: "₹20 / Unit",
+    note: "Billed as per actual meter reading. (100 units included FREE in Package A and Package B)",
+  },
+  {
+    description: "Cleaning & Maintenance (For Package C)",
+    amount: "₹5,000",
+    note: "Mandatory venue sanitization and post-event waste management fee for Hall Rent Only bookings",
   },
   {
     description: "GST",
-    amount: site.gst,
-    note: "GST is 18% Extra, applicable for packages and all ADD-ON Services. Strictly No GST on Security Deposit.",
-    emphasis: true,
-  },
-  {
-    description: "Package A & B (Full Day Grand Event)",
-    amount: "₹2,00,000",
-    note: "Both sessions combined (Rs. 2.00 Lakh + GST). Comprehensive Package A & Package B with full inclusions and catering for 300 members.",
-    emphasis: true,
-  },
-  {
-    description: "Package C — Hall Rent Only (8 Hours)",
-    amount: "₹20,000",
-    note: "Hall Rent only for 8 Hours (Schedule A: 6.00 am to 1.00 pm OR Schedule B: 2.00 pm to 10.00 pm). + Current ₹20/Unit + Cleaning & Maintenance: ₹5,000.",
-  },
-  {
-    description: "Package C — Hall Rent Only (24 Hours)",
-    amount: "₹40,000",
-    note: "Hall Rent only for 24 Hours (Schedule C: 2.00 pm to next day 1.00 pm). + Current ₹20/Unit + Cleaning & Maintenance: ₹5,000.",
-  },
-  {
-    description: "Package C Mandatory Usage Charges",
-    amount: "₹20/Unit + ₹5,000",
-    note: "For Package C (Hall Rent only): Current consumption charged at ₹20 per Unit + Cleaning & Maintenance fee of ₹5,000.",
+    amount: "18% Extra",
+    note: "18% GST extra applicable for all packages and services. (No GST on Security Deposit)",
   },
   {
     description: "Security Deposit",
     amount: site.securityDeposit,
-    note: "Collected separately as security deposit for venue safety and damages. Strictly No GST on Security Deposit.",
+    note: "Collected separately as refundable security deposit for venue liability and damages. Completely exempt from GST. Refundable after event.",
   },
 ] as const;
 
@@ -640,24 +709,24 @@ export const galleryImages: { src: string; alt: string; caption: string }[] = [
 
 export const faqs = [
   {
-    question: "What is included in the ₹1,00,000 event package?",
+    question: "What packages are available at SRI SEETHA RAMAR THIRUMANA MANDAPAM?",
     answer:
-      "The ₹1,00,000 package includes Hall Rent, Electricity – 100 Units FREE, Purohit, Pooja Items, Melam + Nadhaswaram, Channel Music, Breakfast OR Lunch for 300 Members, and One Room Each for the Bride and Groom.",
+      "We offer transparent, budget-friendly packages: PACKAGE A (Schedule A: 6.00 am to 1.00 pm) for ₹1,00,000 + GST with Hall Rent, Current 100 Units, Purohit + Pooja items, Melam + Nada Swaram, Channel Music, Bride & Groom Rooms, and Food for 300 Persons (Breakfast OR Lunch). PACKAGE B (Schedule B: 2.00 pm to 10.00 pm) for ₹1,00,000 + GST with Hall Rent, Current 100 Units, DJ, Channel Music, Bride & Groom / Host Rooms, and Food for 300 Persons (Traditional Dinner). PACKAGE A & B COMBINED is available for ₹2,00,000 + GST for full day grand weddings. PACKAGE C is Hall Rent Only (₹20,000 for 8 Hours or ₹40,000 for 24 Hours on Schedule C + Current @ ₹20/unit + Cleaning & Maintenance: ₹5,000 + GST).",
+  },
+  {
+    question: "What are the mandapam event timings and schedules?",
+    answer:
+      "We provide three dedicated schedules: Schedule A (6.00 am to 1.00 pm - Morning Muhurtham Slot), Schedule B (2.00 pm to 10.00 pm - Evening Reception Slot), and Schedule C (2.00 pm to next day 1.00 pm - Full 23-Hour / 24-Hour Traditional Wedding Slot). Please call 7845 37 4747 to confirm availability for your event date.",
   },
   {
     question: "How many guests are included in the food package?",
     answer:
-      "The package includes your choice of Breakfast OR Lunch for 300 Members. Cooking is done using RO Water, and packaged drinking Water Bottles are served for each guest.",
-  },
-  {
-    question: "What are the mandapam event timings?",
-    answer:
-      "The dedicated event timing is 6:00 AM to 1:00 PM. Please call 7845 37 4747 to confirm availability for your event date.",
+      "Package A and Package B include catering for 300 Persons (Breakfast OR Lunch for Package A; Traditional Dinner for Package B; both meals for Combined Package A & B). Cooking is done using purified RO Water, and packaged drinking water bottles are provided for all guests on banana leaves. North Indian cuisine is also available.",
   },
   {
     question: "Are rooms included for the bride and groom?",
     answer:
-      "Yes, One Room Each for the Bride and Groom is completely included as part of the ₹1,00,000 package without any extra charge. Additional Guest Rooms (AC) are available on request.",
+      "Yes, One Room Each for the Bride and Groom is completely included in Package A and Package B. Additional Guest Rooms (AC) are available @ ₹1,00,0 per room / night.",
   },
   {
     question: "What is the cancellation and refund policy?",
@@ -667,21 +736,21 @@ export const faqs = [
   {
     question: "What are the Security Deposit and GST details?",
     answer:
-      "A Security Deposit of ₹1,00,000 is collected separately from the package amount for venue security and damage-related purposes. Strictly No GST on Security Deposit. 18% GST is extra and charged on the ₹1,00,000 package amount, and GST is applicable for all ADD-ON services.",
+      "A Security Deposit of ₹1,00,000 is collected separately from the package amount for venue security and damage-related purposes. Strictly No GST on Security Deposit. 18% GST is extra and applicable on all packages and services.",
   },
   {
     question: "What ADD-ONS are available for the food menu and venue?",
     answer:
-      "We offer Veg Biryani + Brinjal Curry (₹100 each), Birinji + Kurma (₹100), Fried Rice + Ketchep (₹100), Palav + Raita (₹100), Noodles + Sauce (₹100), Chappati + Kurma / Chenna / Panner Masala (₹50), Extra Desert (₹50), and Extra Savory (₹50). We also provide Diesel and Generator (Price will be intimated later). GST is applicable for all ADD-ON services.",
+      "We offer Podi, Pachadi and Ghee (₹25), Veg Biryani + Brinjal Curry (₹100 each), Birinji + Kurma (₹100), Fried Rice + Ketchep (₹100), Palav + Raita (₹100), Noodles + Sauce (₹100), Chappati + Kurma / Chenna / Panner Masala (₹50), Extra Desert (₹50), Extra Savory (₹50), and Additional AC Rooms (₹1,000/night). We also provide Diesel and Generator (Price will be intimated later). 18% GST extra.",
   },
   {
     question: "What additional services can be arranged on request?",
     answer:
-      "We provide Garland, Stage Decoration, Backdrop, Video and Photography, Bridal Makeup, Flex Banner, and Guest Rooms (AC) upon request.",
+      "We provide Garland, Stage Decoration, Backdrop, Video and Photography, Bridal Makeup, Flex Banner, and Additional Guest Rooms (AC) upon request.",
   },
   {
     question: "How can I book the mandapam or check date availability?",
     answer:
-      "Call 7845 37 4747 directly, send a WhatsApp inquiry, or check availability on this website. Our team will assist you immediately.",
+      "Call 7845 37 4747 directly, send a WhatsApp inquiry, or check availability on this website. Bank transfer details and direct UPI options are provided for booking advance deposits.",
   },
 ];

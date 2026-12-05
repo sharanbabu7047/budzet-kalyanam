@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Droplets, Phone, UtensilsCrossed } from "lucide-react";
+import { ArrowRight, Phone, UtensilsCrossed } from "lucide-react";
 import { PageBanner } from "@/components/ui/page-banner";
 import { Lunch } from "@/components/sections/lunch";
 import { AdditionalServices } from "@/components/sections/additional-services";
@@ -8,18 +8,18 @@ import { site } from "@/lib/site-data";
 import { containerClass, goldButtonClass } from "@/lib/ui";
 
 export const metadata: Metadata = {
-  title: "Event Menus — Breakfast, Lunch, Dinner & North Indian Feast",
-  description: `Authentic catering for 300 persons at ${site.name}. Breakfast, Lunch, Dinner, North Indian feast, ADD-ONS and On Request services.`,
+  title: "Food Menus: Breakfast, Lunch, Dinner & North Indian",
+  description: `Authentic feasts catered for 300 members at ${site.name}. Breakfast, Lunch, Dinner, North Indian menus, and ADD-ONS.`,
 };
 
 export default function MenuPage() {
   return (
     <div className="bg-paper min-h-screen">
       <PageBanner
-        eyebrow="Catering &amp; Menus"
-        title="Authentic flavours served with devotion and purity."
-        description={`Food is the soul of every celebration. At ${site.name}, your choice of Breakfast, Lunch, Dinner, or North Indian feast for 300 Members is prepared fresh with purified RO water. ${site.cookingWater}`}
-        breadcrumbs={[{ label: "Event Menus" }]}
+        eyebrow="Food Menus & Catering"
+        title="Authentic flavours served on sacred banana leaves."
+        description={`Food is the soul of every auspicious celebration. At ${site.name}, explore our Breakfast, Lunch, Dinner, and North Indian menus catered for 300 members. ${site.cookingWater}`}
+        breadcrumbs={[{ label: "Event Feast Menu" }]}
       />
 
       <Lunch />

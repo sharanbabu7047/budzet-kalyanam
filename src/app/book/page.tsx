@@ -5,8 +5,8 @@ import { BookingGateway } from "@/components/booking-gateway";
 import { site } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "Check Date Availability & Online Booking Payment",
-  description: `Check live event date availability and securely reserve your booking at ${site.name}. ₹1,00,000 all-inclusive package for 300 members with Breakfast OR Lunch included.`,
+  title: "Check Date Availability & Booking Advance",
+  description: `Check live event date availability and reserve your booking at ${site.name}. ₹1,00,000 all-inclusive packages with direct bank transfer and UPI options.`,
 };
 
 export default function BookPage() {
@@ -14,8 +14,8 @@ export default function BookPage() {
     <div className="bg-paper min-h-screen">
       <PageBanner
         eyebrow="Online Date Reservation"
-        title="Check Availability & Book Your Auspicious Date."
-        description={`Plan your sacred celebration with transparency. Check live date availability for ${site.bookingTiming}, review our complete ₹1,00,000 package, and secure your booking with our integrated payment gateway. Policy: ${site.cancellationPolicy}`}
+        title="Check Availability & Book Your Preferred Date."
+        description={`Plan your celebration or conference with complete transparency. Check live date availability across Morning (6:00 AM – 2:00 PM) and Evening (2:00 PM – 10:00 PM) slots, review the all-inclusive ₹1,00,000 package, and reserve your date via official Bank Details / UPI. Policy: ${site.cancellationPolicy}`}
         breadcrumbs={[{ label: "Check Availability & Book" }]}
       />
 

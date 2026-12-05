@@ -10,18 +10,18 @@ import { site } from "@/lib/site-data";
 import { containerClass, goldButtonClass } from "@/lib/ui";
 
 export const metadata: Metadata = {
-  title: "Event Packages & Pricing — Package A, B, A&B and Package C",
-  description: `Event packages at ${site.name}: Package A (₹1,00,000), Package B (₹1,00,000), Package A & B (₹2,00,000), and Package C (Hall Rent from ₹20,000). Flexible Schedules A, B & C.`,
+  title: "Mandapam Event Packages & Cost — SRI SEETHA RAMAR",
+  description: `Complete event packages from ₹1,00,000 (Package A/B), ₹2,00,000 (Combined A&B) and Hall Rent Only from ₹20,000 (Package C) at ${site.name}, adjacent to Ramar Temple, Korattur.`,
 };
 
 export default function PackagePage() {
   return (
     <div className="bg-paper min-h-screen">
       <PageBanner
-        eyebrow="All-Inclusive Event Packages"
-        title="Tailored packages for every celebration, in clear transparent prices."
-        description={`At ${site.name}, choose from Package A (Morning Kalyanam - ₹1,00,000), Package B (Evening Reception & DJ - ₹1,00,000), Package A & B (Full Day - ₹2,00,000), or Package C (Hall Rent Only from ₹20,000). 3 convenient schedules. ${site.cancellationPolicy}`}
-        breadcrumbs={[{ label: "Event Packages & Pricing" }]}
+        eyebrow="Mandapam Packages & Pricing"
+        title="Everything for your sacred day, in one transparent price."
+        description={`At ${site.name}, PACKAGE A or B (₹1,00,000 + GST), PACKAGE A & B Combined (₹2,00,000 + GST), or PACKAGE C Hall Rent Only (from ₹20,000) ensure guaranteed completion of your event within your specific budget. ${site.cancellationPolicy}`}
+        breadcrumbs={[{ label: "Event Package & Pricing" }]}
       />
 
       <WeddingPackage />
