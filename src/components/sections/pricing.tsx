@@ -72,7 +72,7 @@ export function Pricing() {
                       <strong className="font-semibold text-forest">Package C (Hall Rent Only):</strong> Rs. 20,000 for 8 Hours · Rs. 40,000 for 24 Hours (Schedule C: 2.00 pm to next day 1.00 pm) + Current at Rs. 20/Unit + Cleaning &amp; Maintenance: Rs. 5,000 + 18% GST.
                     </p>
                     <p className="text-justify">
-                      <strong className="font-semibold text-forest">Note:</strong> GST ({site.gst}) is extra and applicable on all packages and services. There is strictly <strong className="text-forest">No GST on Security Deposit</strong> ({site.securityDeposit}).
+                      <strong className="font-semibold text-forest">Note:</strong> GST ({site.gst}) is applicable on Package A, Package B, Package A &amp; B, Package C, and for all ADD-ON services. There is strictly <strong className="text-forest">No GST on Security Deposit</strong> ({site.securityDeposit}).
                     </p>
                     <p className="text-justify text-xs text-forest/90 font-medium">
                       Popular Add-Ons: Podi, Pachadi and Ghee @ ₹25 per person · Additional AC Rooms @ ₹1,000 / night.

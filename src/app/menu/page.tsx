@@ -8,18 +8,18 @@ import { site } from "@/lib/site-data";
 import { containerClass, goldButtonClass } from "@/lib/ui";
 
 export const metadata: Metadata = {
-  title: "Food Menus: Breakfast, Lunch, Dinner & North Indian",
-  description: `Authentic feasts catered for 300 members at ${site.name}. Breakfast, Lunch, Dinner, North Indian menus, and ADD-ONS.`,
+  title: "Event Menus — Breakfast, Lunch, Dinner & North Indian Feast",
+  description: `Authentic catering for 300 persons at ${site.name}. Breakfast, Lunch, Dinner, North Indian feast, ADD-ONS and On Request services.`,
 };
 
 export default function MenuPage() {
   return (
     <div className="bg-paper min-h-screen">
       <PageBanner
-        eyebrow="Food Menus & Catering"
-        title="Authentic flavours served on sacred banana leaves."
-        description={`Food is the soul of every auspicious celebration. At ${site.name}, explore our Breakfast, Lunch, Dinner, and North Indian menus catered for 300 members. ${site.cookingWater}`}
-        breadcrumbs={[{ label: "Event Feast Menu" }]}
+        eyebrow="Catering &amp; Menus"
+        title="Authentic flavours served with devotion and purity."
+        description={`Food is the soul of every celebration. At ${site.name}, your choice of Breakfast, Lunch, Dinner, or North Indian feast for 300 Members is prepared fresh with purified RO water. ${site.cookingWater}`}
+        breadcrumbs={[{ label: "Event Menus" }]}
       />
 
       <Lunch />

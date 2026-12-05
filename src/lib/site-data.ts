@@ -397,20 +397,21 @@ export const dinnerMenu: { name: string; description: string }[] = [
   { name: "300 Plates / Banana Leaves", description: "Dining service for 300 guests" },
 ];
 
-/** NORTH INDIAN MENU (12 authentic items) */
+/** NORTH INDIAN MENU (13 authentic items for 300 Persons) */
 export const northIndianMenu: { name: string; description: string }[] = [
-  { name: "Welcome Drink / Soup", description: "Hot Cream of Tomato Soup or chilled Kesariya Badam Milk" },
-  { name: "Starter / Savory", description: "Tandoori Paneer Tikka or crispy Hara Bhara Kabab" },
-  { name: "Sweet", description: "Warm Gulab Jamun or soft Bengali Rasgulla" },
-  { name: "Indian Breads", description: "Butter Naan, Tandoori Roti, Kulcha & fluffy Pooris" },
-  { name: "Paneer Special Gravy", description: "Rich Paneer Butter Masala or royal Shahi Paneer" },
-  { name: "Dal Special", description: "Slow-simmered Dal Makhani or aromatic Dal Tadka" },
-  { name: "Seasonal Vegetable Subzi", description: "Spiced Aloo Gobi Matar or Veg Kadhai" },
-  { name: "Rice Specialty", description: "Aromatic Jeera Rice, Veg Dum Pulao or Biryani" },
-  { name: "Raita", description: "Chilled Boondi Raita or fresh Mixed Vegetable Raita" },
-  { name: "Salad, Papad & Pickle", description: "Fresh Green Salad, Roasted Masala Papad & Tangy North Indian Pickle" },
+  { name: "Sweet (Gulab Jamun / Rasgulla)", description: "Rich traditional melt-in-the-mouth sweet delicacy" },
+  { name: "Phulka / Butter Roti / Naan", description: "Freshly prepared hot tandoori & tawa Indian breads" },
+  { name: "Paneer Butter Masala", description: "Rich creamy cottage cheese cubes in aromatic tomato-cashew gravy" },
+  { name: "Dal Makhani / Dal Tadka", description: "Slow-cooked authentic spiced lentils tempered with cumin & butter" },
+  { name: "Mixed Vegetable Sabzi", description: "Seasonal fresh vegetables tossed in traditional North Indian spices" },
+  { name: "Jeera Rice / Veg Pulao", description: "Fragrant basmati rice infused with cumin seeds and whole spices" },
+  { name: "Steamed White Rice", description: "Hot steamed premium long-grain rice" },
+  { name: "Rasam", description: "Digestive tangy pepper and tamarind South-North fusion broth" },
+  { name: "Boondi Raita / Curd", description: "Chilled whisked yogurt with crisp boondi and roasted cumin powder" },
+  { name: "Green Salad & Roasted Papad", description: "Fresh garden salad slices with crunchy roasted papad" },
+  { name: "Pickle & Mint Chutney", description: "Tangy North Indian pickle and zesty fresh mint chutney" },
   { name: "Water Bottle", description: "Packaged drinking water bottle for each guest" },
-  { name: "300 Plates / Banana Leaves", description: "Hygienic dining setup and service for 300 guests" },
+  { name: "300 Plates / Banana Leaves", description: "Complete dining service setup for 300 guests" },
 ];
 
 export interface AddOnItem {
@@ -533,52 +534,42 @@ export const onRequestServices = [
 
 export const pricingRows = [
   {
-    description: "Package A: Morning Event (Schedule A: 6.00 am to 1.00 pm)",
+    description: "Package A (or) B",
     amount: "₹1,00,000",
-    note: "Hall rent, 100 units electricity free, Purohit + Pooja items, Melam + Nada Swaram, Channel music, Bride & Groom rooms, and Food for 300 persons (Breakfast OR Lunch)",
+    note: "Package A: 6.00 am to 1.00 pm (Hall Rent, Current 100 Units, Purohit+Pooja Items, Melam+Nadhaswaram, Food for 300). Package B: 2.00 pm to 10.00 pm (Hall Rent, Current 100 Units, DJ, Channel Music, Food for 300).",
     emphasis: true,
-  },
-  {
-    description: "Package B: Evening Event (Schedule B: 2.00 pm to 10.00 pm)",
-    amount: "₹1,00,000",
-    note: "Hall rent, 100 units electricity free, DJ, Channel music, Bride & Groom / Host rooms, and Food for 300 persons (Dinner) — ideal for Receptions, Conferences & Parties",
-    emphasis: true,
-  },
-  {
-    description: "Package A & B Combined: Full Day Grand Wedding",
-    amount: "₹2,00,000",
-    note: "Full day grand wedding covering both Schedule A & B (Morning Muhurtham + Evening Reception) with both feasts, 200 units electricity, and complete music setups",
-    emphasis: true,
-  },
-  {
-    description: "Package C: Hall Rent Only (8 Hours)",
-    amount: "₹20,000",
-    note: "Air-conditioned hall rent only for 8 hours (+ Electricity @ ₹20/unit + Cleaning & Maintenance: ₹5,000 + 18% GST)",
-  },
-  {
-    description: "Package C: Hall Rent Only (24 Hours — Schedule C: 2.00 pm to next day 1.00 pm)",
-    amount: "₹40,000",
-    note: "Air-conditioned hall rent only for 24-hour traditional wedding schedule (+ Electricity @ ₹20/unit + Cleaning & Maintenance: ₹5,000 + 18% GST)",
-  },
-  {
-    description: "Current / Electricity (Package C & Extra Units)",
-    amount: "₹20 / Unit",
-    note: "Billed as per actual meter reading. (100 units included FREE in Package A and Package B)",
-  },
-  {
-    description: "Cleaning & Maintenance (For Package C)",
-    amount: "₹5,000",
-    note: "Mandatory venue sanitization and post-event waste management fee for Hall Rent Only bookings",
   },
   {
     description: "GST",
-    amount: "18% Extra",
-    note: "18% GST extra applicable for all packages and services. (No GST on Security Deposit)",
+    amount: site.gst,
+    note: "GST is 18% Extra, applicable for packages and all ADD-ON Services. Strictly No GST on Security Deposit.",
+    emphasis: true,
+  },
+  {
+    description: "Package A & B (Full Day Grand Event)",
+    amount: "₹2,00,000",
+    note: "Both sessions combined (Rs. 2.00 Lakh + GST). Comprehensive Package A & Package B with full inclusions and catering for 300 members.",
+    emphasis: true,
+  },
+  {
+    description: "Package C — Hall Rent Only (8 Hours)",
+    amount: "₹20,000",
+    note: "Hall Rent only for 8 Hours (Schedule A: 6.00 am to 1.00 pm OR Schedule B: 2.00 pm to 10.00 pm). + Current ₹20/Unit + Cleaning & Maintenance: ₹5,000.",
+  },
+  {
+    description: "Package C — Hall Rent Only (24 Hours)",
+    amount: "₹40,000",
+    note: "Hall Rent only for 24 Hours (Schedule C: 2.00 pm to next day 1.00 pm). + Current ₹20/Unit + Cleaning & Maintenance: ₹5,000.",
+  },
+  {
+    description: "Package C Mandatory Usage Charges",
+    amount: "₹20/Unit + ₹5,000",
+    note: "For Package C (Hall Rent only): Current consumption charged at ₹20 per Unit + Cleaning & Maintenance fee of ₹5,000.",
   },
   {
     description: "Security Deposit",
     amount: site.securityDeposit,
-    note: "Collected separately as refundable security deposit for venue liability and damages. Completely exempt from GST. Refundable after event.",
+    note: "Collected separately as security deposit for venue safety and damages. Strictly No GST on Security Deposit.",
   },
 ] as const;
 
