@@ -48,7 +48,7 @@ export function Faq() {
                           }`}
                           aria-hidden="true"
                         />
-                        <span className="text-sm leading-6 font-semibold text-forest sm:text-[15px]">
+                        <span className="text-base leading-6 font-semibold text-forest">
                           {faq.question}
                         </span>
                       </span>
@@ -67,7 +67,7 @@ export function Faq() {
                     hidden={!isOpen}
                     className="px-6 pb-6 sm:px-8"
                   >
-                    <p className="ml-7 text-[13px] leading-7 text-muted text-justify">{faq.answer}</p>
+                    <p className="ml-7 text-sm leading-7 text-muted text-justify">{faq.answer}</p>
                   </div>
                 </div>
               );
@@ -75,8 +75,8 @@ export function Faq() {
           </div>
         </Reveal>
 
-        <p className="mt-8 text-center text-xs text-muted">
-          Package {site.packagePrice} · {site.gst} · Security Deposit {site.securityDeposit} · {site.cancellationPolicy}
+        <p className="mt-8 text-center text-sm text-muted">
+          For additional clarifications, please reach out directly on {site.phoneDisplay} or {site.email}.
         </p>
       </div>
     </section>

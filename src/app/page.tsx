@@ -1,36 +1,147 @@
-import Link from "next/link";
-import {
-  ArrowRight,
-  CalendarCheck,
-  Camera,
-  MapPin,
-  Phone,
-  Sparkles,
-  UtensilsCrossed,
-} from "lucide-react";
+import { Suspense } from "react";
 import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
+import { AvailabilityGate } from "@/components/sections/availability-gate";
+import { Lunch } from "@/components/sections/lunch";
+import { Gallery } from "@/components/sections/gallery";
+import { EventsSection } from "@/components/sections/events";
 import { WeddingPackage } from "@/components/sections/wedding-package";
+import { BookingGateway } from "@/components/booking-gateway";
+import { Location } from "@/components/sections/location";
+import { Contact } from "@/components/sections/contact";
+import { Faq } from "@/components/sections/faq";
 import { PromoPopup } from "@/components/promo-popup";
-import { site } from "@/lib/site-data";
-import { containerClass, goldButtonClass } from "@/lib/ui";
+import { SITE_URL } from "@/lib/seo";
+import { faqs, site } from "@/lib/site-data";
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "EventVenue",
-  name: site.name,
-  description: site.description,
-  telephone: site.phoneDisplay,
-  url: site.mapsUrl,
-  priceRange: site.packagePrice,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: site.address,
-    addressLocality: "Korattur",
-    addressRegion: "Chennai, Tamil Nadu",
-    postalCode: "600076",
-    addressCountry: "IN",
-  },
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: site.name,
+      alternateName: ["Budzet Kalyanam", site.heroTitle],
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": ["EventVenue", "LocalBusiness"],
+      "@id": `${SITE_URL}/#venue`,
+      name: site.heroTitle,
+      alternateName: "Budzet Kalyanam",
+      description: site.description,
+      url: SITE_URL,
+      hasMap: site.mapsUrl,
+      telephone: "+91-7845374747",
+      email: site.email,
+      priceRange: "₹1,00,000 - ₹2,40,000",
+      maximumAttendeeCapacity: 300,
+      image: [
+        `${SITE_URL}/images/hero-mandap.jpg`,
+        `${SITE_URL}/images/gallery/mandapam-01.webp`,
+        `${SITE_URL}/images/promo-banner.jpg`,
+      ],
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: site.address,
+        addressLocality: "Korattur",
+        addressRegion: "Chennai, Tamil Nadu",
+        postalCode: "600076",
+        addressCountry: "IN",
+      },
+      areaServed: [
+        "Korattur",
+        "Padi",
+        "Madhavaram",
+        "Anna Nagar",
+        "Ambattur",
+        "Chennai",
+      ],
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday",
+          ],
+          opens: "06:00",
+          closes: "22:00",
+        },
+      ],
+      amenityFeature: [
+        {
+          "@type": "LocationFeatureSpecification",
+          name: "Air-Conditioned Ceremony & Dining Hall",
+          value: true,
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          name: "Ceiling Projector & Sound System",
+          value: true,
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          name: "Bride & Groom Private Rooms",
+          value: true,
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          name: "Cooking with RO Water",
+          value: true,
+        },
+      ],
+      makesOffer: [
+        {
+          "@type": "Offer",
+          name: "Package A — Morning Event (6am - 2pm · 8 Hours · With A/C)",
+          price: "120000",
+          priceCurrency: "INR",
+        },
+        {
+          "@type": "Offer",
+          name: "Package B — Evening Reception & DJ (3pm - 10pm · 8 Hours · With A/C)",
+          price: "120000",
+          priceCurrency: "INR",
+        },
+        {
+          "@type": "Offer",
+          name: "Package C — 24 Hours Full Celebration (3pm - 2pm next day · With A/C)",
+          price: "240000",
+          priceCurrency: "INR",
+        },
+        {
+          "@type": "Offer",
+          name: "Package D — Hall Rent Only (8 Hours Morning or Evening)",
+          price: "15000",
+          priceCurrency: "INR",
+        },
+        {
+          "@type": "Offer",
+          name: "Package D — Hall Rent Only (24 Hours)",
+          price: "30000",
+          priceCurrency: "INR",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+  ],
 };
 
 export default function Home() {
@@ -41,133 +152,47 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      {/* Promotional Pop-up Modal on Home Page Load */}
-      <PromoPopup />
+      <div className="print:hidden">
+        {/* Promotional Pop-up Modal on Home Page Load */}
+        <PromoPopup />
 
-      {/* 2. Hero Section */}
-      <Hero />
+        {/* 1. Home / Concept */}
+        <Hero />
 
-      {/* 3. About the Mandapam */}
-      <About />
+        {/* 2. About the Mandapam */}
+        <About />
 
-      {/* 4. Event Package Section */}
-      <WeddingPackage />
+        {/* 3. Gallery */}
+        <Gallery />
 
-      {/* Landing Page Quick Discovery & Booking Action */}
-      <section className="bg-forest-texture border-t border-gold/25 py-24">
-        <div className={containerClass}>
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold-soft/30 bg-forest-deep/60 px-4 py-1.5 text-[10px] font-semibold tracking-[0.25em] text-gold-soft uppercase">
-              <Sparkles className="size-3" aria-hidden="true" />
-              Explore More &amp; Plan Your Event
-            </span>
-            <h2 className="font-display mt-5 text-3xl font-semibold text-ivory sm:text-5xl">
-              Everything you need for an unforgettable celebration.
-            </h2>
-            <p className="mt-4 text-sm leading-7 text-ivory/70 sm:text-base">
-              Discover our traditional banana-leaf menus, transparent pricing details, hall photos, conference facilities, and convenient Korattur location.
-            </p>
-          </div>
+        {/* 4. OTP Login & Live Availability (Green / Red) */}
+        <AvailabilityGate />
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <Link
-              href="/package"
-              className="group rounded-2xl border border-gold/20 bg-forest-deep/60 p-6 transition duration-300 hover:border-gold/50 hover:bg-forest-deep/90"
-            >
-              <div className="grid size-11 place-items-center rounded-xl bg-gold/15 text-gold-soft transition group-hover:bg-gold group-hover:text-forest-deep">
-                <Sparkles className="size-5" />
-              </div>
-              <h3 className="font-display mt-5 text-xl font-semibold text-ivory">
-                Package &amp; Pricing
-              </h3>
-              <p className="mt-2 text-xs leading-5 text-ivory/60">
-                Transparent packages with all core inclusions and flexible event options.
-              </p>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-soft transition group-hover:translate-x-1">
-                View Package Details <ArrowRight className="size-3" />
-              </span>
-            </Link>
+        {/* 5. Packages, Add-Ons (Food Menu & Venue Service) & Terms */}
+        <WeddingPackage />
 
-            <Link
-              href="/menu"
-              className="group rounded-2xl border border-gold/20 bg-forest-deep/60 p-6 transition duration-300 hover:border-gold/50 hover:bg-forest-deep/90"
-            >
-              <div className="grid size-11 place-items-center rounded-xl bg-gold/15 text-gold-soft transition group-hover:bg-gold group-hover:text-forest-deep">
-                <UtensilsCrossed className="size-5" />
-              </div>
-              <h3 className="font-display mt-5 text-xl font-semibold text-ivory">
-                Catering &amp; Menus
-              </h3>
-              <p className="mt-2 text-xs leading-5 text-ivory/60">
-                Traditional banana-leaf meals, varieties, and custom event ADD-ONS.
-              </p>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-soft transition group-hover:translate-x-1">
-                View Food Menus <ArrowRight className="size-3" />
-              </span>
-            </Link>
+        {/* 6. Selectable Food Menu & Breakfast Varieties */}
+        <Lunch />
 
-            <Link
-              href="/gallery"
-              className="group rounded-2xl border border-gold/20 bg-forest-deep/60 p-6 transition duration-300 hover:border-gold/50 hover:bg-forest-deep/90"
-            >
-              <div className="grid size-11 place-items-center rounded-xl bg-gold/15 text-gold-soft transition group-hover:bg-gold group-hover:text-forest-deep">
-                <Camera className="size-5" />
-              </div>
-              <h3 className="font-display mt-5 text-xl font-semibold text-ivory">
-                Mandapam Gallery
-              </h3>
-              <p className="mt-2 text-xs leading-5 text-ivory/60">
-                Stage setups, building exterior, chair seating and traditional spaces.
-              </p>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-soft transition group-hover:translate-x-1">
-                Explore Photos <ArrowRight className="size-3" />
-              </span>
-            </Link>
+        {/* 7. Events and Celebrations */}
+        <EventsSection />
+      </div>
 
-            <Link
-              href="/location"
-              className="group rounded-2xl border border-gold/20 bg-forest-deep/60 p-6 transition duration-300 hover:border-gold/50 hover:bg-forest-deep/90"
-            >
-              <div className="grid size-11 place-items-center rounded-xl bg-gold/15 text-gold-soft transition group-hover:bg-gold group-hover:text-forest-deep">
-                <MapPin className="size-5" />
-              </div>
-              <h3 className="font-display mt-5 text-xl font-semibold text-ivory">
-                Location &amp; Timings
-              </h3>
-              <p className="mt-2 text-xs leading-5 text-ivory/60">
-                Korattur Agraharam landmark near Thadan Kuppam Bus Stop and Sri Ramar Temple.
-              </p>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-soft transition group-hover:translate-x-1">
-                Get Directions <ArrowRight className="size-3" />
-              </span>
-            </Link>
-          </div>
+      {/* 8. Checkout Summary & Payment */}
+      <div id="book">
+        <Suspense fallback={<div className="min-h-[400px] bg-cream" />}>
+          <BookingGateway />
+        </Suspense>
+      </div>
 
-          <div className="mt-12 flex flex-col items-center justify-between gap-5 rounded-2xl border border-gold/30 bg-maroon-deep/60 p-7 sm:flex-row sm:p-9">
-            <div>
-              <p className="font-display text-2xl font-semibold text-ivory sm:text-3xl">
-                Check Availability for Your Event Date
-              </p>
-              <p className="mt-1 text-xs text-ivory/70 sm:text-sm">
-                Call {site.phoneDisplay} or submit an online booking inquiry.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <Link href="/book" className={goldButtonClass}>
-                <CalendarCheck className="size-4" />
-                Check Availability &amp; Book
-              </Link>
-              <a
-                href={site.phoneHref}
-                className="inline-flex items-center gap-2 rounded-full border border-gold/40 px-5 py-3 text-xs font-semibold text-ivory transition hover:bg-white/10"
-              >
-                <Phone className="size-3.5 text-gold-soft" />
-                Call Directly
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <div className="print:hidden">
+        {/* 9. Location */}
+        <Location />
+
+        {/* 10. Contact & FAQ */}
+        <Contact />
+        <Faq />
+      </div>
     </>
   );
 }

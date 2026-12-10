@@ -190,3 +190,34 @@ body {
     transform: none;
   }
 }
+
+@media print {
+  @page {
+    size: auto;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #1a1a1a !important;
+  }
+
+  #booking-gateway {
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .print-receipt {
+    border: 1.5px solid #c39a3e !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  .print-receipt-header {
+    background: #12372e !important;
+    color: #fcf8f1 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    padding: 20px !important;
+  }
+}

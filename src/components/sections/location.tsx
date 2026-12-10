@@ -1,4 +1,4 @@
-import { Clock3, Compass, MapPin, Navigation, Phone } from "lucide-react";
+import { Compass, MapPin, Navigation, Phone } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { site } from "@/lib/site-data";
@@ -13,14 +13,14 @@ export function Location() {
       <div className={containerClass}>
         <Reveal>
           <SectionHeading
-            eyebrow="Find us"
+            eyebrow="Location"
             title={
               <>
                 Easy to find,
                 <span className="text-gold-deep"> simple to reach.</span>
               </>
             }
-            description="Use the map below or open Google Maps directly for accurate directions to the mandapam."
+            description="Use the map below or open Google Maps directly for accurate GPS directions to the mandapam."
           />
         </Reveal>
 
@@ -58,13 +58,9 @@ export function Location() {
                   <h3 className="font-display text-3xl font-semibold text-forest">
                     Visit {site.name}
                   </h3>
-                  <p className="mt-3 max-w-md text-sm leading-7 text-muted text-justify">
-                    Conveniently located in Annai Nagar, Agraharam, Korattur. Please use the Google Maps link or call us directly for directions on your event day.
-                  </p>
-                  {/* Exact landmark statement as requested */}
-                  <div className="mt-4 rounded-xl border border-gold/30 bg-gold/10 p-4 text-xs text-forest">
-                    <p className="flex items-center gap-2 font-bold text-gold-deep uppercase tracking-wider text-[10px]">
-                      <Compass className="size-3.5" />
+                  <div className="mt-4 rounded-xl border border-gold/30 bg-gold/10 p-4 text-sm text-forest">
+                    <p className="flex items-center gap-2 font-bold text-gold-deep uppercase tracking-wider text-xs">
+                      <Compass className="size-4" />
                       LOCATION: GPS &amp; Landmarks
                     </p>
                     <div className="mt-2 space-y-1.5 font-semibold text-forest">
@@ -74,10 +70,7 @@ export function Location() {
                       </p>
                       <p className="flex items-center gap-2">
                         <span className="size-1.5 rounded-full bg-gold-deep shrink-0" />
-                        <span><strong>Highway Access:</strong> {site.highwayAccess}</span>
-                      </p>
-                      <p className="text-[11px] font-normal text-forest/80 pt-1 border-t border-gold/20">
-                        {site.locationDirections}
+                        <span><strong>Highway Access:</strong> {site.highwayAccess} (after Padi Junction)</span>
                       </p>
                     </div>
                   </div>
@@ -86,24 +79,15 @@ export function Location() {
                   <div className="flex items-start gap-3">
                     <MapPin className="mt-0.5 size-4 shrink-0 text-gold-deep" aria-hidden="true" />
                     <div>
-                      <p className="text-[10px] font-semibold tracking-[0.2em] text-muted uppercase">
+                      <p className="text-xs font-semibold tracking-[0.2em] text-muted uppercase">
                         Address
                       </p>
-                      <p className="mt-1 text-sm text-ink/80 font-medium">
+                      <p className="mt-1 text-base text-ink/85 font-medium">
                         {site.address}
                       </p>
-                      <p className="text-xs text-muted mt-1">
-                        {site.landmark}
+                      <p className="text-sm text-muted mt-1">
+                        Near Kodhanda Ramalayam Temple / DRJ Hospital, Agraharam
                       </p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Clock3 className="mt-0.5 size-4 shrink-0 text-gold-deep" aria-hidden="true" />
-                    <div>
-                      <p className="text-[10px] font-semibold tracking-[0.2em] text-muted uppercase">
-                        Booking Timings
-                      </p>
-                      <p className="mt-1 text-sm text-ink/80 font-semibold">{site.bookingTiming}</p>
                     </div>
                   </div>
                 </div>
@@ -121,7 +105,7 @@ export function Location() {
                 </a>
                 <a
                   href={site.phoneHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-gold/40 px-6 py-3 text-xs font-semibold text-forest transition hover:bg-gold/10"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-gold/40 px-6 py-3 text-sm font-semibold text-forest transition hover:bg-gold/10"
                 >
                   <Phone className="size-3.5" aria-hidden="true" />
                   Call {site.phoneDisplay}

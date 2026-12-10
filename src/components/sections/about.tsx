@@ -8,18 +8,16 @@ import { containerClass } from "@/lib/ui";
 const highlights = [
   "Directly adjacent to Sri Kodhanda Ramar Temple",
   "Sacred spiritual aura and Vedic tranquility",
-  "Auspicious Agraharam heritage setting in Korattur",
-  "Concept: Complete event within your specific budget",
+  "Auspicious Agraharam heritage setting",
   "Spacious air-conditioned traditional ceremony hall",
-  "Dedicated dining hall with fresh banana-leaf service",
-  "Traditional cooking prepared hygienically using RO water",
-  "Convenient location near Thadan Kuppam Bus Stop",
+  "Dedicated dining hall for auspicious banana-leaf service",
+  "Comfortable rooms & modern essential amenities",
 ];
 
 const stats = [
   { icon: Landmark, value: "Adjacent", label: "To Sri Ramar Temple" },
-  { icon: Sparkles, value: "Budget", label: "Specific Budget Planning" },
-  { icon: Users, value: "300+", label: "Dining Hall Capacity" },
+  { icon: Sparkles, value: "A/C", label: "Ceremony & Dining Hall" },
+  { icon: Users, value: "300+", label: "Guest Seating Capacity" },
 ];
 
 export function About() {
@@ -48,47 +46,29 @@ export function About() {
           <Reveal delay={120}>
             <div>
               <SectionHeading
-                eyebrow="Spiritual Sanctuary · Adjacent to Sri Ramar Temple"
+                eyebrow="About the Mandapam · Adjacent to Sri Ramar Temple"
                 align="left"
                 title={
                   <>
-                    Sacred Divine Presence,
-                    <span className="text-gold-deep"> Celebrations Within Your Budget.</span>
+                    Sacred Spiritual Sanctity
+                    <span className="text-gold-deep"> in Traditional Serenity.</span>
                   </>
                 }
                 description={
                   <>
-                    Located directly adjacent to the historic Sri Kodhanda Ramalayam Temple
-                    in the peaceful heritage Agraharam of Korattur, {site.name} carries a
-                    revered spiritual aura. Every marriage and sacred ceremony begins under the
-                    divine blessings of Lord Sri Rama, surrounded by traditional devotion, Vedic
-                    sanctity, and classical Melam + Nadhaswaram.
+                    Adjacent to the historic Sri Kodhanda Ramar Temple in Korattur Agraharam — blessed spiritual serenity for traditional ceremonies and family celebrations.
                   </>
                 }
               />
 
-              {/* Concept Sales Highlight Box */}
-              <div className="mt-6 rounded-2xl border-2 border-gold/30 bg-gold/10 p-5 text-forest">
-                <p className="text-[11px] font-bold text-gold-deep uppercase tracking-[0.2em]">
-                  Concept Sales: Event Completion Within Specific Budget
-                </p>
-                <p className="mt-2 text-xs leading-6 text-ink/85 text-justify">
-                  Our core philosophy is simple: enabling every family to achieve the complete,
-                  flawless fulfillment of their marriage, reception, or sacred function within their
-                  specific planned budget. Through transparent terms, dedicated coordination, and
-                  all-inclusive planning, we eliminate financial anxiety so you can focus entirely on
-                  celebrating with sacred joy.
-                </p>
-              </div>
-
-              <ul className="mt-7 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                 {highlights.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2
                       className="mt-0.5 size-4 shrink-0 text-gold-deep"
                       aria-hidden="true"
                     />
-                    <span className="text-[13px] leading-6 text-ink/80">{item}</span>
+                    <span className="text-sm leading-6 text-ink/85">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -101,7 +81,7 @@ export function About() {
                       <p className="font-sans text-xl font-bold tracking-tight leading-none text-forest">
                         {stat.value}
                       </p>
-                      <p className="mt-1.5 text-[11px] leading-4 text-muted">{stat.label}</p>
+                      <p className="mt-1.5 text-xs sm:text-sm leading-5 text-muted">{stat.label}</p>
                     </div>
                   </div>
                 ))}

@@ -29,7 +29,7 @@ export function PageBanner({
       <div className={`${containerClass} relative z-10`}>
         {/* Breadcrumb */}
         <nav
-          className="mb-6 flex items-center gap-2 text-xs text-ivory/60"
+          className="mb-6 flex items-center gap-2 text-sm text-ivory/70"
           aria-label="Breadcrumb"
         >
           <Link href="/" className="transition hover:text-gold-soft">
@@ -50,7 +50,7 @@ export function PageBanner({
         </nav>
 
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-gold-soft/30 bg-forest-deep/50 px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.25em] text-gold-soft uppercase">
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold-soft/30 bg-forest-deep/50 px-3.5 py-1.5 text-xs font-semibold tracking-[0.22em] text-gold-soft uppercase">
             <Sparkles className="size-3 text-gold-soft" aria-hidden="true" />
             {eyebrow}
           </div>

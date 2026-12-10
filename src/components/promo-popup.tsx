@@ -87,7 +87,7 @@ export function PromoPopup() {
             Call: {site.phoneDisplay}
           </a>
           <Link
-            href="/book"
+            href="/#book"
             onClick={() => setIsOpen(false)}
             className={`${goldButtonClass} !py-2.5 !px-5 text-xs font-bold`}
           >

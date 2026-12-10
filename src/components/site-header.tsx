@@ -3,15 +3,26 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Flower2, Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, Flower2, Menu, Phone, ShoppingCart, User, X } from "lucide-react";
+import { useCart } from "@/components/cart-provider";
 import { navLinks, site } from "@/lib/site-data";
 import { containerClass } from "@/lib/ui";
+
+function getInitials(name?: string): string {
+  const cleaned = (name ?? "").trim();
+  if (!cleaned) return "";
+  const parts = cleaned.split(/\s+/).filter(Boolean);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0] ?? ""}${parts[parts.length - 1][0] ?? ""}`.toUpperCase();
+}
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeHash, setActiveHash] = useState("");
   const pathname = usePathname();
+  const { cartItemCount, setCartOpen, leadSession, setProfileOpen } = useCart();
+  const profileInitials = getInitials(leadSession?.name);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -29,27 +40,43 @@ export function SiteHeader() {
 
   useEffect(() => {
     const handleHash = () => {
-      setActiveHash(window.location.hash);
+      setActiveHash(window.location.hash || "#home");
     };
     handleHash();
     window.addEventListener("hashchange", handleHash);
 
-    // Track scroll section on home page
+    // Track active section on the single-page home view
     if (pathname === "/") {
+      const sectionIds = [
+        "contact",
+        "location",
+        "events",
+        "menu",
+        "package",
+        "availability",
+        "gallery",
+        "about",
+        "home",
+      ];
+
       const handleScrollSpy = () => {
-        const aboutEl = document.getElementById("about");
-        if (aboutEl) {
-          const rect = aboutEl.getBoundingClientRect();
-          if (rect.top <= 200 && rect.bottom >= 200) {
-            setActiveHash("#about");
-            return;
-          }
+        if (window.scrollY < 160) {
+          setActiveHash("#home");
+          return;
         }
-        if (window.scrollY < 200) {
-          setActiveHash("");
+        for (const id of sectionIds) {
+          const el = document.getElementById(id);
+          if (el) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= 180) {
+              setActiveHash(`#${id}`);
+              return;
+            }
+          }
         }
       };
 
+      handleScrollSpy();
       window.addEventListener("scroll", handleScrollSpy, { passive: true });
       return () => {
         window.removeEventListener("hashchange", handleHash);
@@ -64,38 +91,38 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 print:hidden ${
         scrolled
           ? "border-b border-gold/20 bg-ivory/95 shadow-[0_8px_30px_-20px_rgba(18,55,46,0.5)] backdrop-blur-xl"
           : "border-b border-white/10 bg-forest-deep/80 backdrop-blur-md lg:bg-transparent"
       }`}
     >
-      <div className={`${containerClass} flex h-[76px] items-center justify-between gap-6`}>
+      <div className="mx-auto flex h-[76px] w-full max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-3"
+          className="flex shrink-0 items-center gap-2.5 whitespace-nowrap"
           onClick={() => setOpen(false)}
           aria-label={`${site.name} — home`}
         >
           <span
-            className={`grid size-10 place-items-center rounded-full border transition-colors duration-500 ${
+            className={`grid size-9 shrink-0 place-items-center rounded-full border transition-colors duration-500 ${
               scrolled
                 ? "border-gold/60 text-gold-deep"
                 : "border-gold-soft/70 text-gold-soft"
             }`}
           >
-            <Flower2 className="size-5" strokeWidth={1.4} aria-hidden="true" />
+            <Flower2 className="size-4" strokeWidth={1.5} aria-hidden="true" />
           </span>
-          <span className="leading-tight">
+          <span className="leading-tight whitespace-nowrap">
             <span
-              className={`font-display block text-lg font-semibold tracking-wide transition-colors duration-500 sm:text-xl ${
+              className={`font-display block text-base font-semibold tracking-wide transition-colors duration-500 sm:text-lg ${
                 scrolled ? "text-forest" : "text-ivory"
               }`}
             >
               {site.shortName}
             </span>
             <span
-              className={`hidden text-[9px] font-medium tracking-[0.28em] uppercase sm:block ${
+              className={`hidden text-[10px] font-medium tracking-[0.2em] uppercase sm:block ${
                 scrolled ? "text-gold-deep" : "text-gold-soft/90"
               }`}
             >
@@ -104,7 +131,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-3.5 2xl:gap-5 xl:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-3 xl:flex 2xl:gap-5" aria-label="Main navigation">
           {navLinks.map((link) => {
             const [targetPath, targetHash] = link.href.split("#");
             const normTargetPath = targetPath || "/";
@@ -126,7 +153,7 @@ export function SiteHeader() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative whitespace-nowrap text-xs 2xl:text-[13px] font-medium tracking-wide transition-colors duration-300 after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:transition-all after:duration-300 ${
+                className={`relative whitespace-nowrap text-[13px] 2xl:text-sm font-medium tracking-wide transition-colors duration-300 after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:transition-all after:duration-300 ${
                   isActive
                     ? "text-gold-soft font-semibold after:w-full after:bg-gold"
                     : scrolled
@@ -140,24 +167,59 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
           <a
             href={site.phoneHref}
-            className={`hidden items-center gap-2 rounded-full border px-4 py-2.5 text-xs font-semibold transition-colors duration-300 lg:inline-flex ${
+            className={`hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors duration-300 lg:inline-flex ${
               scrolled
                 ? "border-gold/40 text-forest hover:bg-gold/10"
                 : "border-white/25 text-ivory hover:bg-white/10"
             }`}
           >
-            <Phone className="size-3.5" aria-hidden="true" />
-            {site.phoneDisplay}
+            <Phone className="size-3.5 shrink-0" aria-hidden="true" />
+            <span>{site.phoneDisplay}</span>
           </a>
+          <button
+            type="button"
+            onClick={() => setCartOpen(true)}
+            className={`relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition ${
+              scrolled
+                ? "border-gold/40 bg-white text-forest hover:bg-cream"
+                : "border-gold-soft/50 bg-forest-deep/70 text-gold-soft hover:bg-white/10"
+            }`}
+            aria-label={`Open booking cart (${cartItemCount} items)`}
+          >
+            <ShoppingCart className="size-3.5 shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline">Cart</span>
+            <span className="grid min-w-5 place-items-center rounded-full bg-gold px-1.5 py-0.5 text-[11px] font-extrabold text-forest-deep">
+              {cartItemCount}
+            </span>
+          </button>
+          {leadSession?.otpVerified && (
+            <button
+              type="button"
+              onClick={() => setProfileOpen(true)}
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border pl-1.5 pr-3 py-1 text-xs font-semibold transition ${
+                scrolled
+                  ? "border-gold/45 bg-white text-forest hover:bg-cream"
+                  : "border-gold-soft/60 bg-forest-deep/80 text-gold-soft hover:bg-white/10"
+              }`}
+              aria-label="Open customer profile and previous bookings"
+            >
+              <span className="grid size-6 place-items-center rounded-full bg-gold text-[10px] font-extrabold text-forest-deep">
+                {profileInitials || <User className="size-3.5" />}
+              </span>
+              <span className="hidden sm:inline max-w-[90px] truncate">
+                {leadSession.name.split(" ")[0] || "Profile"}
+              </span>
+            </button>
+          )}
           <Link
             href="/book"
-            className="hidden items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-xs font-semibold text-forest-deep transition hover:bg-gold-soft xl:inline-flex"
+            className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-4 py-2 text-xs font-semibold text-forest-deep transition hover:bg-gold-soft xl:inline-flex"
           >
-            Book Online / Check Dates
-            <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            Checkout
+            <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
           </Link>
           <button
             type="button"
@@ -197,7 +259,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <Link
-            href="/book"
+            href="/#book"
             onClick={() => setOpen(false)}
             tabIndex={open ? 0 : -1}
             className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-sm font-semibold text-forest-deep shadow-md"

@@ -3,13 +3,12 @@ import Link from "next/link";
 import { ArrowRight, Phone, UtensilsCrossed } from "lucide-react";
 import { PageBanner } from "@/components/ui/page-banner";
 import { Lunch } from "@/components/sections/lunch";
-import { AdditionalServices } from "@/components/sections/additional-services";
 import { site } from "@/lib/site-data";
 import { containerClass, goldButtonClass } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Event Menus — Breakfast, Lunch, Dinner & North Indian Feast",
-  description: `Authentic catering for 300 persons at ${site.name}. Breakfast, Lunch, Dinner, North Indian feast, ADD-ONS and On Request services.`,
+  description: `Authentic catering for 300 persons at ${site.name}. Breakfast, Lunch, Dinner, North Indian feast, and ADD-ONS.`,
 };
 
 export default function MenuPage() {
@@ -18,12 +17,11 @@ export default function MenuPage() {
       <PageBanner
         eyebrow="Catering &amp; Menus"
         title="Authentic flavours served with devotion and purity."
-        description={`Food is the soul of every celebration. At ${site.name}, your choice of Breakfast, Lunch, Dinner, or North Indian feast for 300 Members is prepared fresh with purified RO water. ${site.cookingWater}`}
+        description="Explore our structured Breakfast, Lunch, Dinner, and North Indian menus along with optional ADD-ON dishes."
         breadcrumbs={[{ label: "Event Menus" }]}
       />
 
       <Lunch />
-      <AdditionalServices />
 
       {/* Menu CTA */}
       <section className="bg-forest-texture border-t border-gold/20 py-20">
@@ -35,7 +33,7 @@ export default function MenuPage() {
             Have special catering or menu requests?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-ivory/70 sm:text-base">
-            We can cater additional dishes, ADD-ONS (Veg Biryani, Birinji, Fried Rice, Palav, Noodles, Chappati, Extra Desert, Extra Savory, Diesel, Generator), or extra guest counts upon prior discussion.
+            Reach out to discuss customized menu selections or extra guest arrangements for your celebration.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link href="/contact" className={goldButtonClass}>
