@@ -78,7 +78,7 @@ export function About() {
                   <div key={stat.label} className="flex items-start gap-3">
                     <stat.icon className="mt-0.5 size-5 shrink-0 text-gold-deep" aria-hidden="true" />
                     <div>
-                      <p className="font-sans text-2xl font-bold tracking-tight leading-none text-forest">
+                      <p className="font-sans text-xl font-bold tracking-tight leading-none text-forest">
                         {stat.value}
                       </p>
                       <p className="mt-1.5 text-xs sm:text-sm leading-5 text-muted">{stat.label}</p>

@@ -550,7 +550,7 @@ export function Lunch() {
 
                 <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-forest-deep sm:aspect-[21/9]">
                   <Image
-                    src="/images/traditional-lunch-spread.jpg"
+                    src="/images/traditional-lunch-spread-v2.jpg"
                     alt="Traditional South Indian Meals on Banana Leaf with Vadai and Payasam"
                     fill
                     sizes="(max-width: 1280px) 100vw, 1200px"
