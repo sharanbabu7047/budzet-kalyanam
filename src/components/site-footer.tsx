@@ -5,7 +5,7 @@ import { containerClass } from "@/lib/ui";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-forest-deep border-t border-gold/20 pt-16 pb-8 text-ivory">
+    <footer className="bg-forest-deep border-t border-gold/20 pt-16 pb-8 text-ivory print:hidden">
       <div className={containerClass}>
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -15,44 +15,44 @@ export function SiteFooter() {
               </span>
               <div>
                 <p className="font-display text-lg font-semibold">{site.name}</p>
-                <p className="text-[9px] tracking-[0.28em] text-gold-soft uppercase">
+                <p className="text-[11px] tracking-[0.24em] text-gold-soft uppercase">
                   Kalyana Mandapam - A/C
                 </p>
               </div>
             </div>
-            <p className="mt-5 max-w-sm text-xs leading-6 text-ivory/60 text-justify">
-              Adjacent to the sacred Sri Kodhanda Ramar Temple in Agraharam, Korattur. Fulfilling your marriage, reception, or family event within your specific planned budget with spiritual sanctity and transparent service.
+            <p className="mt-5 max-w-sm text-sm leading-6 text-ivory/70 text-justify">
+              {site.address}
             </p>
-            <div className="mt-6 space-y-2.5 text-xs">
+            <div className="mt-6 space-y-2.5 text-sm">
               <a
                 href={site.phoneHref}
-                className="flex items-center gap-2.5 text-ivory/80 transition hover:text-gold-soft"
+                className="flex items-center gap-2.5 text-ivory/85 transition hover:text-gold-soft"
               >
-                <Phone className="size-3.5 text-gold-soft" aria-hidden="true" />
+                <Phone className="size-4 text-gold-soft" aria-hidden="true" />
                 {site.phoneDisplay}
               </a>
               <a
                 href={site.emailHref}
-                className="flex items-center gap-2.5 text-ivory/80 transition hover:text-gold-soft"
+                className="flex items-center gap-2.5 text-ivory/85 transition hover:text-gold-soft"
               >
-                <Mail className="size-3.5 text-gold-soft" aria-hidden="true" />
+                <Mail className="size-4 text-gold-soft" aria-hidden="true" />
                 {site.email}
               </a>
               <a
                 href={site.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 text-ivory/80 transition hover:text-gold-soft"
+                className="flex items-center gap-2.5 text-ivory/85 transition hover:text-gold-soft"
               >
-                <MapPin className="size-3.5 text-gold-soft" aria-hidden="true" />
+                <MapPin className="size-4 text-gold-soft" aria-hidden="true" />
                 Google Maps Location
-                <ArrowUpRight className="size-3" aria-hidden="true" />
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </a>
             </div>
           </div>
 
           <div>
-            <h3 className="text-[11px] font-semibold tracking-[0.25em] text-gold-soft uppercase">
+            <h3 className="text-xs font-semibold tracking-[0.22em] text-gold-soft uppercase">
               Quick Navigation
             </h3>
             <ul className="mt-5 grid grid-cols-1 gap-2.5">
@@ -60,7 +60,7 @@ export function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-xs text-ivory/65 transition hover:text-gold-soft"
+                    className="text-sm text-ivory/75 transition hover:text-gold-soft"
                   >
                     {link.label}
                   </Link>
@@ -70,37 +70,41 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="text-[11px] font-semibold tracking-[0.25em] text-gold-soft uppercase">
-              Venue Standards &amp; Policies
+            <h3 className="text-xs font-semibold tracking-[0.22em] text-gold-soft uppercase">
+              Policies &amp; Support
             </h3>
-            <ul className="mt-5 space-y-2.5 text-xs text-ivory/65">
-              <li>Air-conditioned event hall &amp; dining hall</li>
-              <li>{site.cookingWater}</li>
-              <li>Packaged drinking water bottle for guests</li>
-              <li>Security Deposit: {site.securityDeposit} (Strictly No GST)</li>
-              <li>Policy: {site.cancellationPolicy}</li>
-              <li>Landmark: Near {site.busStop}</li>
-              <li>{site.highwayAccess}</li>
+            <ul className="mt-5 space-y-2.5 text-sm text-ivory/75">
+              <li>{site.cancellationPolicy}</li>
+              <li>Security Deposit: {site.securityDeposit}</li>
+              <li>Advance reservations confirmed upon inquiry</li>
+              <li>
+                <Link
+                  href="/enquiries"
+                  className="text-gold-soft underline hover:text-ivory"
+                >
+                  Staff Lead &amp; Enquiry DB
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-[11px] font-semibold tracking-[0.25em] text-gold-soft uppercase">
+            <h3 className="text-xs font-semibold tracking-[0.22em] text-gold-soft uppercase">
               Plan Your Event
             </h3>
-            <p className="mt-5 text-xs leading-6 text-ivory/60 text-justify">
+            <p className="mt-5 text-sm leading-6 text-ivory/70 text-justify">
               Share your date and requirements. We&apos;ll help you confirm
               availability and plan a beautiful celebration or conference.
             </p>
             <div className="mt-6 flex flex-col gap-3">
               <Link
-                href="/book"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-xs font-semibold text-forest-deep transition hover:bg-gold-soft"
+                href="/#availability"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-forest-deep transition hover:bg-gold-soft"
               >
-                Check Availability &amp; Book
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                Login &amp; Check Availability
+                <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>
-              <p className="text-[10px] text-gold-soft/80 text-center">
+              <p className="text-xs text-gold-soft/85 text-center">
                 {site.cancellationPolicy}
               </p>
             </div>
@@ -108,10 +112,10 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-gold/15 pt-7 text-center sm:flex-row sm:text-left">
-          <p className="text-[11px] text-ivory/45">
+          <p className="text-xs text-ivory/55">
             © {site.copyrightYear} {site.name}. All rights reserved.
           </p>
-          <p className="text-[11px] text-ivory/45">
+          <p className="text-xs text-ivory/55">
             Traditional South Indian Event &amp; Convention Venue · Korattur, Chennai
           </p>
         </div>

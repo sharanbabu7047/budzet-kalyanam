@@ -5,11 +5,14 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { galleryImages, site } from "@/lib/site-data";
+import { galleryImages } from "@/lib/site-data";
 import { containerClass } from "@/lib/ui";
 
 export function Gallery() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [showAll, setShowAll] = useState(false);
+
+  const visibleImages = showAll ? galleryImages : galleryImages.slice(0, 8);
 
   const close = useCallback(() => setActiveIndex(null), []);
   const next = useCallback(
@@ -54,17 +57,17 @@ export function Gallery() {
                 <span className="text-gold-soft"> sacred celebrations.</span>
               </>
             }
-            description={`Every photo below is from ${site.name} in Korattur, Chennai — showcasing our stage setups, building exteriors, guest seating chairs, dining spaces, and sacred pooja ceremonies.`}
+            description="Stage setups, building exterior, seating chairs, dining & sacred spaces."
           />
         </Reveal>
 
-        <div className="mt-14 grid auto-rows-[190px] grid-cols-2 gap-3 sm:auto-rows-[230px] sm:gap-4 lg:grid-cols-4">
-          {galleryImages.map((image, index) => (
+        <div className="mt-10 grid auto-rows-[180px] grid-cols-2 gap-3 sm:auto-rows-[210px] sm:gap-4 lg:grid-cols-4">
+          {visibleImages.map((image, index) => (
             <Reveal
               key={image.src}
-              delay={(index % 4) * 60}
+              delay={(index % 4) * 50}
               className={
-                index === 0 || index === 3 || index === 8
+                index === 0 || index === 3
                   ? "col-span-2 row-span-2"
                   : ""
               }
@@ -80,7 +83,7 @@ export function Gallery() {
                   alt={image.alt}
                   fill
                   sizes={
-                    index === 0 || index === 3 || index === 8
+                    index === 0 || index === 3
                       ? "(max-width: 640px) 100vw, 50vw"
                       : "(max-width: 640px) 50vw, 25vw"
                   }
@@ -88,7 +91,7 @@ export function Gallery() {
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-forest-deep/85 via-forest-deep/15 to-transparent opacity-75 transition-opacity duration-300 group-hover:opacity-95" />
                 <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:p-4">
-                  <span className="text-[11px] leading-4 font-medium text-ivory sm:text-xs">
+                  <span className="text-xs sm:text-sm leading-5 font-medium text-ivory">
                     {image.caption}
                   </span>
                   <Expand className="size-4 shrink-0 text-gold-soft opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
@@ -97,6 +100,20 @@ export function Gallery() {
             </Reveal>
           ))}
         </div>
+
+        {galleryImages.length > 8 && (
+          <div className="mt-8 text-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-forest-deep/80 px-6 py-3 text-xs font-bold tracking-wider text-gold-soft uppercase transition hover:bg-gold hover:text-forest-deep"
+            >
+              {showAll
+                ? "Show Fewer Photos"
+                : `View All ${galleryImages.length} Venue Photos`}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Lightbox */}

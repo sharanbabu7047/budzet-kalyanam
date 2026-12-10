@@ -15,9 +15,9 @@ export default function AboutPage() {
   return (
     <div className="bg-paper min-h-screen">
       <PageBanner
-        eyebrow="Spiritual Sanctity &amp; Budget Fulfillment"
+        eyebrow="Spiritual Sanctity"
         title="About SRI SEETHA RAMAR THIRUMANA MANDAPAM"
-        description={`Located immediately adjacent to the revered Sri Kodhanda Ramalayam Temple in Agraharam, Korattur, Chennai. Our core concept is simple: enabling families to achieve the complete fulfillment of their marriage, reception, or family function within a specific, transparent budget. ${site.locationDirections}`}
+        description="Discover our traditional air-conditioned Kalyana Mandapam nestled beside the sacred Sri Kodhanda Ramalayam Temple in Korattur Agraharam."
         breadcrumbs={[{ label: "About Us" }]}
       />
 

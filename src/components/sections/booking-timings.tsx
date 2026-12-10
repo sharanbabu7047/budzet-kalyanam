@@ -23,20 +23,20 @@ export function BookingTimings() {
               {/* Heading */}
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-gold/20 pb-8">
                 <div>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-gold-soft/30 bg-gold/10 px-4 py-1.5 text-[10px] font-semibold tracking-[0.25em] text-gold-soft uppercase">
-                    <Clock3 className="size-3.5" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-2 rounded-full border border-gold-soft/30 bg-gold/10 px-4 py-1.5 text-xs font-semibold tracking-[0.22em] text-gold-soft uppercase">
+                    <Clock3 className="size-4" aria-hidden="true" />
                     Flexible Event Timings
                   </span>
                   <h2 className="font-display mt-4 text-3xl font-bold text-ivory sm:text-4xl lg:text-5xl">
                     Event Schedules &amp; Slots
                   </h2>
-                  <p className="mt-2 text-xs leading-6 text-ivory/70 sm:text-sm max-w-xl">
-                    Choose from three convenient time schedules designed for traditional ceremonies, evening receptions, or full 24-hour celebrations.
+                  <p className="mt-2 text-sm leading-6 text-ivory/75 sm:text-base max-w-xl">
+                    Three flexible time slots for morning, evening, or 24-hour events.
                   </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
-                  <Link href="/book" className={goldButtonClass}>
+                  <Link href="/#booking-gateway" className={goldButtonClass}>
                     <CalendarCheck className="size-4" aria-hidden="true" />
                     Check Date Availability
                   </Link>
@@ -57,15 +57,15 @@ export function BookingTimings() {
                   >
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="inline-block rounded-full bg-gold/20 border border-gold/40 px-3 py-1 font-mono text-xs font-bold text-gold-soft uppercase tracking-wider">
+                        <span className="inline-block rounded-full bg-gold/20 border border-gold/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-bold text-gold-soft uppercase tracking-wider">
                           {sched.code}
                         </span>
-                        <span className="text-[11px] font-semibold text-ivory/60">
+                        <span className="text-xs sm:text-sm font-semibold text-ivory/70">
                           {sched.duration}
                         </span>
                       </div>
 
-                      <p className="mt-4 text-xs font-semibold text-gold-soft uppercase tracking-wider">
+                      <p className="mt-4 text-xs sm:text-sm font-semibold text-gold-soft uppercase tracking-wider">
                         {sched.slot}
                       </p>
 
@@ -73,17 +73,17 @@ export function BookingTimings() {
                         {sched.timing}
                       </p>
 
-                      <p className="mt-3 text-xs leading-relaxed text-ivory/75 text-justify">
+                      <p className="mt-3 text-sm leading-relaxed text-ivory/80">
                         {sched.description}
                       </p>
                     </div>
 
                     <div className="mt-6 border-t border-gold/15 pt-4">
-                      <span className="text-[11px] font-medium text-gold-soft/80 flex items-center gap-1.5">
+                      <span className="text-xs sm:text-sm font-medium text-gold-soft/85 flex items-center gap-1.5">
                         <Sparkles className="size-3 text-gold" />
-                        {idx === 0 && "Suitable for Package A & C"}
-                        {idx === 1 && "Suitable for Package B & C"}
-                        {idx === 2 && "Suitable for Package C (24 Hrs) & Combined A+B"}
+                        {idx === 0 && "Package A (8 Hours · With A/C)"}
+                        {idx === 1 && "Package B (8 Hours · With A/C)"}
+                        {idx === 2 && "Package C (24 Hours · With A/C)"}
                       </span>
                     </div>
                   </div>

@@ -2,10 +2,10 @@ export const containerClass =
   "mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12";
 
 export const eyebrowClass =
-  "inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.3em] text-gold-deep";
+  "inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep sm:text-[13px]";
 
 export const eyebrowLightClass =
-  "inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.3em] text-gold-soft";
+  "inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.28em] text-gold-soft sm:text-[13px]";
 
 export const goldButtonClass =
   "group inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-center text-sm font-semibold tracking-wide text-forest-deep shadow-[0_10px_30px_-12px_rgba(195,154,62,0.8)] transition duration-300 hover:-translate-y-0.5 hover:bg-gold-soft hover:shadow-[0_16px_36px_-12px_rgba(195,154,62,0.9)]";

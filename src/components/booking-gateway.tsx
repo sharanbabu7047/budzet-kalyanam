@@ -1,155 +1,344 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import {
+  AlertCircle,
+  ArrowRight,
   BadgeCheck,
-  Calendar,
   CalendarCheck2,
   Check,
   CheckCircle2,
-  Clock3,
-  CreditCard,
   Download,
-  Landmark,
   Lock,
-  Phone,
-  QrCode,
+  RotateCcw,
   Share2,
   ShieldCheck,
+  ShoppingCart,
+  Snowflake,
   Sparkles,
+  XCircle,
 } from "lucide-react";
-import { site } from "@/lib/site-data";
+import { formatInr, useCart, type MealPlanName } from "@/components/cart-provider";
+import type {
+  SlotAvailabilityStatus,
+  StoredBooking,
+} from "@/lib/bookings-store";
+import {
+  CHECKOUT_TERMS_AND_CONDITIONS,
+  eventPackages,
+  getAllowedMealPlansForSlot,
+  getFoodAddOnsForSlot,
+  getVenueAddOnsForOccasion,
+  isCorporateOccasion,
+  MAX_GUESTS,
+  occasionOptions,
+  PACKAGE_D_SESSIONS,
+  site,
+  type AddOnItem,
+  type PackageCode,
+  type PackageDSession,
+} from "@/lib/site-data";
 import { containerClass } from "@/lib/ui";
 
-type PaymentMethod = "upi" | "card" | "netbanking";
-type PaymentTier = "token" | "half" | "full";
+const GST_RATE = 0.18;
+const REFUNDABLE_DEPOSIT = 100000;
 
 export function BookingGateway() {
-  // Step 1: Date Checker state
-  const [selectedDate, setSelectedDate] = useState("");
+  const {
+    leadSession,
+    bookingId,
+    selectedDate,
+    setSelectedDate,
+    slotStatuses,
+    setSlotStatuses,
+    availabilityChecked,
+    setAvailabilityChecked,
+    selectedSlotId,
+    setSelectedSlotId,
+    selectedPackageCode,
+    packageDSession,
+    setPackageDSession,
+    packageAdded,
+    removePackageFromCart,
+    addPackageToCart,
+    menuSelection,
+    setMenuSelection,
+    breakfastChoice,
+    menuOptionSelections,
+    cartAddOnIds,
+    toggleAddOnInCart,
+    guestCount,
+    setGuestCount,
+    occasion,
+    setOccasion,
+    specialRequests,
+    setSpecialRequests,
+    getAddOnQty,
+    setAddOnQty,
+    resolvedCartAddOns,
+    addOnsBaseAmount,
+    clearCartItems,
+    syncLeadStatus,
+  } = useCart();
+
+  // Form details with OTP profile fallbacks (null means follow verified lead profile)
+  const [customerNameOverride, setCustomerNameOverride] = useState<string | null>(null);
+  const [phoneOverride, setPhoneOverride] = useState<string | null>(null);
+  const [emailOverride, setEmailOverride] = useState<string | null>(null);
+  const [gstNumber, setGstNumber] = useState("");
+
+  const customerName = customerNameOverride ?? leadSession?.name ?? "";
+  const phone = phoneOverride ?? leadSession?.phone ?? "";
+  const email = emailOverride ?? leadSession?.email ?? "";
+  const eventType = occasion;
+  const guests = String(guestCount);
+
   const [checkingDate, setCheckingDate] = useState(false);
-  const [dateAvailable, setDateAvailable] = useState<boolean | null>(null);
+  const [availabilityError, setAvailabilityError] = useState<string | null>(null);
 
-  // Step 2 & 3: Booking details
-  const [customerName, setCustomerName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [email, setEmail] = useState("");
-  const [eventType, setEventType] = useState("Wedding (Muhurtham)");
-  const [guests, setGuests] = useState("300");
-  const [specialRequests, setSpecialRequests] = useState("");
-  const [selectedSchedule, setSelectedSchedule] = useState("Schedule A: 6.00 am to 1.00 pm");
-  const [selectedPackage, setSelectedPackage] = useState("Package A (Morning Event) — Rs. 1,00,000 + GST");
-
-  // Payment selection
-  const [paymentTier, setPaymentTier] = useState<PaymentTier>("token");
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("upi");
-  const [transactionRef, setTransactionRef] = useState("");
-
-  // Step 4: Final status / Confirmation Receipt
+  // Submission state
+  const [paymentStepOpen, setPaymentStepOpen] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
-  const [confirmedBookingId, setConfirmedBookingId] = useState<string | null>(null);
+  const [bookingError, setBookingError] = useState<string | null>(null);
+  const [confirmedBooking, setConfirmedBooking] = useState<StoredBooking | null>(null);
+  const [confirmedNotifySummary, setConfirmedNotifySummary] = useState<string | null>(null);
+  const [acceptedTermIds, setAcceptedTermIds] = useState<Record<string, boolean>>({});
 
-  // Suggested auspicious dates
-  const auspiciousPills = [
-    { label: "12 Dec 2026", value: "2026-12-12" },
-    { label: "18 Jan 2027", value: "2027-01-18" },
-    { label: "05 Feb 2027", value: "2027-02-05" },
-    { label: "19 Feb 2027", value: "2027-02-19" },
-    { label: "12 Mar 2027", value: "2027-03-12" },
-  ];
+  const allTermsAccepted = CHECKOUT_TERMS_AND_CONDITIONS.every((t) =>
+    Boolean(acceptedTermIds[t.id]),
+  );
 
-  const paymentTiers: Record<PaymentTier, { label: string; amount: string; numeric: number; note: string }> = {
-    token: {
-      label: "Date Reservation Token",
-      amount: "₹25,000",
-      numeric: 25000,
-      note: "Lock and reserve your event date immediately",
-    },
-    half: {
-      label: "50% Package Advance",
-      amount: "₹50,000",
-      numeric: 50000,
-      note: "Standard booking advance payment",
-    },
-    full: {
-      label: "Full Package Advance",
-      amount: "₹1,00,000",
-      numeric: 100000,
-      note: "Complete ₹1,00,000 package amount",
-    },
-  };
+  const activePackageCode: PackageCode =
+    selectedPackageCode ?? selectedSlotId ?? "A";
+  const effectiveSlotId =
+    activePackageCode === "D"
+      ? PACKAGE_D_SESSIONS[packageDSession].physicalSlotId
+      : (selectedSlotId ?? "A");
+  const currentPkg =
+    eventPackages.find((p) => p.packageCode === activePackageCode) ??
+    eventPackages[0];
+  const selectedPackageBase =
+    activePackageCode === "D"
+      ? PACKAGE_D_SESSIONS[packageDSession].numericPrice
+      : currentPkg.priceWithAcNumeric;
+  const packageLabel =
+    activePackageCode === "D"
+      ? `Package D — Hall Rent Only · ${PACKAGE_D_SESSIONS[packageDSession].label} (${formatInr(selectedPackageBase)} + GST)`
+      : `${currentPkg.code} — With A/C Package (${formatInr(selectedPackageBase)} + GST)`;
+  const allowedMealPlans = getAllowedMealPlansForSlot(activePackageCode);
+  const visibleFoodAddOns = getFoodAddOnsForSlot(activePackageCode);
 
-  const handleCheckDate = (e?: FormEvent) => {
+  const combinedPackageAndAddOnsBase = selectedPackageBase + addOnsBaseAmount;
+  const fullOrderGst = Math.round(combinedPackageAndAddOnsBase * GST_RATE);
+  const fullOrderTotal = combinedPackageAndAddOnsBase + fullOrderGst + REFUNDABLE_DEPOSIT;
+
+  const handleCheckDate = async (e?: FormEvent) => {
     if (e) e.preventDefault();
-    if (!selectedDate) return;
+    if (!selectedDate || !leadSession?.otpVerified) return;
+
     const today = new Date().toISOString().split("T")[0];
     if (selectedDate < today) {
-      alert("Please select an upcoming event date.");
+      setAvailabilityError("Please select an upcoming event date.");
       return;
     }
+
     setCheckingDate(true);
-    setDateAvailable(null);
+    setAvailabilityError(null);
+    setBookingError(null);
 
-    // Simulate instant availability lookup against mandapam booking calendar
-    setTimeout(() => {
+    try {
+      const res = await fetch(
+        `/api/availability?date=${encodeURIComponent(selectedDate)}&loginId=${encodeURIComponent(leadSession.loginId)}`,
+        {
+          cache: "no-store",
+          headers: { "x-login-id": leadSession.loginId },
+        },
+      );
+      const data = (await res.json()) as {
+        slotStatuses?: SlotAvailabilityStatus[];
+        error?: string;
+      };
+
+      if (!res.ok) {
+        setAvailabilityError(data.error || "Unable to check availability.");
+        return;
+      }
+
+      const statuses = data.slotStatuses ?? [];
+      setSlotStatuses(statuses);
+      setAvailabilityChecked(true);
+      const firstGreen = statuses.find((s) => s.available);
+      if (firstGreen) {
+        setSelectedSlotId(firstGreen.id);
+      } else {
+        setSelectedSlotId(null);
+      }
+    } catch {
+      setAvailabilityError("Network error while checking availability.");
+    } finally {
       setCheckingDate(false);
-      setDateAvailable(true);
-    }, 450);
+    }
   };
 
-  const handleConfirmPayment = (e: FormEvent) => {
+  const activeSlotAvailable =
+    availabilityChecked &&
+    slotStatuses.some((s) => s.id === effectiveSlotId && s.available);
+
+  const handleConfirmPayment = async (e: FormEvent) => {
     e.preventDefault();
-    setIsProcessing(true);
+    if (!leadSession?.otpVerified) {
+      setBookingError("Please complete OTP login first.");
+      return;
+    }
+    if (!selectedDate || !activeSlotAvailable) {
+      setBookingError("Please select a green available slot before checkout.");
+      return;
+    }
+    if (!allTermsAccepted) {
+      setBookingError(
+        "Please accept all 5 mandatory Terms & Conditions checkboxes before proceeding to payment.",
+      );
+      return;
+    }
 
-    setTimeout(() => {
+    if (!paymentStepOpen) {
+      setBookingError(null);
+      await syncLeadStatus("payment_pending");
+      setPaymentStepOpen(true);
+      return;
+    }
+
+    setIsProcessing(true);
+    setBookingError(null);
+
+    try {
+
+      const res = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          bookingId: bookingId ?? undefined,
+          loginId: leadSession.loginId,
+          date: selectedDate,
+          slotId: effectiveSlotId,
+          packageCode: activePackageCode,
+          packageDSession: activePackageCode === "D" ? packageDSession : undefined,
+          acOption: "with-ac",
+          packageName: packageLabel,
+          packageBaseAmount: selectedPackageBase,
+          menuSelection: menuSelection ?? "",
+          breakfastChoice: breakfastChoice
+            ? `${breakfastChoice.category}: ${breakfastChoice.option}`
+            : "",
+          menuCustomizations: menuOptionSelections,
+          addOns: resolvedCartAddOns,
+          addOnsBaseAmount,
+          customerName,
+          phone,
+          email,
+          gstNumber,
+          eventType,
+          guests,
+          paymentTier: "Order Summary (Incl. 18% GST & Refundable Deposit)",
+          baseAmount: combinedPackageAndAddOnsBase,
+          gstAmount: fullOrderGst,
+          refundableDeposit: REFUNDABLE_DEPOSIT,
+          totalAmount: fullOrderTotal,
+          paymentAmount: formatInr(fullOrderTotal),
+          paymentMethod: "gateway",
+          specialRequests,
+          acceptedTerms: CHECKOUT_TERMS_AND_CONDITIONS.filter((t) =>
+            Boolean(acceptedTermIds[t.id]),
+          ).map((t) => t.id),
+        }),
+      });
+
+      const data = (await res.json()) as {
+        booking?: StoredBooking;
+        notificationSummary?: string;
+        error?: string;
+      };
+
+      if (!res.ok || !data.booking) {
+        setBookingError(data.error || "Unable to complete booking.");
+        await handleCheckDate();
+        return;
+      }
+
+      setConfirmedBooking(data.booking);
+      setConfirmedNotifySummary(data.notificationSummary ?? null);
+      setAcceptedTermIds({});
+      clearCartItems();
+    } catch {
+      setBookingError("Network error while saving booking. Please try again.");
+    } finally {
       setIsProcessing(false);
-      const generatedId = `SSR-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-      setConfirmedBookingId(generatedId);
-    }, 1200);
+    }
   };
 
-  const formattedDate = selectedDate
-    ? new Date(selectedDate).toLocaleDateString("en-IN", {
+  const formatDateDisplay = (dateStr: string) =>
+    dateStr
+      ? new Date(`${dateStr}T00:00:00`).toLocaleDateString("en-IN", {
         weekday: "long",
         day: "numeric",
         month: "long",
         year: "numeric",
       })
-    : "";
+      : "";
 
   const buildWhatsAppReceipt = () => {
-    if (!confirmedBookingId) return "";
-    const tier = paymentTiers[paymentTier];
+    if (!confirmedBooking) return "";
     const text = [
       `*Event Booking Confirmation — ${site.name}*`,
-      `*Booking ID:* ${confirmedBookingId}`,
+      `*Booking / Login ID:* ${confirmedBooking.bookingId}`,
       `---------------------------------`,
-      `*Customer:* ${customerName}`,
-      `*Phone:* ${phone}`,
-      `*Email:* ${email || "—"}`,
-      `*Event Date:* ${formattedDate}`,
-      `*Timing Schedule:* ${selectedSchedule}`,
-      `*Selected Package:* ${selectedPackage}`,
-      `*Event Type:* ${eventType}`,
-      `*Guests Catered:* ${guests} Members`,
+      `*Customer:* ${confirmedBooking.customerName}`,
+      `*Phone:* ${confirmedBooking.phone}`,
+      confirmedBooking.email ? `*Email ID:* ${confirmedBooking.email}` : "",
+      confirmedBooking.gstNumber
+        ? `*GST Number:* ${confirmedBooking.gstNumber}`
+        : "",
+      `*Occasion:* ${confirmedBooking.eventType}`,
+      `*No. of Guests:* ${confirmedBooking.guests}`,
+      `*Event Date:* ${formatDateDisplay(confirmedBooking.date)}`,
+      `*Timing Schedule:* ${confirmedBooking.scheduleLabel}`,
+      `*Package:* ${confirmedBooking.packageName}`,
+      confirmedBooking.menuSelection
+        ? `*Meal Plan:* ${confirmedBooking.menuSelection}`
+        : "",
+      confirmedBooking.breakfastChoice
+        ? `*Breakfast Variety:* ${confirmedBooking.breakfastChoice}`
+        : "",
+      confirmedBooking.menuCustomizations &&
+      Object.keys(confirmedBooking.menuCustomizations).length > 0
+        ? `*Menu Option Picks:* ${Object.entries(confirmedBooking.menuCustomizations)
+          .map(([k, v]) => `${k}: ${v}`)
+          .join("; ")}`
+        : "",
+      confirmedBooking.addOns && confirmedBooking.addOns.length > 0
+        ? `*Add-Ons:* ${confirmedBooking.addOns
+          .map(
+            (a) =>
+              `${a.title} (${a.priceLabel}${a.baseAmount > 0 ? ` = ${formatInr(a.baseAmount)}` : ""})`,
+          )
+          .join(", ")}`
+        : "",
       `---------------------------------`,
-      `*Package Inclusions:*`,
-      `• Hall Rent & Electricity – 100 Units FREE`,
-      `• Purohit & Pooja Items`,
-      `• Melam + Nadhaswaram & Channel Music`,
-      `• Breakfast OR Lunch for 300 Members`,
-      `• One Room Each for Bride and Groom`,
-      `---------------------------------`,
-      `*Amount Paid (${tier.label}):* ${tier.amount}`,
-      `*Package Price:* ${site.packagePrice}`,
-      `*GST:* ${site.gst} (Applicable for package & all ADD-ON services)`,
-      `*Security Deposit:* ${site.securityDeposit} (No GST on Security Deposit - Payable before event)`,
-      `*Payment Mode:* ${paymentMethod.toUpperCase()}`,
-      transactionRef ? `*Ref / UTR No.:* ${transactionRef}` : "",
+      `*Payment Option:* ${confirmedBooking.paymentTier}`,
+      `*Base Amount:* ${formatInr(confirmedBooking.baseAmount)}`,
+      `*GST (18%):* ${formatInr(confirmedBooking.gstAmount)}`,
+      `*Refundable Deposit:* ${formatInr(REFUNDABLE_DEPOSIT)}`,
+      `*Grand Total (Incl. GST & Deposit):* ${confirmedBooking.paymentAmount}`,
+      `*Payment Mode:* ${confirmedBooking.paymentMethod.toUpperCase()}`,
+      confirmedBooking.transactionRef
+        ? `*Ref / UTR No.:* ${confirmedBooking.transactionRef}`
+        : "",
+      confirmedBooking.specialRequests
+        ? `*Special Notes:* ${confirmedBooking.specialRequests}`
+        : "",
+      `*Terms & Conditions:* All ${CHECKOUT_TERMS_AND_CONDITIONS.length} Accepted`,
       `*Policy:* ${site.cancellationPolicy}`,
-      `---------------------------------`,
-      `*Mandapam Address:* ${site.address}`,
-      `*Contact:* ${site.phoneDisplay}`,
     ]
       .filter(Boolean)
       .join("\n");
@@ -157,766 +346,1006 @@ export function BookingGateway() {
     return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}`;
   };
 
-  return (
-    <section className="bg-cream py-16 sm:py-24">
-      <div className={containerClass}>
-        {/* Main Header Card */}
-        <div className="mx-auto max-w-4xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-ivory px-4 py-1.5 text-[11px] font-semibold tracking-[0.25em] text-gold-deep uppercase">
-            <Sparkles className="size-3.5 text-gold-deep" />
-            Online Booking &amp; Date Availability
-          </span>
-          <h2 className="font-display mt-4 text-3xl font-semibold tracking-tight text-forest sm:text-5xl">
-            Book Your Event at <span className="text-gold-deep">{site.shortName}</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted text-justify sm:text-base">
-            Check date availability in real-time, review the complete ₹1,00,000 package inclusions, and reserve your auspicious event date securely online.
-          </p>
-        </div>
+  const visibleVenueAddOns = getVenueAddOnsForOccasion(eventType, activePackageCode);
 
-        {/* Multi-step Flow Container */}
-        <div className="mx-auto mt-12 max-w-4xl">
-          {/* STEP 1: Date Checker Card */}
-          <div className="overflow-hidden rounded-3xl border border-gold/30 bg-ivory shadow-lux">
-            <div className="flex items-center justify-between border-b border-gold/20 bg-forest px-6 py-4 sm:px-8">
-              <div className="flex items-center gap-3 text-ivory">
-                <span className="grid size-7 place-items-center rounded-full bg-gold text-xs font-bold text-forest-deep">
-                  1
-                </span>
-                <h3 className="font-display text-xl font-semibold sm:text-2xl">
-                  Check Event Date Availability
-                </h3>
-              </div>
-              <span className="text-[11px] font-semibold tracking-wider text-gold-soft uppercase">
-                Step 1 of 3
+  const renderAddOnCheckbox = (item: AddOnItem) => {
+    const isChecked = cartAddOnIds.includes(item.id);
+    const resolved = resolvedCartAddOns.find((r) => r.id === item.id);
+    const hasQtyControl =
+      item.pricingType === "fixed-per-person" ||
+      item.pricingType === "fixed-per-unit" ||
+      item.pricingType === "fixed-per-driver";
+    const qty = getAddOnQty(item);
+    const previewAmount =
+      hasQtyControl && item.numericPrice ? qty * item.numericPrice : null;
+
+    const priceHint =
+      item.pricingType === "package-based" && item.packagePrices
+        ? `Pkg ${effectiveSlotId}: ${formatInr(item.packagePrices[effectiveSlotId])} + Diesel`
+        : item.pricingType === "fixed-per-driver"
+          ? `${item.price}/driver · 4 hrs`
+          : item.pricingType === "fixed-per-unit"
+            ? `${item.price} (${qty} = ${formatInr(previewAmount ?? 0)})`
+            : item.pricingType === "fixed-per-person"
+              ? `${item.price}/person (${qty} = ${formatInr(previewAmount ?? 0)})`
+              : item.price === "Price TBA"
+                ? "Price TBA"
+                : "On Request";
+
+    return (
+      <div
+        key={item.id}
+        className={`rounded-xl border p-3.5 transition ${isChecked
+          ? "border-gold bg-white shadow-sm ring-1 ring-gold/40"
+          : "border-gold/20 bg-white/80 hover:border-gold/50"
+          }`}
+      >
+        <label
+          htmlFor={`chk-${item.id}`}
+          className="flex cursor-pointer items-start gap-2.5"
+        >
+          <input
+            id={`chk-${item.id}`}
+            type="checkbox"
+            checked={isChecked}
+            onChange={() => toggleAddOnInCart(item.id)}
+            className="mt-1 size-4 shrink-0 accent-forest"
+          />
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <span className="text-sm font-bold text-forest">{item.title}</span>
+              <span className="text-xs font-bold text-gold-deep">
+                {resolved && resolved.baseAmount > 0
+                  ? formatInr(resolved.baseAmount)
+                  : previewAmount !== null
+                    ? formatInr(previewAmount)
+                    : priceHint}
               </span>
             </div>
-
-            <div className="p-6 sm:p-8">
-              <form onSubmit={handleCheckDate} className="grid gap-6 md:grid-cols-[1fr_auto]">
-                <div>
-                  <label htmlFor="event-date" className="block text-xs font-semibold tracking-wide text-forest uppercase">
-                    Select Auspicious Event Date *
-                  </label>
-                  <div className="relative mt-2">
-                    <input
-                      id="event-date"
-                      type="date"
-                      required
-                      onFocus={(e) => {
-                        if (!e.currentTarget.min) {
-                          e.currentTarget.min = new Date().toISOString().split("T")[0];
-                        }
-                      }}
-                      value={selectedDate}
-                      onChange={(e) => {
-                        setSelectedDate(e.target.value);
-                        setDateAvailable(null);
-                      }}
-                      className="w-full rounded-xl border border-gold/30 bg-white px-4 py-3.5 text-sm font-medium text-ink transition focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
-                    />
-                    <Calendar className="pointer-events-none absolute top-3.5 right-4 size-5 text-gold-deep" />
-                  </div>
-
-                  {/* Auspicious Muhurtham pills */}
-                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-medium text-muted">Upcoming Muhurthams:</span>
-                    {auspiciousPills.map((pill) => (
-                      <button
-                        key={pill.value}
-                        type="button"
-                        onClick={() => {
-                          setSelectedDate(pill.value);
-                          setDateAvailable(null);
-                        }}
-                        className={`rounded-full border px-3 py-1 text-[11px] font-medium transition ${
-                          selectedDate === pill.value
-                            ? "border-gold bg-gold text-forest-deep font-semibold"
-                            : "border-gold/30 bg-cream/70 text-forest hover:border-gold hover:bg-cream"
-                        }`}
-                      >
-                        {pill.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex items-end">
-                  <button
-                    type="submit"
-                    disabled={!selectedDate || checkingDate}
-                    className="inline-flex h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-gold px-7 text-xs font-semibold tracking-wider text-forest-deep uppercase transition hover:bg-gold-soft disabled:opacity-60 md:w-auto"
-                  >
-                    {checkingDate ? (
-                      <>
-                        <span className="size-4 animate-spin rounded-full border-2 border-forest-deep border-t-transparent" />
-                        Checking...
-                      </>
-                    ) : (
-                      <>
-                        <CalendarCheck2 className="size-4" />
-                        Check Availability
-                      </>
-                    )}
-                  </button>
-                </div>
-              </form>
-
-              {/* Availability Result Alert */}
-              {dateAvailable === true && (
-                <div className="mt-6 rounded-2xl border border-green-700/30 bg-green-50/80 p-5 text-forest">
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-start gap-3">
-                      <div className="grid size-10 shrink-0 place-items-center rounded-full bg-green-600 text-white shadow-sm">
-                        <Check className="size-5 stroke-[2.5]" />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <p className="font-display text-xl font-bold text-forest sm:text-2xl">
-                            Date is Available for Booking!
-                          </p>
-                          <span className="rounded-full bg-green-600/15 px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-green-800 uppercase">
-                            Auspicious Date
-                          </span>
-                        </div>
-                        <p className="mt-1 text-xs text-forest/80">
-                          {formattedDate} · Dedicated Event Timing Slots:{" "}
-                          <strong className="font-semibold text-forest">Schedule A (6 AM - 1 PM) | Schedule B (2 PM - 10 PM) | Schedule C (24 Hrs)</strong>
-                        </p>
-                      </div>
-                    </div>
-                    <div className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gold/40 bg-white px-3.5 py-1.5 text-[11px] font-semibold text-gold-deep shadow-sm">
-                      <Clock3 className="size-3.5" />
-                      3 Flexible Slots
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
+            <p className="mt-0.5 text-xs text-muted">{priceHint}</p>
           </div>
+        </label>
 
-          {/* STEP 2 & 3: Details & Payment (Appears once date is checked) */}
-          {dateAvailable === true && !confirmedBookingId && (
-            <form onSubmit={handleConfirmPayment} className="mt-8 space-y-8">
-              {/* Event & Customer Information Card */}
+        {isChecked && hasQtyControl && (
+          <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-gold/15 pt-2.5 pl-6 text-xs">
+            <label htmlFor={`chk-qty-${item.id}`} className="font-semibold text-forest">
+              {item.pricingType === "fixed-per-driver"
+                ? "Drivers:"
+                : item.pricingType === "fixed-per-unit"
+                  ? "Bottles:"
+                  : "Guests / Qty:"}
+            </label>
+            <input
+              id={`chk-qty-${item.id}`}
+              type="number"
+              min={1}
+              max={
+                item.pricingType === "fixed-per-driver"
+                  ? 50
+                  : item.pricingType === "fixed-per-unit"
+                    ? 5000
+                    : MAX_GUESTS
+              }
+              value={qty}
+              onChange={(e) =>
+                setAddOnQty(item.id, Number.parseInt(e.target.value, 10) || 1)
+              }
+              className="w-20 rounded-lg border border-gold/30 bg-ivory px-2 py-1 text-right font-bold text-forest"
+            />
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <section id="booking-gateway" className="bg-cream py-16 sm:py-24 print:bg-white print:py-0">
+      <div className={containerClass}>
+        {!confirmedBooking && (
+          <div className="mx-auto max-w-4xl text-center print:hidden">
+            <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-ivory px-4 py-1.5 text-xs font-semibold tracking-[0.22em] text-gold-deep uppercase">
+              <ShoppingCart className="size-3.5 text-gold-deep" />
+              Cart Summary &amp; Final Checkout
+            </span>
+            <h2 className="font-display mt-4 text-3xl font-semibold tracking-tight text-forest sm:text-5xl">
+              Complete Your <span className="text-gold-deep">Event Checkout</span>
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+              Review your checked date, package, selected menus, add-ons cart, GST &amp; refundable deposit before confirming your booking.
+            </p>
+          </div>
+        )}
+
+        <div className={`mx-auto max-w-4xl ${confirmedBooking ? "" : "mt-10"} print:mt-0`}>
+          {/* LOCKED STATE UNTIL OTP LOGIN */}
+          {!confirmedBooking && !leadSession?.otpVerified && (
+            <div className="rounded-3xl border-2 border-gold/35 bg-ivory p-8 text-center shadow-lux sm:p-10">
+              <div className="mx-auto grid size-14 place-items-center rounded-full bg-forest text-gold-soft">
+                <Lock className="size-6" />
+              </div>
+              <h3 className="font-display mt-4 text-2xl font-bold text-forest sm:text-3xl">
+                OTP Login Required to Unlock Checkout
+              </h3>
+              <p className="mx-auto mt-2 max-w-xl text-sm text-muted">
+                Please verify your OTP login ID (Name, Occasion &amp; Guests) and check live green/red date availability first. Any items you added to your cart are saved automatically.
+              </p>
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
+                <Link
+                  href="/#availability"
+                  className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-xs font-bold tracking-wider text-forest-deep uppercase shadow-md hover:bg-gold-soft"
+                >
+                  Login with OTP &amp; Check Availability
+                  <ArrowRight className="size-4" />
+                </Link>
+              </div>
+            </div>
+          )}
+
+          {/* UNLOCKED CHECKOUT FLOW */}
+          {!confirmedBooking && leadSession?.otpVerified && (
+            <form onSubmit={handleConfirmPayment} className="space-y-8">
+              {/* STEP 1 OF CHECKOUT: VERIFIED DATE / SLOT & CUSTOMER CONFIRMATION */}
               <div className="overflow-hidden rounded-3xl border border-gold/30 bg-ivory shadow-lux">
-                <div className="flex items-center justify-between border-b border-gold/20 bg-forest px-6 py-4 sm:px-8">
-                  <div className="flex items-center gap-3 text-ivory">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gold/20 bg-forest px-6 py-4 text-ivory sm:px-8">
+                  <div className="flex items-center gap-3">
                     <span className="grid size-7 place-items-center rounded-full bg-gold text-xs font-bold text-forest-deep">
-                      2
+                      1
                     </span>
                     <h3 className="font-display text-xl font-semibold sm:text-2xl">
-                      Customer &amp; Event Information
+                      Event Slot, Package &amp; Add-Ons Cart
                     </h3>
                   </div>
-                  <span className="text-[11px] font-semibold tracking-wider text-gold-soft uppercase">
-                    Step 2 of 3
-                  </span>
+                  {bookingId && (
+                    <span className="rounded-full border border-gold/40 bg-black/25 px-3 py-1 font-mono text-xs font-semibold text-white">
+                      Booking / Login ID: {bookingId}
+                    </span>
+                  )}
                 </div>
 
-                <div className="grid gap-5 p-6 sm:grid-cols-2 sm:p-8">
-                  <div>
-                    <label htmlFor="customer-name" className="block text-[11px] font-semibold tracking-wide text-forest uppercase">
-                      Bride &amp; Groom / Customer Name *
-                    </label>
-                    <input
-                      id="customer-name"
-                      type="text"
-                      required
-                      placeholder="e.g. Ramesh &amp; Priya"
-                      value={customerName}
-                      onChange={(e) => setCustomerName(e.target.value)}
-                      className="mt-2 w-full rounded-xl border border-gold/25 bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
-                    />
+                <div className="p-6 sm:p-8 space-y-6">
+                  {/* Date & Green/Red Slot Bar */}
+                  <div className="rounded-2xl border border-gold/25 bg-white p-5">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
+                      <div className="flex-1">
+                        <label
+                          htmlFor="checkout-date"
+                          className="block text-xs font-semibold tracking-wide text-forest uppercase"
+                        >
+                          Event Date *
+                        </label>
+                        <div className="mt-1.5">
+                          <input
+                            id="checkout-date"
+                            type="date"
+                            required
+                            value={selectedDate}
+                            onChange={(e) => {
+                              setSelectedDate(e.target.value);
+                              setAvailabilityChecked(false);
+                              setSlotStatuses([]);
+                            }}
+                            className="w-full rounded-xl border border-gold/30 bg-ivory px-4 py-2.5 text-sm font-medium text-ink focus:border-gold focus:outline-none"
+                          />
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => void handleCheckDate()}
+                        disabled={!selectedDate || checkingDate}
+                        className="inline-flex h-[42px] items-center justify-center gap-2 rounded-xl bg-forest px-5 text-xs font-bold tracking-wider text-gold-soft uppercase hover:bg-forest-deep disabled:opacity-60"
+                      >
+                        <CalendarCheck2 className="size-4" />
+                        {checkingDate ? "Checking..." : "Verify Date Availability"}
+                      </button>
+                    </div>
+
+                    {availabilityError && (
+                      <p className="mt-3 text-xs font-semibold text-maroon">
+                        {availabilityError}
+                      </p>
+                    )}
+
+                    {availabilityChecked && slotStatuses.length > 0 && (
+                      <div className="mt-4 space-y-2.5">
+                        {packageAdded && selectedSlotId && (
+                          <div className="flex items-center justify-between text-xs text-forest">
+                            <span className="font-semibold">
+                              Locked to {currentPkg.code} (other packages hidden)
+                            </span>
+                            <button
+                              type="button"
+                              onClick={removePackageFromCart}
+                              className="font-bold text-gold-deep underline hover:text-forest"
+                            >
+                              Change Package
+                            </button>
+                          </div>
+                        )}
+                        <div className="grid gap-2.5 sm:grid-cols-3">
+                          {(packageAdded && selectedSlotId
+                            ? slotStatuses.filter((s) => s.id === selectedSlotId)
+                            : slotStatuses
+                          ).map((slot) => {
+                            const isChosen =
+                              slot.available && effectiveSlotId === slot.id;
+                            if (!slot.available) {
+                              return (
+                                <div
+                                  key={slot.id}
+                                  className="rounded-xl border border-red-400 bg-red-50 p-3 text-xs text-red-900"
+                                >
+                                  <div className="flex items-center justify-between font-bold">
+                                    <span>{slot.packageCode}</span>
+                                    <span className="inline-flex items-center gap-1 text-red-700">
+                                      <XCircle className="size-3.5" /> Red · Booked
+                                    </span>
+                                  </div>
+                                  <p className="mt-1">{slot.timing}</p>
+                                </div>
+                              );
+                            }
+                            return (
+                              <button
+                                key={slot.id}
+                                type="button"
+                                onClick={() => {
+                                  setSelectedSlotId(slot.id);
+                                  addPackageToCart(slot.id, "with-ac");
+                                }}
+                                className={`rounded-xl border p-3 text-left text-xs transition ${isChosen
+                                  ? "border-green-700 bg-green-100 text-green-950 ring-2 ring-green-600/30"
+                                  : "border-green-500 bg-green-50 text-green-900 hover:bg-green-100"
+                                  }`}
+                              >
+                                <div className="flex items-center justify-between font-bold">
+                                  <span>{slot.packageCode}</span>
+                                  <span className="inline-flex items-center gap-1 text-green-700">
+                                    <Check className="size-3.5" /> Green · Open
+                                  </span>
+                                </div>
+                                <p className="mt-1">{slot.timing}</p>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
                   </div>
 
-                  <div>
-                    <label htmlFor="customer-phone" className="block text-[11px] font-semibold tracking-wide text-forest uppercase">
-                      Phone Number (WhatsApp for confirmation) *
-                    </label>
-                    <input
-                      id="customer-phone"
-                      type="tel"
-                      required
-                      placeholder="7845 37 4747"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="mt-2 w-full rounded-xl border border-gold/25 bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
-                    />
-                  </div>
+                  {/* A/C Selection & Guest/Customer Details */}
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <span className="block text-xs font-semibold tracking-wide text-forest uppercase">
+                        Selected Package *
+                      </span>
+                      {activePackageCode === "D" ? (
+                        <div className="mt-1.5 space-y-2 rounded-xl border-2 border-gold bg-gold/15 p-3 text-forest">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-bold uppercase">
+                              Package D — Hall Rent Only
+                            </span>
+                            <span className="font-display text-lg font-bold text-gold-deep">
+                              {formatInr(selectedPackageBase)} + GST
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-3 gap-1.5">
+                            {(Object.keys(PACKAGE_D_SESSIONS) as PackageDSession[]).map(
+                              (sKey) => {
+                                const sess = PACKAGE_D_SESSIONS[sKey];
+                                return (
+                                  <button
+                                    key={sKey}
+                                    type="button"
+                                    onClick={() => {
+                                      setPackageDSession(sKey);
+                                      addPackageToCart("D", "with-ac", sKey);
+                                    }}
+                                    className={`rounded-lg border px-2 py-1.5 text-[11px] font-bold transition ${
+                                      packageDSession === sKey
+                                        ? "border-forest bg-forest text-gold-soft"
+                                        : "border-gold/30 bg-white text-forest hover:border-gold"
+                                    }`}
+                                  >
+                                    {sess.shortLabel}
+                                  </button>
+                                );
+                              },
+                            )}
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="mt-1.5 rounded-xl border-2 border-gold bg-gold/15 px-4 py-2.5 text-forest flex items-center justify-between gap-2">
+                          <div>
+                            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase">
+                              <Snowflake className="size-3.5 text-gold-deep" />
+                              {currentPkg.code} — With A/C
+                            </span>
+                            <p className="font-display text-lg font-bold text-gold-deep">
+                              {currentPkg.priceWithAc} + GST
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => addPackageToCart("D", "with-ac", "morning")}
+                            className="rounded-full border border-gold/40 bg-white px-3 py-1 text-[11px] font-bold text-forest hover:bg-cream"
+                          >
+                            Switch to Hall Rent (Pkg D)
+                          </button>
+                        </div>
+                      )}
+                    </div>
 
-                  <div>
-                    <label htmlFor="customer-email" className="block text-[11px] font-semibold tracking-wide text-forest uppercase">
-                      Email Address (Optional)
-                    </label>
-                    <input
-                      id="customer-email"
-                      type="email"
-                      placeholder="you@example.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="mt-2 w-full rounded-xl border border-gold/25 bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
-                    />
-                  </div>
+                    <div>
+                      <label
+                        htmlFor="checkout-menu-select"
+                        className="block text-xs font-semibold tracking-wide text-forest uppercase"
+                      >
+                        Included Food Menu Selection ({currentPkg.code})
+                      </label>
+                      {activePackageCode === "D" ? (
+                        <div className="mt-1.5 rounded-xl border border-gold/25 bg-cream/70 px-4 py-3 text-xs font-medium text-forest">
+                          Package D is Hall Rent Only (food is not included). Optional catering items are available under Food Add-Ons below.
+                        </div>
+                      ) : (
+                        <select
+                          id="checkout-menu-select"
+                          value={menuSelection ?? ""}
+                          onChange={(e) =>
+                            setMenuSelection(
+                              (e.target.value || null) as MealPlanName | null,
+                            )
+                          }
+                          className="mt-1.5 w-full rounded-xl border border-gold/25 bg-white px-4 py-3 text-sm text-ink focus:border-gold focus:outline-none"
+                        >
+                          <option value="">Choose later / No meal selected</option>
+                          {allowedMealPlans.map((plan) => (
+                            <option key={plan} value={plan}>
+                              {plan} (300 Included)
+                            </option>
+                          ))}
+                        </select>
+                      )}
+                    </div>
 
-                  <div>
-                    <label htmlFor="event-type" className="block text-[11px] font-semibold tracking-wide text-forest uppercase">
-                      Event Type *
-                    </label>
-                    <select
-                      id="event-type"
-                      value={eventType}
-                      onChange={(e) => setEventType(e.target.value)}
-                      className="mt-2 w-full rounded-xl border border-gold/25 bg-white px-4 py-3 text-sm text-ink focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
-                    >
-                      <option value="Wedding (Muhurtham)">Wedding (Muhurtham)</option>
-                      <option value="Reception &amp; Wedding">Reception &amp; Wedding</option>
-                      <option value="Conference / Seminar">Conference / Seminar</option>
-                      <option value="Corporate Event / AGM">Corporate Event / AGM</option>
-                      <option value="Club Event / Gala">Club Event / Gala</option>
-                      <option value="Engagement / Nichayathartham">Engagement / Nichayathartham</option>
-                      <option value="Other Traditional Ceremony">Other Traditional Ceremony</option>
-                    </select>
-                  </div>
+                    <div>
+                      <label
+                        htmlFor="customer-name"
+                        className="block text-xs font-semibold tracking-wide text-forest uppercase"
+                      >
+                        Customer Name *
+                      </label>
+                      <input
+                        id="customer-name"
+                        type="text"
+                        required
+                        value={customerName}
+                        onChange={(e) => setCustomerNameOverride(e.target.value)}
+                        className="mt-1.5 w-full rounded-xl border border-gold/25 bg-white px-4 py-2.5 text-sm text-ink focus:border-gold focus:outline-none"
+                      />
+                    </div>
 
-                  <div>
-                    <label htmlFor="event-schedule" className="block text-[11px] font-semibold tracking-wide text-forest uppercase">
-                      Select Timing Schedule *
-                    </label>
-                    <select
-                      id="event-schedule"
-                      value={selectedSchedule}
-                      onChange={(e) => setSelectedSchedule(e.target.value)}
-                      className="mt-2 w-full rounded-xl border border-gold/25 bg-white px-4 py-3 text-sm text-ink focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
-                    >
-                      <option value="Schedule A: 6.00 am to 1.00 pm">Schedule A: 6.00 am to 1.00 pm (Morning Slot)</option>
-                      <option value="Schedule B: 2.00 pm to 10.00 pm">Schedule B: 2.00 pm to 10.00 pm (Evening / DJ Slot)</option>
-                      <option value="Schedule C: 2.00 pm to next day 1.00 pm">Schedule C: 2.00 pm to next day 1.00 pm (24 Hours)</option>
-                    </select>
-                  </div>
+                    <div>
+                      <label
+                        htmlFor="customer-phone"
+                        className="block text-xs font-semibold tracking-wide text-forest uppercase"
+                      >
+                        Verified Mobile Number *
+                      </label>
+                      <input
+                        id="customer-phone"
+                        type="tel"
+                        required
+                        value={phone}
+                        onChange={(e) => setPhoneOverride(e.target.value)}
+                        className="mt-1.5 w-full rounded-xl border border-gold/25 bg-white px-4 py-2.5 text-sm text-ink focus:border-gold focus:outline-none"
+                      />
+                    </div>
 
-                  <div>
-                    <label htmlFor="event-package" className="block text-[11px] font-semibold tracking-wide text-forest uppercase">
-                      Select Event Package *
-                    </label>
-                    <select
-                      id="event-package"
-                      value={selectedPackage}
-                      onChange={(e) => setSelectedPackage(e.target.value)}
-                      className="mt-2 w-full rounded-xl border border-gold/25 bg-white px-4 py-3 text-sm text-ink focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
-                    >
-                      <option value="Package A (Morning Event) — Rs. 1,00,000 + GST">Package A: Rs. 1,00,000 + GST (Purohit, Melam, Food for 300)</option>
-                      <option value="Package B (Evening / DJ Event) — Rs. 1,00,000 + GST">Package B: Rs. 1,00,000 + GST (DJ, Music, Food for 300)</option>
-                      <option value="Package A &amp; B (Full Day Grand Event) — Rs. 2,00,000 + GST">Package A &amp; B: Rs. 2,00,000 + GST (Full Day Celebration)</option>
-                      <option value="Package C (Hall Rent Only - 8 Hours) — Rs. 20,000 + GST">Package C: Rs. 20,000 + GST (8 Hours Hall Rent Only)</option>
-                      <option value="Package C (Hall Rent Only - 24 Hours) — Rs. 40,000 + GST">Package C: Rs. 40,000 + GST (24 Hours Hall Rent Only)</option>
-                    </select>
-                  </div>
+                    <div>
+                      <label
+                        htmlFor="gst-number"
+                        className="block text-xs font-semibold tracking-wide text-forest uppercase"
+                      >
+                        GST Number (Optional)
+                      </label>
+                      <input
+                        id="gst-number"
+                        type="text"
+                        maxLength={15}
+                        placeholder="e.g. 33AAAAA0000A1Z5"
+                        value={gstNumber}
+                        onChange={(e) => setGstNumber(e.target.value.toUpperCase())}
+                        className="mt-1.5 w-full rounded-xl border border-gold/25 bg-white px-4 py-2.5 font-mono text-sm uppercase text-ink placeholder:font-sans placeholder:normal-case placeholder:text-muted/60 focus:border-gold focus:outline-none"
+                      />
+                    </div>
 
-                  <div>
-                    <label htmlFor="guest-count" className="block text-[11px] font-semibold tracking-wide text-forest uppercase">
-                      Guests Catered For *
-                    </label>
-                    <div className="relative mt-2">
+                    <div>
+                      <label
+                        htmlFor="customer-email"
+                        className="block text-xs font-semibold tracking-wide text-forest uppercase"
+                      >
+                        Email ID (Optional)
+                      </label>
+                      <input
+                        id="customer-email"
+                        type="email"
+                        placeholder="you@example.com"
+                        value={email}
+                        onChange={(e) => setEmailOverride(e.target.value)}
+                        className="mt-1.5 w-full rounded-xl border border-gold/25 bg-white px-4 py-2.5 text-sm text-ink focus:border-gold focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="event-type"
+                        className="block text-xs font-semibold tracking-wide text-forest uppercase"
+                      >
+                        Occasion *
+                      </label>
+                      <select
+                        id="event-type"
+                        value={eventType}
+                        onChange={(e) => setOccasion(e.target.value)}
+                        className="mt-1.5 w-full rounded-xl border border-gold/25 bg-white px-4 py-2.5 text-sm text-ink focus:border-gold focus:outline-none"
+                      >
+                        {occasionOptions.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="guest-count"
+                        className="block text-xs font-semibold tracking-wide text-forest uppercase"
+                      >
+                        Guests Count * (Max {MAX_GUESTS})
+                      </label>
                       <input
                         id="guest-count"
                         type="number"
-                        min={50}
-                        max={2000}
+                        min={1}
+                        max={MAX_GUESTS}
                         value={guests}
-                        onChange={(e) => setGuests(e.target.value)}
-                        className="w-full rounded-xl border border-gold/25 bg-white px-4 py-3 text-sm text-ink focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
+                        onChange={(e) =>
+                          setGuestCount(Number.parseInt(e.target.value, 10) || 1)
+                        }
+                        className="mt-1.5 w-full rounded-xl border border-gold/25 bg-white px-4 py-2.5 text-sm text-ink focus:border-gold focus:outline-none"
                       />
-                      <span className="pointer-events-none absolute top-3 right-4 text-xs font-semibold text-gold-deep">
-                        300 Included (Pkg A/B)
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label
+                        htmlFor="special-requests"
+                        className="block text-xs font-semibold tracking-wide text-forest uppercase"
+                      >
+                        Special Requests / Notes
+                      </label>
+                      <input
+                        id="special-requests"
+                        type="text"
+                        placeholder="Any custom decoration or timing notes"
+                        value={specialRequests}
+                        onChange={(e) => setSpecialRequests(e.target.value)}
+                        className="mt-1.5 w-full rounded-xl border border-gold/25 bg-white px-4 py-2.5 text-sm text-ink focus:border-gold focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Quick Add-Ons Checkboxes in Checkout (Food Menu + Venue Service) */}
+                  <div className="border-t border-gold/20 pt-5 space-y-4">
+                    <h4 className="font-display text-xl font-bold text-forest">
+                      Add-Ons Checkboxes (Update Cart Before Payment)
+                    </h4>
+                    <div>
+                      <p className="mb-2 text-xs font-bold tracking-wider text-gold-deep uppercase">
+                        Venue Service Add-Ons
+                        {isCorporateOccasion(eventType)
+                          ? " (Corporate AV Included)"
+                          : ""}
+                      </p>
+                      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                        {visibleVenueAddOns.map(renderAddOnCheckbox)}
+                      </div>
+                    </div>
+                    <div>
+                      <p className="mb-2 text-xs font-bold tracking-wider text-gold-deep uppercase">
+                        Food Menu Add-Ons ({currentPkg.code})
+                      </p>
+                      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                        {visibleFoodAddOns.map(renderAddOnCheckbox)}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* PERFECT ORDER SUMMARY WITH TOTAL AMOUNT */}
+              <div className="overflow-hidden rounded-3xl border-2 border-gold/40 bg-white shadow-lux">
+                <div className="flex items-center justify-between border-b border-gold/20 bg-cream px-6 py-4 sm:px-8">
+                  <div className="flex items-center gap-2.5">
+                    <ShoppingCart className="size-5 text-gold-deep" />
+                    <h3 className="font-display text-2xl font-bold text-forest">
+                      Complete Checkout Summary
+                    </h3>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {bookingId && (
+                      <span className="rounded-full border border-gold/40 bg-white px-3 py-1 font-mono text-xs font-bold text-forest">
+                        {bookingId}
+                      </span>
+                    )}
+                    <span className="text-xs font-bold text-gold-deep uppercase">
+                      Itemized Bill
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-6 sm:p-8 space-y-3 text-sm">
+                  <div className="flex justify-between gap-4 border-b border-gold/15 pb-2.5">
+                    <div>
+                      <p className="font-bold text-forest">{packageLabel}</p>
+                      <p className="text-xs text-muted">
+                        Date: {selectedDate || "Pending"} · Timing: {currentPkg.timing}
+                      </p>
+                    </div>
+                    <span className="font-bold text-forest shrink-0">
+                      {formatInr(selectedPackageBase)}
+                    </span>
+                  </div>
+
+                  {(menuSelection || breakfastChoice || Object.keys(menuOptionSelections).length > 0) && (
+                    <div className="flex justify-between gap-4 border-b border-gold/15 pb-2.5">
+                      <div>
+                        <p className="font-semibold text-forest">
+                          Meal Plan: {menuSelection || "Breakfast Menu"}
+                        </p>
+                        {breakfastChoice && (
+                          <p className="text-xs text-muted">
+                            Breakfast Variety: {breakfastChoice.category} —{" "}
+                            {breakfastChoice.option}
+                          </p>
+                        )}
+                        {Object.entries(menuOptionSelections).map(([k, v]) => (
+                          <p key={k} className="text-xs text-muted">
+                            {k}: <strong className="text-forest">{v}</strong>
+                          </p>
+                        ))}
+                      </div>
+                      <span className="text-xs font-bold text-green-700 uppercase">
+                        Included (300)
+                      </span>
+                    </div>
+                  )}
+
+                  {resolvedCartAddOns.map((addon) => (
+                    <div
+                      key={addon.id}
+                      className="flex justify-between gap-4 border-b border-gold/15 pb-2 text-xs sm:text-sm"
+                    >
+                      <span className="text-forest">
+                        + {addon.title}{" "}
+                        <span className="text-muted">({addon.priceLabel})</span>
+                      </span>
+                      <span className="font-semibold text-forest shrink-0">
+                        {addon.baseAmount > 0
+                          ? formatInr(addon.baseAmount)
+                          : addon.priceLabel === "Price TBA"
+                            ? "Price TBA"
+                            : "On Request"}
+                      </span>
+                    </div>
+                  ))}
+
+                  <div className="space-y-1.5 pt-2">
+                    <div className="flex justify-between text-muted">
+                      <span>Order Subtotal (Before GST)</span>
+                      <span className="font-semibold text-forest">
+                        {formatInr(combinedPackageAndAddOnsBase)}
+                      </span>
+                    </div>
+                    <div className="flex justify-between text-muted">
+                      <span>GST (18%)</span>
+                      <span className="font-semibold text-forest">
+                        {formatInr(fullOrderGst)}
+                      </span>
+                    </div>
+                    <div className="flex justify-between gap-4 border-t border-gold/15 pt-2 text-forest">
+                      <div>
+                        <span className="font-semibold">Refundable Deposit</span>
+                        <p className="text-xs text-muted">
+                          Refunded after deducting add-ons, missing items &amp; damages
+                        </p>
+                      </div>
+                      <span className="font-semibold text-forest shrink-0">
+                        {formatInr(REFUNDABLE_DEPOSIT)}
+                      </span>
+                    </div>
+                    <div className="flex justify-between border-t border-gold/25 pt-3 text-lg font-bold text-forest">
+                      <span>Grand Total (Incl. 18% GST &amp; Deposit)</span>
+                      <span className="font-display text-2xl text-gold-deep">
+                        {formatInr(fullOrderTotal)}
                       </span>
                     </div>
                   </div>
 
-                  <div>
-                    <label htmlFor="special-requests" className="block text-[11px] font-semibold tracking-wide text-forest uppercase">
-                      Special Requests / Notes
-                    </label>
-                    <input
-                      id="special-requests"
-                      type="text"
-                      placeholder="Any specific arrangements or items"
-                      value={specialRequests}
-                      onChange={(e) => setSpecialRequests(e.target.value)}
-                      className="mt-2 w-full rounded-xl border border-gold/25 bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                {/* Package Inclusions Quick Bar */}
-                <div className="border-t border-gold/20 bg-cream/70 p-6">
-                  <p className="text-xs font-bold text-forest uppercase">
-                    Package Options &amp; Timing Schedules Overview:
-                  </p>
-                  <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                    {[
-                      "Package A: 6.00 AM - 1.00 PM (Rs. 1,00,000 + GST)",
-                      "Package B: 2.00 PM - 10.00 PM (Rs. 1,00,000 + GST)",
-                      "Package A & B: Full Day (Rs. 2,00,000 + GST)",
-                      "Package C: Hall Rent (Rs. 20k / 8h, Rs. 40k / 24h)",
-                      "Food for 300 Persons Included in A & B",
-                      "Current 100 Units FREE (A/B) · Current ₹20/Unit (C)",
-                    ].map((inc) => (
-                      <div key={inc} className="flex items-center gap-2 text-xs text-forest/90">
-                        <CheckCircle2 className="size-3.5 shrink-0 text-gold-deep" />
-                        <span>{inc}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* STEP 3: Payment Gateway Card */}
-              <div className="overflow-hidden rounded-3xl border border-gold/30 bg-ivory shadow-lux">
-                <div className="flex items-center justify-between border-b border-gold/20 bg-forest px-6 py-4 sm:px-8">
-                  <div className="flex items-center gap-3 text-ivory">
-                    <span className="grid size-7 place-items-center rounded-full bg-gold text-xs font-bold text-forest-deep">
-                      3
-                    </span>
-                    <h3 className="font-display text-xl font-semibold sm:text-2xl">
-                      Select Advance Payment &amp; Gateway
-                    </h3>
-                  </div>
-                  <span className="text-[11px] font-semibold tracking-wider text-gold-soft uppercase">
-                    Final Step
-                  </span>
-                </div>
-
-                <div className="p-6 sm:p-8">
-                  {/* Advance Amount Selection */}
-                  <div>
-                    <label className="block text-xs font-semibold tracking-wide text-forest uppercase">
-                      Select Booking Payment Option *
-                    </label>
-                    <div className="mt-3 grid gap-3 sm:grid-cols-3">
-                      {(Object.keys(paymentTiers) as PaymentTier[]).map((tierKey) => {
-                        const tier = paymentTiers[tierKey];
-                        const isSelected = paymentTier === tierKey;
-                        return (
-                          <div
-                            key={tierKey}
-                            onClick={() => setPaymentTier(tierKey)}
-                            className={`cursor-pointer rounded-2xl border p-4 transition-all duration-300 ${
-                              isSelected
-                                ? "border-gold bg-cream shadow-md ring-2 ring-gold/30"
-                                : "border-gold/20 bg-white hover:border-gold/50"
-                            }`}
-                          >
-                            <div className="flex items-center justify-between">
-                              <span className="text-xs font-semibold text-forest">{tier.label}</span>
-                              <span
-                                className={`size-4 rounded-full border flex items-center justify-center ${
-                                  isSelected ? "border-gold bg-gold text-forest-deep" : "border-gray-300"
-                                }`}
-                              >
-                                {isSelected && <Check className="size-2.5 stroke-[3]" />}
-                              </span>
-                            </div>
-                            <p className="font-display mt-2 text-2xl font-bold text-forest">
-                              {tier.amount}
-                            </p>
-                            <p className="mt-1 text-[11px] leading-tight text-muted">{tier.note}</p>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Payment Method Tabs */}
-                  <div className="mt-8">
-                    <label className="block text-xs font-semibold tracking-wide text-forest uppercase">
-                      Choose Payment Method *
-                    </label>
-                    <div className="mt-3 flex gap-2 border-b border-gold/20 pb-2">
-                      <button
-                        type="button"
-                        onClick={() => setPaymentMethod("upi")}
-                        className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
-                          paymentMethod === "upi"
-                            ? "bg-forest text-ivory shadow-sm"
-                            : "bg-cream/70 text-forest hover:bg-cream"
-                        }`}
-                      >
-                        <QrCode className="size-4 text-gold-soft" />
-                        UPI / QR Code (Instant)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setPaymentMethod("card")}
-                        className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
-                          paymentMethod === "card"
-                            ? "bg-forest text-ivory shadow-sm"
-                            : "bg-cream/70 text-forest hover:bg-cream"
-                        }`}
-                      >
-                        <CreditCard className="size-4 text-gold-soft" />
-                        Credit / Debit Card
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setPaymentMethod("netbanking")}
-                        className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
-                          paymentMethod === "netbanking"
-                            ? "bg-forest text-ivory shadow-sm"
-                            : "bg-cream/70 text-forest hover:bg-cream"
-                        }`}
-                      >
-                        <Landmark className="size-4 text-gold-soft" />
-                        Bank Transfer (NEFT/IMPS)
-                      </button>
-                    </div>
-
-                    {/* Method 1: UPI & QR Code */}
-                    {paymentMethod === "upi" && (
-                      <div className="mt-5 rounded-2xl border border-gold/25 bg-white p-6">
-                        <div className="grid gap-6 md:grid-cols-[200px_1fr] md:items-center">
-                          {/* Visual QR Code Display */}
-                          <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gold/40 bg-cream/40 p-4 text-center">
-                            {/* Stylized QR SVG */}
-                            <svg className="size-36 text-forest" viewBox="0 0 100 100" fill="currentColor">
-                              <rect x="0" y="0" width="30" height="30" rx="4" />
-                              <rect x="5" y="5" width="20" height="20" fill="white" rx="2" />
-                              <rect x="10" y="10" width="10" height="10" fill="currentColor" />
-
-                              <rect x="70" y="0" width="30" height="30" rx="4" />
-                              <rect x="75" y="5" width="20" height="20" fill="white" rx="2" />
-                              <rect x="80" y="10" width="10" height="10" fill="currentColor" />
-
-                              <rect x="0" y="70" width="30" height="30" rx="4" />
-                              <rect x="5" y="75" width="20" height="20" fill="white" rx="2" />
-                              <rect x="10" y="80" width="10" height="10" fill="currentColor" />
-
-                              {/* Matrix dots */}
-                              <rect x="40" y="5" width="8" height="8" />
-                              <rect x="52" y="12" width="8" height="8" />
-                              <rect x="40" y="24" width="8" height="8" />
-                              <rect x="52" y="24" width="8" height="8" />
-                              <rect x="15" y="42" width="8" height="8" />
-                              <rect x="28" y="42" width="8" height="8" />
-                              <rect x="40" y="42" width="8" height="8" />
-                              <rect x="52" y="42" width="8" height="8" />
-                              <rect x="68" y="42" width="8" height="8" />
-                              <rect x="80" y="42" width="8" height="8" />
-                              <rect x="40" y="60" width="8" height="8" />
-                              <rect x="52" y="60" width="8" height="8" />
-                              <rect x="68" y="60" width="8" height="8" />
-                              <rect x="40" y="75" width="8" height="8" />
-                              <rect x="52" y="85" width="8" height="8" />
-                              <rect x="68" y="75" width="8" height="8" />
-                              <rect x="80" y="85" width="8" height="8" />
-                            </svg>
-                            <span className="mt-2 text-[10px] font-bold tracking-wider text-forest uppercase">
-                              Scan with any UPI App
-                            </span>
-                            <span className="text-[9px] text-muted">GPay · PhonePe · Paytm</span>
-                          </div>
-
-                          {/* UPI Details & Deep Links */}
-                          <div className="space-y-4">
-                            <div>
-                              <p className="text-xs font-semibold text-forest">
-                                Verified UPI ID:
-                              </p>
-                              <div className="mt-1 flex items-center gap-2">
-                                <code className="rounded-lg bg-cream px-3 py-1.5 font-mono text-sm font-bold text-forest">
-                                  7845374747@upi
-                                </code>
-                                <span className="rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold text-green-800">
-                                  Verified Merchant
-                                </span>
-                              </div>
-                              <p className="mt-1 text-[11px] text-muted">
-                                Merchant Name: {site.name}
-                              </p>
-                            </div>
-
-                            <div>
-                              <label htmlFor="utr-ref" className="block text-[11px] font-semibold text-forest uppercase">
-                                UPI Reference / UTR Number (After payment)
-                              </label>
-                              <input
-                                id="utr-ref"
-                                type="text"
-                                placeholder="e.g. 12-digit UTR No. (optional for booking)"
-                                value={transactionRef}
-                                onChange={(e) => setTransactionRef(e.target.value)}
-                                className="mt-1.5 w-full rounded-xl border border-gold/30 bg-ivory px-3.5 py-2.5 text-xs text-ink placeholder:text-muted/60 focus:border-gold focus:outline-none"
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Method 2: Cards */}
-                    {paymentMethod === "card" && (
-                      <div className="mt-5 space-y-4 rounded-2xl border border-gold/25 bg-white p-6">
-                        <div className="flex items-center justify-between border-b border-gold/15 pb-3">
-                          <span className="text-xs font-semibold text-forest">
-                            Debit / Credit Card (Visa, MasterCard, RuPay)
-                          </span>
-                          <span className="inline-flex items-center gap-1 text-[11px] text-muted">
-                            <Lock className="size-3 text-gold-deep" />
-                            256-bit SSL Secure
-                          </span>
-                        </div>
-                        <div className="grid gap-3 sm:grid-cols-2">
-                          <div className="sm:col-span-2">
-                            <label htmlFor="card-number" className="block text-[10px] font-semibold text-forest uppercase">
-                              Card Number
-                            </label>
-                            <input
-                              id="card-number"
-                              type="text"
-                              placeholder="4123 •••• •••• 9821"
-                              className="mt-1 w-full rounded-xl border border-gold/30 bg-ivory px-3.5 py-2.5 text-xs text-ink focus:border-gold focus:outline-none"
-                            />
-                          </div>
-                          <div>
-                            <label htmlFor="card-expiry" className="block text-[10px] font-semibold text-forest uppercase">
-                              Valid Thru (MM/YY)
-                            </label>
-                            <input
-                              id="card-expiry"
-                              type="text"
-                              placeholder="12/28"
-                              className="mt-1 w-full rounded-xl border border-gold/30 bg-ivory px-3.5 py-2.5 text-xs text-ink focus:border-gold focus:outline-none"
-                            />
-                          </div>
-                          <div>
-                            <label htmlFor="card-cvv" className="block text-[10px] font-semibold text-forest uppercase">
-                              CVV
-                            </label>
-                            <input
-                              id="card-cvv"
-                              type="password"
-                              maxLength={4}
-                              placeholder="•••"
-                              className="mt-1 w-full rounded-xl border border-gold/30 bg-ivory px-3.5 py-2.5 text-xs text-ink focus:border-gold focus:outline-none"
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Method 3: Net Banking */}
-                    {paymentMethod === "netbanking" && (
-                      <div className="mt-5 space-y-4 rounded-2xl border border-gold/25 bg-white p-6">
-                        <div className="flex items-center justify-between border-b border-gold/15 pb-3">
-                          <span className="text-xs font-semibold text-forest">
-                            Official Mandapam Bank Account for Direct RTGS / NEFT / IMPS
-                          </span>
-                          <span className="rounded-full bg-cream px-2 py-0.5 text-[10px] font-semibold text-gold-deep">
-                            State Bank of India
-                          </span>
-                        </div>
-                        <div className="grid gap-3 text-xs sm:grid-cols-2">
-                          <div className="rounded-xl border border-gold/20 bg-ivory p-3">
-                            <span className="text-[10px] text-muted">Beneficiary Name</span>
-                            <p className="font-semibold text-forest">{site.name}</p>
-                          </div>
-                          <div className="rounded-xl border border-gold/20 bg-ivory p-3">
-                            <span className="text-[10px] text-muted">Bank &amp; Branch</span>
-                            <p className="font-semibold text-forest">SBI — Korattur Branch, Chennai</p>
-                          </div>
-                          <div className="rounded-xl border border-gold/20 bg-ivory p-3">
-                            <span className="text-[10px] text-muted">Account Number</span>
-                            <p className="font-mono font-semibold text-forest">3849 0281 9281 (Current A/c)</p>
-                          </div>
-                          <div className="rounded-xl border border-gold/20 bg-ivory p-3">
-                            <span className="text-[10px] text-muted">IFSC Code</span>
-                            <p className="font-mono font-semibold text-forest">SBIN0001829</p>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Summary Note & Total Due */}
-                  <div className="mt-8 rounded-2xl border border-gold/30 bg-forest p-6 text-ivory">
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                      <div>
-                        <span className="text-[10px] font-semibold tracking-wider text-gold-soft uppercase">
-                          Amount to Pay Now
+                  {/* Compulsory Terms & Conditions Checkboxes */}
+                  {!paymentStepOpen && (
+                    <div className="mt-4 rounded-2xl border-2 border-gold/35 bg-cream/70 p-4 sm:p-5 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gold/20 pb-2.5">
+                        <h4 className="font-display text-lg font-bold text-forest">
+                          Mandatory Terms &amp; Conditions *
+                        </h4>
+                        <span
+                          className={`rounded-full px-3 py-0.5 text-[11px] font-bold uppercase ${
+                            allTermsAccepted
+                              ? "bg-green-100 text-green-800 border border-green-400"
+                              : "bg-amber-100 text-amber-900 border border-amber-300"
+                          }`}
+                        >
+                          {CHECKOUT_TERMS_AND_CONDITIONS.filter((t) => acceptedTermIds[t.id]).length} /{" "}
+                          {CHECKOUT_TERMS_AND_CONDITIONS.length} Checked
                         </span>
-                        <p className="font-display text-3xl font-bold sm:text-4xl">
-                          {paymentTiers[paymentTier].amount}
-                        </p>
-                        <p className="mt-1 text-xs text-ivory/75">
-                          {paymentTiers[paymentTier].label} · Remaining balance settled before event date
-                        </p>
                       </div>
 
-                      <button
-                        type="submit"
-                        disabled={isProcessing}
-                        className="inline-flex h-[52px] items-center justify-center gap-2 rounded-xl bg-gold px-8 text-xs font-bold tracking-wider text-forest-deep uppercase shadow-lg transition hover:bg-gold-soft disabled:opacity-60"
-                      >
-                        {isProcessing ? (
-                          <>
-                            <span className="size-4 animate-spin rounded-full border-2 border-forest-deep border-t-transparent" />
-                            Processing Booking...
-                          </>
-                        ) : (
-                          <>
-                            <ShieldCheck className="size-4" />
-                            Pay {paymentTiers[paymentTier].amount} &amp; Confirm Date
-                          </>
-                        )}
-                      </button>
+                      <div className="space-y-2">
+                        {CHECKOUT_TERMS_AND_CONDITIONS.map((term) => {
+                          const checked = Boolean(acceptedTermIds[term.id]);
+                          return (
+                            <label
+                              key={term.id}
+                              htmlFor={`term-${term.id}`}
+                              className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 text-xs transition ${
+                                checked
+                                  ? "border-green-500 bg-green-50/90 text-green-950"
+                                  : "border-gold/25 bg-white text-ink hover:border-gold"
+                              }`}
+                            >
+                              <input
+                                id={`term-${term.id}`}
+                                type="checkbox"
+                                checked={checked}
+                                onChange={(e) =>
+                                  setAcceptedTermIds((prev) => ({
+                                    ...prev,
+                                    [term.id]: e.target.checked,
+                                  }))
+                                }
+                                className="mt-0.5 size-4 shrink-0 accent-green-700"
+                              />
+                              <span>
+                                <strong className="text-forest">{term.title}:</strong>{" "}
+                                {term.description}
+                              </span>
+                            </label>
+                          );
+                        })}
+                      </div>
                     </div>
+                  )}
 
-                    <div className="mt-4 border-t border-gold/20 pt-3 text-[11px] leading-relaxed text-ivory/70 text-justify">
-                      Note: GST (18%) is extra on the ₹1,00,000 package amount and is applicable for all ADD-ON services. The ₹1,00,000 Security Deposit is collected separately for security &amp; damage prevention (No GST on Security Deposit), and refunded as per policy if returned without issues. Policy: {site.cancellationPolicy}
+                  {!paymentStepOpen ? (
+                    <div className="mt-4 rounded-2xl border border-gold/30 bg-forest p-5 text-ivory">
+                      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                          <p className="text-xs font-semibold tracking-wider text-gold-soft uppercase">
+                            Total Order Value (Incl. 18% GST &amp; Refundable Deposit)
+                          </p>
+                          <p className="font-display text-3xl font-bold">
+                            {formatInr(fullOrderTotal)}
+                          </p>
+                          <p className="mt-1 text-xs text-ivory/80">
+                            {allTermsAccepted
+                              ? "All 5 Terms & Conditions Accepted — Ready for Payment"
+                              : "Tick all 5 mandatory Terms & Conditions checkboxes above to proceed."}
+                          </p>
+                        </div>
+                        <button
+                          type="submit"
+                          disabled={!activeSlotAvailable || !allTermsAccepted}
+                          className="inline-flex h-[50px] items-center justify-center gap-2 rounded-xl bg-gold px-7 text-sm font-bold tracking-wider text-forest-deep uppercase shadow-md transition hover:bg-gold-soft disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          Proceed to Pay {formatInr(fullOrderTotal)}
+                          <ArrowRight className="size-4" />
+                        </button>
+                      </div>
+                      {bookingError && (
+                        <div className="mt-3 flex items-center gap-2 rounded-xl border border-red-300/40 bg-red-950/60 p-3 text-xs text-red-100">
+                          <AlertCircle className="size-4 shrink-0" />
+                          <span>{bookingError}</span>
+                        </div>
+                      )}
                     </div>
-                  </div>
+                  ) : (
+                    <div className="mt-5 rounded-2xl border-2 border-gold/50 bg-cream/60 p-5 sm:p-6 space-y-5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gold/20 pb-3">
+                        <div>
+                          <span className="text-xs font-bold tracking-wider text-gold-deep uppercase">
+                            Payment Step
+                          </span>
+                          <h4 className="font-display text-2xl font-bold text-forest">
+                            Pay {formatInr(fullOrderTotal)} to Confirm Booking
+                          </h4>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPaymentStepOpen(false);
+                            setBookingError(null);
+                          }}
+                          className="rounded-full border border-gold/40 bg-white px-4 py-1.5 text-xs font-semibold text-forest hover:bg-ivory"
+                        >
+                          ← Back to Summary
+                        </button>
+                      </div>
+
+                      <div className="grid gap-4 sm:grid-cols-2 text-xs sm:text-sm">
+                        <div className="rounded-xl border border-gold/30 bg-white p-4 space-y-1">
+                          <p className="font-bold text-forest uppercase text-xs">
+                            Option 1 — UPI Transfer
+                          </p>
+                          <p className="text-muted">Pay via GPay / PhonePe / Paytm to:</p>
+                          <code className="inline-block rounded bg-cream px-2.5 py-1 font-mono text-sm font-bold text-forest">
+                            7845374747@upi
+                          </code>
+                          <p className="text-xs text-muted">{site.name}</p>
+                        </div>
+                        <div className="rounded-xl border border-gold/30 bg-white p-4 space-y-1">
+                          <p className="font-bold text-forest uppercase text-xs">
+                            Option 2 — Direct NEFT / RTGS / IMPS
+                          </p>
+                          <p className="font-semibold text-forest">
+                            Federal Bank — Anna Nagar 2nd Avenue Branch
+                          </p>
+                          <p className="font-mono text-xs text-forest font-bold">
+                            A/c: 26710100000011 · IFSC: FDRL0002671
+                          </p>
+                          <p className="text-xs text-muted">Amount: {formatInr(fullOrderTotal)}</p>
+                        </div>
+                      </div>
+
+                      <div className="rounded-xl border border-gold/35 bg-white p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                        <p className="text-xs leading-5 text-muted">
+                          After completing payment, click confirm below. Your <strong>Transaction / UTR ID</strong> will be generated and recorded automatically in the booking database.
+                        </p>
+                        <button
+                          type="submit"
+                          disabled={isProcessing || !activeSlotAvailable}
+                          className="inline-flex h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-forest px-7 text-sm font-bold tracking-wider text-gold-soft uppercase shadow-md transition hover:bg-forest-deep disabled:opacity-60"
+                        >
+                          <ShieldCheck className="size-4" />
+                          {isProcessing
+                            ? "Recording Payment..."
+                            : `Complete Payment (${formatInr(fullOrderTotal)})`}
+                        </button>
+                      </div>
+
+                      {bookingError && (
+                        <div className="flex items-center gap-2 rounded-xl border border-red-300 bg-red-50 p-3 text-xs font-medium text-red-900">
+                          <AlertCircle className="size-4 shrink-0" />
+                          <span>{bookingError}</span>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             </form>
           )}
 
-          {/* STEP 4: Official Booking Confirmation & Printable Receipt */}
-          {confirmedBookingId && (
-            <div className="mt-8 overflow-hidden rounded-3xl border-2 border-gold/50 bg-ivory shadow-2xl">
-              {/* Receipt Header */}
-              <div className="border-b border-gold/30 bg-forest p-8 text-center text-ivory sm:p-10">
+          {/* CONFIRMATION RECEIPT / CHECKOUT SUMMARY */}
+          {confirmedBooking && (
+            <div className="print-receipt overflow-hidden rounded-3xl border-2 border-gold/50 bg-ivory shadow-2xl">
+              <div className="print-receipt-header border-b border-gold/30 bg-forest p-8 text-center text-ivory sm:p-10">
                 <div className="mx-auto mb-4 grid size-16 place-items-center rounded-full bg-gold text-forest-deep shadow-lg">
                   <BadgeCheck className="size-10" />
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/20 px-3.5 py-1 text-xs font-semibold tracking-wider text-gold-soft uppercase">
                   <Sparkles className="size-3.5" />
-                  Booking Confirmed &amp; Date Locked
+                  Booking Confirmed &amp; Slot Locked
                 </span>
                 <h3 className="font-display mt-3 text-3xl font-semibold sm:text-4xl">
                   {site.name}
                 </h3>
                 <p className="mt-1 text-xs text-ivory/75">
-                  Official Event Booking Receipt · Reference: <strong className="font-mono text-gold-soft">{confirmedBookingId}</strong>
+                  Booking / Login ID:{" "}
+                  <strong className="font-mono text-gold-soft">
+                    {confirmedBooking.bookingId}
+                  </strong>
                 </p>
               </div>
 
-              {/* Receipt Body */}
-              <div className="p-6 sm:p-10">
-                <div className="grid gap-6 border-b border-gold/20 pb-8 sm:grid-cols-2">
+              <div className="p-6 sm:p-10 space-y-5 text-sm">
+                <div className="grid gap-4 border-b border-gold/20 pb-5 sm:grid-cols-2">
                   <div>
-                    <span className="text-[10px] font-semibold tracking-wider text-muted uppercase">Customer Details</span>
-                    <p className="mt-1 font-display text-xl font-bold text-forest">{customerName || "Valued Customer"}</p>
-                    <p className="mt-1 text-xs text-muted">Phone: {phone || site.phoneDisplay}</p>
-                    {email && <p className="text-xs text-muted">Email: {email}</p>}
+                    <span className="text-xs font-bold text-muted uppercase">Customer</span>
+                    <p className="font-display text-xl font-bold text-forest">
+                      {confirmedBooking.customerName}
+                    </p>
+                    <p className="text-xs text-muted">{confirmedBooking.phone}</p>
+                    {confirmedBooking.email && (
+                      <p className="text-xs text-muted">{confirmedBooking.email}</p>
+                    )}
+                    {confirmedBooking.gstNumber && (
+                      <p className="text-xs font-mono text-forest">
+                        GSTIN: {confirmedBooking.gstNumber}
+                      </p>
+                    )}
+                    {confirmedBooking.transactionRef && (
+                      <p className="text-xs font-mono text-gold-deep font-semibold">
+                        UTR / Txn ID: {confirmedBooking.transactionRef}
+                      </p>
+                    )}
                   </div>
                   <div className="sm:text-right">
-                    <span className="text-[10px] font-semibold tracking-wider text-muted uppercase">Confirmed Event Date</span>
-                    <p className="mt-1 font-display text-xl font-bold text-forest">{formattedDate}</p>
-                    <p className="mt-1 text-xs font-semibold text-gold-deep">Event Timings: {site.bookingTiming}</p>
+                    <span className="text-xs font-bold text-muted uppercase">Confirmed Event</span>
+                    <p className="font-display text-xl font-bold text-forest">
+                      {formatDateDisplay(confirmedBooking.date)}
+                    </p>
+                    <p className="text-xs font-semibold text-gold-deep">
+                      {confirmedBooking.scheduleLabel}
+                    </p>
+                    <p className="mt-1 text-xs text-muted">
+                      {confirmedBooking.eventType} · {confirmedBooking.guests} Guests
+                    </p>
                   </div>
                 </div>
 
-                {/* Package Inclusions Summary */}
-                <div className="py-6 border-b border-gold/20">
-                  <span className="text-[10px] font-semibold tracking-wider text-muted uppercase">Package Inclusions</span>
-                  <div className="mt-3 grid gap-2 sm:grid-cols-2 text-xs text-forest">
-                    <div className="flex items-center gap-2">
-                      <Check className="size-3.5 text-gold-deep" />
-                      <span>Complete Hall Rent &amp; 100 Units Electricity FREE</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="size-3.5 text-gold-deep" />
-                      <span>Purohit &amp; Traditional Pooja Items</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="size-3.5 text-gold-deep" />
-                      <span>Melam + Nadhaswaram &amp; Channel Music</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="size-3.5 text-gold-deep" />
-                      <span>Breakfast OR Lunch for 300 Members</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="size-3.5 text-gold-deep" />
-                      <span>One Room Each for Bride &amp; Groom</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="size-3.5 text-gold-deep" />
-                      <span>Cooking with RO Water &amp; Water Bottles</span>
-                    </div>
+                <div className="space-y-2 border-b border-gold/20 pb-5">
+                  <div className="flex justify-between">
+                    <span className="text-muted">Package</span>
+                    <span className="font-semibold text-forest">{confirmedBooking.packageName}</span>
                   </div>
-                </div>
-
-                {/* Financial Summary */}
-                <div className="py-6 border-b border-gold/20">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-muted">Total Package Price</span>
-                    <span className="font-semibold text-forest">{site.packagePrice}</span>
-                  </div>
-                  <div className="mt-2 flex items-center justify-between text-sm">
-                    <span className="text-muted">GST</span>
-                    <span className="font-semibold text-forest">{site.gst} (Applicable on package &amp; all ADD-ONs)</span>
-                  </div>
-                  <div className="mt-2 flex items-center justify-between text-sm">
-                    <span className="text-muted">Security Deposit</span>
-                    <span className="font-semibold text-forest">{site.securityDeposit} (No GST on Security Deposit)</span>
-                  </div>
-                  <div className="mt-2 flex items-center justify-between text-sm">
-                    <span className="text-muted">Payment Tier ({paymentTiers[paymentTier].label})</span>
-                    <span className="font-bold text-gold-deep">{paymentTiers[paymentTier].amount}</span>
-                  </div>
-                  <div className="mt-2 flex items-center justify-between text-sm">
-                    <span className="text-muted">Payment Mode</span>
-                    <span className="uppercase font-semibold text-forest">{paymentMethod}</span>
-                  </div>
-                  {transactionRef && (
-                    <div className="mt-2 flex items-center justify-between text-xs text-muted">
-                      <span>Ref / UTR Number</span>
-                      <span className="font-mono">{transactionRef}</span>
+                  {confirmedBooking.menuSelection && (
+                    <div className="flex justify-between">
+                      <span className="text-muted">Meal Plan</span>
+                      <span className="font-semibold text-forest">
+                        {confirmedBooking.menuSelection}
+                      </span>
                     </div>
                   )}
-                  <div className="mt-4 flex items-center justify-between border-t border-gold/15 pt-3">
-                    <span className="font-bold text-forest">Payment Status</span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800">
-                      <CheckCircle2 className="size-3.5" />
-                      SUCCESS / CONFIRMED
+                  {confirmedBooking.breakfastChoice && (
+                    <div className="flex justify-between">
+                      <span className="text-muted">Breakfast Variety</span>
+                      <span className="font-semibold text-forest">
+                        {confirmedBooking.breakfastChoice}
+                      </span>
+                    </div>
+                  )}
+                  {confirmedBooking.menuCustomizations &&
+                    Object.keys(confirmedBooking.menuCustomizations).length > 0 && (
+                      <div className="flex justify-between gap-4">
+                        <span className="text-muted">Menu Picks</span>
+                        <div className="text-right font-semibold text-forest">
+                          {Object.entries(confirmedBooking.menuCustomizations).map(
+                            ([k, v]) => (
+                              <p key={k}>
+                                {k}: {v}
+                              </p>
+                            ),
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  {confirmedBooking.addOns && confirmedBooking.addOns.length > 0 && (
+                    <div className="flex justify-between gap-4">
+                      <span className="text-muted">Add-Ons</span>
+                      <div className="text-right font-semibold text-forest">
+                        {confirmedBooking.addOns.map((a) => (
+                          <p key={a.id}>
+                            {a.title} ({a.priceLabel})
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {confirmedBooking.specialRequests && (
+                    <div className="flex justify-between gap-4">
+                      <span className="text-muted">Special Notes</span>
+                      <span className="text-right font-semibold text-forest">
+                        {confirmedBooking.specialRequests}
+                      </span>
+                    </div>
+                  )}
+                  <div className="flex justify-between text-muted">
+                    <span>Subtotal (Before GST)</span>
+                    <span className="font-semibold text-forest">
+                      {formatInr(confirmedBooking.baseAmount)}
                     </span>
                   </div>
+                  <div className="flex justify-between text-muted">
+                    <span>GST (18%)</span>
+                    <span className="font-semibold text-forest">
+                      {formatInr(confirmedBooking.gstAmount)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-muted">
+                    <span>Refundable Deposit</span>
+                    <span className="font-semibold text-forest">
+                      {formatInr(confirmedBooking.refundableDeposit ?? REFUNDABLE_DEPOSIT)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between border-t border-gold/20 pt-2 text-base font-bold text-forest">
+                    <span>Total Amount (Incl. 18% GST &amp; Refundable Deposit)</span>
+                    <span className="text-gold-deep">{confirmedBooking.paymentAmount}</span>
+                  </div>
+                  <div className="flex justify-between items-center pt-2">
+                    <span className="font-bold text-forest">Status</span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800">
+                      <CheckCircle2 className="size-3.5" />
+                      CONFIRMED &amp; LOCKED
+                    </span>
+                  </div>
+
+                  {/* Green Accepted Terms & Conditions Receipt Box */}
+                  <div className="rounded-2xl border-2 border-green-500 bg-green-50 p-4 text-xs text-green-950 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-green-300 pb-2">
+                      <span className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-green-900">
+                        <CheckCircle2 className="size-4 text-green-700" />
+                        Terms &amp; Conditions
+                      </span>
+                      <span className="rounded-full bg-green-700 px-2.5 py-0.5 text-[11px] font-bold text-white uppercase">
+                        All Accepted ✓
+                      </span>
+                    </div>
+                    <ul className="space-y-1.5">
+                      {CHECKOUT_TERMS_AND_CONDITIONS.map((term) => {
+                        const isAccepted =
+                          !confirmedBooking.acceptedTerms ||
+                          confirmedBooking.acceptedTerms.includes(term.id);
+                        return (
+                          <li
+                            key={term.id}
+                            className="flex items-start justify-between gap-2"
+                          >
+                            <span>
+                              <strong>{term.title}:</strong> {term.description}
+                            </span>
+                            <span className="shrink-0 font-bold text-green-800 whitespace-nowrap">
+                              {isAccepted ? "✓ Accepted" : "Pending"}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+
+                  {confirmedNotifySummary && (
+                    <div className="rounded-xl border border-gold/30 bg-cream px-4 py-2.5 text-xs text-forest">
+                      <strong>Notifications Dispatched:</strong> {confirmedNotifySummary}
+                    </div>
+                  )}
                 </div>
 
-                {/* Important Notes */}
-                <div className="mt-6 rounded-2xl bg-cream/70 p-4 text-[11px] leading-relaxed text-muted text-justify">
-                  A copy of this digital confirmation has been logged. Please bring this booking ID or present your WhatsApp receipt to the management office at {site.address}. For any date modifications or questions, call {site.phoneDisplay}.
-                </div>
-
-                {/* Action Buttons */}
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <div className="flex flex-wrap justify-center gap-3 print:hidden">
                   <a
                     href={buildWhatsAppReceipt()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-xs font-bold text-white shadow-md transition hover:bg-[#1EBE5D]"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-xs font-bold text-white"
                   >
                     <Share2 className="size-4" />
-                    Send Confirmation via WhatsApp
+                    Send Receipt via WhatsApp
                   </a>
-
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white px-6 py-3.5 text-xs font-semibold text-forest transition hover:bg-cream"
+                    className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white px-6 py-3 text-xs font-semibold text-forest"
                   >
                     <Download className="size-4 text-gold-deep" />
-                    Download / Print Receipt
+                    Print Receipt
                   </button>
-
-                  <a
-                    href={site.phoneHref}
-                    className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white px-6 py-3.5 text-xs font-semibold text-forest transition hover:bg-cream"
+                  <button
+                    type="button"
+                    onClick={() => setConfirmedBooking(null)}
+                    className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white px-6 py-3 text-xs font-semibold text-forest"
                   >
-                    <Phone className="size-4 text-gold-deep" />
-                    Call Management
-                  </a>
+                    <RotateCcw className="size-4 text-gold-deep" />
+                    New Booking
+                  </button>
                 </div>
               </div>
             </div>

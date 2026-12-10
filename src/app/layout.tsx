@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { CartDrawer } from "@/components/cart-drawer";
+import { CartProvider } from "@/components/cart-provider";
+import { ProfileDrawer } from "@/components/profile-drawer";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { SITE_URL } from "@/lib/seo";
 import { site } from "@/lib/site-data";
 import "./globals.css";
 
@@ -19,40 +23,65 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  ),
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "./",
+  },
   title: {
-    default: `${site.name} | ${site.tagline}`,
+    default: `${site.heroTitle} | Budzet Kalyanam — Korattur, Chennai`,
     template: `%s | ${site.name}`,
   },
-  description: `${site.name} — a traditional South Indian event venue in Korattur, Chennai. Complete event package for ₹1,00,000 including hall rent, 100 units electricity free, purohit, pooja items, Melam + Nadhaswaram, channel music, bride & groom rooms, and meals for 300 members. Bookings: 6:00 AM to 1:00 PM. ${site.cancellationPolicy}`,
+  description: `${site.heroTitle} (Budzet Kalyanam) adjacent to Sri Kodhanda Ramar Temple in Agraharam, Korattur, Chennai. With A/C Packages A & B (8 hrs) ₹1,20,000 + GST and Package C (24 hrs) ₹2,40,000 + GST. Contact ${site.phoneDisplay}.`,
   keywords: [
     site.name,
+    site.heroTitle,
     site.shortName,
-    "Kalyana Mandapam",
-    "Korattur Kalyana Mandapam",
-    "Chennai Event Hall",
-    "South Indian Event Venue",
-    "Event Package 1 Lakh",
-    "Traditional Event Hall",
-    "Conferences and Celebrations Hall Chennai",
+    "Budzet Kalyanam",
+    "Kalyana Mandapam Korattur",
+    "Thirumana Mandapam Korattur Chennai",
+    "AC Kalyana Mandapam Chennai",
+    "Sri Kodhanda Ramar Temple Mandapam",
+    "Marriage Hall Korattur",
+    "Budget Kalyana Mandapam Chennai",
+    "Thadan Kuppam Bus Stop Mandapam",
+    "Event Hall Padi Madhavaram Highway",
+    "Conference and Celebration Hall Korattur",
   ],
+  category: "Event Venue",
   openGraph: {
-    title: `${site.name} | ${site.tagline}`,
-    description:
-      "Complete event package at ₹1,00,000 with hall rent, 100 units electricity free, purohit, pooja items, Melam + Nadhaswaram, channel music, bride & groom rooms, and meals for 300 members.",
+    title: `${site.heroTitle} | Budzet Kalyanam`,
+    description: `${site.description} With A/C Packages A, B & C (+ GST) with catering for 300 members.`,
+    url: SITE_URL,
+    siteName: site.name,
+    locale: "en_IN",
     type: "website",
-    images: ["/images/hero-mandap.jpg"],
+    images: [
+      {
+        url: "/images/hero-mandap.jpg",
+        width: 1200,
+        height: 800,
+        alt: `${site.heroTitle} — Korattur, Chennai`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | ${site.tagline}`,
+    title: `${site.heroTitle} | Budzet Kalyanam`,
     description:
-      "Complete event package at ₹1,00,000. Meals for 300 members included. Melam + Nadhaswaram.",
+      "With A/C Kalyana Mandapam adjacent to Sri Ramar Temple, Korattur. Packages A & B (8 hrs), Package C (24 hrs) & Package D (Hall Rent) + GST.",
     images: ["/images/hero-mandap.jpg"],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export default function RootLayout({
@@ -72,11 +101,15 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <SiteHeader />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
+        <CartProvider>
+          <SiteHeader />
+          <CartDrawer />
+          <ProfileDrawer />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+        </CartProvider>
       </body>
     </html>
   );

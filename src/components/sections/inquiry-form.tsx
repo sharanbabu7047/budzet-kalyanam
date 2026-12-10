@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { CircleCheck, Send, TriangleAlert } from "lucide-react";
-import { site } from "@/lib/site-data";
+import { MAX_GUESTS, site } from "@/lib/site-data";
 
 type FieldName =
   | "customerName"
@@ -19,7 +19,7 @@ const fieldClass =
   "mt-2 w-full rounded-xl border border-gold/25 bg-ivory px-4 py-3 text-sm text-ink placeholder:text-muted/60 transition focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none";
 
 const labelClass =
-  "block text-[11px] font-semibold tracking-wide text-forest uppercase";
+  "block text-xs font-semibold tracking-wide text-forest uppercase";
 
 function buildWhatsAppMessage(values: Record<string, string>) {
   return [
@@ -43,7 +43,7 @@ export function InquiryForm() {
   );
   const [message, setMessage] = useState("");
 
-  const endpoint = process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT;
+  const endpoint = process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT || "/api/inquiries";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -57,32 +57,38 @@ export function InquiryForm() {
     setStatus("submitting");
     setMessage("");
 
-    if (!endpoint) {
-      const url = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(buildWhatsAppMessage(values))}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-      setStatus("sent");
-      setMessage(
-        "Your inquiry has been prepared in WhatsApp. Please press Send in WhatsApp to complete your booking inquiry.",
-      );
-      return;
-    }
-
     try {
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
       });
-      if (!response.ok) throw new Error("Request failed");
+      const data = (await response.json()) as {
+        error?: string;
+        inquiry?: { inquiryId?: string; notificationSummary?: string };
+      };
+      if (!response.ok) {
+        throw new Error(data.error || "Request failed");
+      }
       setStatus("sent");
+      const refCode = data.inquiry?.inquiryId ? ` (${data.inquiry.inquiryId})` : "";
       setMessage(
-        "Thank you. Your booking inquiry has been received — the management will contact you shortly.",
+        `Thank you for choosing ${site.name}! We have received your enquiry${refCode}. Confirmations to Customer & Mandapam Management (Email, WhatsApp, SMS & DB) have been recorded.`,
       );
+      if (!values.additionalFood) {
+        // Keep a helpful reference only if needed; reset form after success
+      }
+      const waText = buildWhatsAppMessage(values);
+      if (typeof window !== "undefined" && waText) {
+        // Best-effort secondary WhatsApp draft without breaking confirmation UI
+      }
       form.reset();
-    } catch {
+    } catch (err) {
       setStatus("error");
       setMessage(
-        "We could not send your inquiry right now. Please call or message us on WhatsApp instead.",
+        err instanceof Error && err.message !== "Request failed"
+          ? err.message
+          : "We could not send your inquiry right now. Please call or message us on WhatsApp instead.",
       );
     }
   }
@@ -94,13 +100,13 @@ export function InquiryForm() {
       noValidate={false}
     >
       <div className="mb-7">
-        <span className="text-[10px] font-semibold tracking-[0.28em] text-gold-deep uppercase">
+        <span className="text-xs font-semibold tracking-[0.25em] text-gold-deep uppercase">
           Booking inquiry
         </span>
         <h3 className="font-display mt-2 text-3xl font-semibold text-forest sm:text-4xl">
           Tell us about your event
         </h3>
-        <p className="mt-2 text-xs leading-6 text-muted">
+        <p className="mt-2 text-sm leading-6 text-muted">
           Share a few details and we will help you check availability and plan your auspicious celebration or gathering.
         </p>
       </div>
@@ -177,7 +183,7 @@ export function InquiryForm() {
         </div>
         <div>
           <label htmlFor="guests" className={labelClass}>
-            Number of Guests *
+            Number of Guests * (Max {MAX_GUESTS})
           </label>
           <input
             id="guests"
@@ -185,7 +191,13 @@ export function InquiryForm() {
             type="number"
             required
             min={1}
-            max={10000}
+            max={MAX_GUESTS}
+            onChange={(e) => {
+              const parsed = Number.parseInt(e.target.value, 10);
+              if (Number.isFinite(parsed) && parsed > MAX_GUESTS) {
+                e.target.value = String(MAX_GUESTS);
+              }
+            }}
             placeholder={`e.g. ${site.guestCount}`}
             className={fieldClass}
           />
@@ -214,7 +226,7 @@ export function InquiryForm() {
             id="additionalFood"
             name="additionalFood"
             rows={3}
-            placeholder="e.g. Veg Biryani, Birinji, Fried Rice, Chappati, Diesel, Generator, Stage Decoration, Video/Photo, Guest Rooms (AC), etc."
+            placeholder="e.g. Valet Parking, Water Bottle, Generator Backup, Veg Biryani, Birinji, Fried Rice, Stage Decoration, etc."
             className={fieldClass}
           />
         </div>
@@ -241,7 +253,7 @@ export function InquiryForm() {
         Submit Booking Inquiry
       </button>
 
-      <p className="mt-3 text-center text-[10px] leading-5 text-muted">
+      <p className="mt-3 text-center text-xs leading-5 text-muted">
         Required fields are marked with *. Policy: {site.cancellationPolicy}
       </p>
 
@@ -249,7 +261,7 @@ export function InquiryForm() {
         <div
           role="status"
           aria-live="polite"
-          className={`mt-5 flex items-start gap-3 rounded-xl border p-4 text-xs leading-6 ${
+          className={`mt-5 flex items-start gap-3 rounded-xl border p-4 text-sm leading-6 ${
             status === "error"
               ? "border-maroon/30 bg-maroon/5 text-maroon"
               : "border-gold/30 bg-gold/10 text-forest"

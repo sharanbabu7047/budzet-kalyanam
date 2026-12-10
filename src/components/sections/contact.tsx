@@ -23,7 +23,7 @@ export function Contact() {
                 <span className="text-gold-soft"> special event.</span>
               </>
             }
-            description="Call, message or send an inquiry — the management will help you check availability and answer all questions."
+            description="Call, email, WhatsApp, or send an inquiry below."
           />
         </Reveal>
 
@@ -40,9 +40,6 @@ export function Contact() {
                 >
                   {site.phoneDisplay}
                 </a>
-                <p className="mt-3 text-xs text-ivory/60">
-                  Tap to call directly from your mobile device.
-                </p>
 
                 <div className="mt-8 grid gap-3">
                   <a
@@ -97,11 +94,10 @@ export function Contact() {
                 <p className="font-display mt-4 text-2xl font-semibold text-ivory">
                   Checking a date?
                 </p>
-                <p className="mt-2 text-xs leading-6 text-ivory/70">
-                  Event timing is {site.bookingTiming}. Include your preferred
-                  date in the inquiry form and we will confirm availability.
+                <p className="mt-2 text-sm leading-6 text-ivory/80">
+                  Include your preferred date and schedule in the inquiry form.
                 </p>
-                <div className="mt-4 pt-3 border-t border-gold/20 flex items-center gap-2 text-xs text-gold-soft font-semibold">
+                <div className="mt-4 pt-3 border-t border-gold/20 flex items-center gap-2 text-sm text-gold-soft font-semibold">
                   <ShieldAlert className="size-4 shrink-0" />
                   <span>{site.cancellationPolicy}</span>
                 </div>

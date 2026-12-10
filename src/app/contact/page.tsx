@@ -13,9 +13,9 @@ export default function ContactPage() {
   return (
     <div className="bg-forest-texture min-h-screen">
       <PageBanner
-        eyebrow="Direct Bookings & Inquiries"
+        eyebrow="Direct Bookings &amp; Inquiries"
         title="We are here to assist your auspicious celebration."
-        description={`Reach our mandapam team via direct call, WhatsApp, or through our inquiry form. We'll assist with availability for your event dates and answer all questions. ${site.cancellationPolicy}`}
+        description="Reach our mandapam team via direct call, email, WhatsApp, or through the inquiry form below."
         breadcrumbs={[{ label: "Contact & Bookings" }]}
       />
 
