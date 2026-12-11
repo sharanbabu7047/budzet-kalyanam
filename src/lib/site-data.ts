@@ -447,6 +447,7 @@ export interface AddOnItem {
   corporateOnly?: boolean;
   allowedSlots?: ("A" | "B" | "C")[];
   allowedPackages?: PackageCode[];
+  fullMenuAddon?: boolean;
 }
 
 export function isCorporateOccasion(occasion?: string | null): boolean {
@@ -487,23 +488,23 @@ export const addOns: AddOnItem[] = [
     id: "cleaning",
     title: "Cleaning Service",
     price: "Price TBA",
-    unit: "Package D Venue Service",
+    unit: "Venue Service",
     category: "venue",
     pricingType: "on-request",
     intimatedLater: true,
     allowedPackages: ["D"],
-    description: "Hall cleaning and sanitation service arranged for Package D (Hall Rent Only) bookings (Price TBA).",
+    description: "Hall cleaning and sanitation service arranged for your hall rental booking (Price TBA).",
   },
   {
     id: "current-electricity",
     title: "Current / Electricity",
     price: "₹20 / Unit (Metered)",
-    unit: "Package D Venue Service",
+    unit: "Venue Service",
     category: "venue",
     pricingType: "on-request",
     intimatedLater: true,
     allowedPackages: ["D"],
-    description: "Metered electricity / current supply charges (₹20 per unit / TBA settlement) for Package D Hall Rent bookings.",
+    description: "Metered electricity / current supply charges at ₹20 per unit (or TBA settlement).",
   },
   {
     id: "stage-decor",
@@ -699,15 +700,52 @@ export const addOns: AddOnItem[] = [
     description: "Crispy additional savory snack serving to complement the feast (GST applicable)",
   },
   {
-    id: "lunch-addon",
-    title: "Lunch Menu (Add-On)",
+    id: "breakfast-menu-addon",
+    title: "Breakfast Menu (Add-On · 300 Guests)",
     price: "Price TBA",
-    unit: "Package A Food Add-On",
+    unit: "Full Food Menu",
     category: "food",
     pricingType: "on-request",
     intimatedLater: true,
-    allowedSlots: ["A"],
-    description: "Add the full 14-item traditional South Indian Banana Leaf Lunch to Morning Package A (Price TBA).",
+    allowedPackages: ["D"],
+    fullMenuAddon: true,
+    description: "Complete 10-item auspicious Morning Breakfast menu for 300 guests (Price TBA).",
+  },
+  {
+    id: "north-indian-menu-addon",
+    title: "North Indian Menu (Add-On · 300 Guests)",
+    price: "Price TBA",
+    unit: "Full Food Menu",
+    category: "food",
+    pricingType: "on-request",
+    intimatedLater: true,
+    allowedPackages: ["D"],
+    fullMenuAddon: true,
+    description: "Complete 14-item North Indian feast menu for 300 guests (Price TBA).",
+  },
+  {
+    id: "lunch-addon",
+    title: "Lunch Menu (Add-On · 300 Guests)",
+    price: "Price TBA",
+    unit: "Full Food Menu",
+    category: "food",
+    pricingType: "on-request",
+    intimatedLater: true,
+    allowedPackages: ["A", "D"],
+    fullMenuAddon: true,
+    description: "Complete traditional South Indian Banana Leaf Lunch feast for 300 guests (Price TBA).",
+  },
+  {
+    id: "dinner-menu-addon",
+    title: "Dinner Menu (Add-On · 300 Guests)",
+    price: "Price TBA",
+    unit: "Full Food Menu",
+    category: "food",
+    pricingType: "on-request",
+    intimatedLater: true,
+    allowedPackages: ["D"],
+    fullMenuAddon: true,
+    description: "Complete traditional evening Dinner feast menu for 300 guests (Price TBA).",
   },
   {
     id: "paan",
@@ -718,7 +756,8 @@ export const addOns: AddOnItem[] = [
     pricingType: "on-request",
     intimatedLater: true,
     allowedSlots: ["B", "C"],
-    description: "Traditional sweet wedding paan / beeda served after meals for Package B, Lunch & North Indian menus (Price TBA).",
+    allowedPackages: ["B", "C", "D"],
+    description: "Traditional sweet wedding paan / beeda served after meals (Price TBA).",
   },
   {
     id: "ghee",
@@ -729,7 +768,8 @@ export const addOns: AddOnItem[] = [
     pricingType: "on-request",
     intimatedLater: true,
     allowedSlots: ["B", "C"],
-    description: "Pure traditional cow ghee add-on for Package B & South Indian banana leaf meals (Price TBA).",
+    allowedPackages: ["B", "C", "D"],
+    description: "Pure traditional cow ghee add-on for South Indian meals (Price TBA).",
   },
   {
     id: "butter",
@@ -740,6 +780,7 @@ export const addOns: AddOnItem[] = [
     pricingType: "on-request",
     intimatedLater: true,
     allowedSlots: ["B", "C"],
+    allowedPackages: ["B", "C", "D"],
     description: "Creamy table butter add-on served with Phulka, Butter Roti, Naan & North Indian dishes (Price TBA).",
   },
   {
@@ -751,12 +792,34 @@ export const addOns: AddOnItem[] = [
     pricingType: "on-request",
     intimatedLater: true,
     allowedSlots: ["B", "C"],
+    allowedPackages: ["B", "C", "D"],
     description: "Chilled spiced traditional chaas / butter milk add-on with North Indian menu (Price TBA).",
   },
 ];
 
 export const venueAddOns = addOns.filter((item) => item.category === "venue");
 export const foodAddOns = addOns.filter((item) => item.category === "food");
+export const packageDFullMenuAddOns = foodAddOns.filter(
+  (item) => item.fullMenuAddon,
+);
+
+export function getMenuDetailsForAddOnId(id: string): {
+  menuName: "Breakfast Menu" | "North Indian Menu" | "Lunch Menu" | "Dinner Menu";
+  items: MenuItemEntry[];
+} | null {
+  switch (id) {
+    case "breakfast-menu-addon":
+      return { menuName: "Breakfast Menu", items: breakfastMenu };
+    case "north-indian-menu-addon":
+      return { menuName: "North Indian Menu", items: northIndianMenu };
+    case "lunch-addon":
+      return { menuName: "Lunch Menu", items: lunchMenu };
+    case "dinner-menu-addon":
+      return { menuName: "Dinner Menu", items: dinnerMenu };
+    default:
+      return null;
+  }
+}
 
 export function getVenueAddOnsForOccasion(
   occasion?: string | null,
@@ -775,24 +838,28 @@ export function getVenueAddOnsForOccasion(
 export function getFoodAddOnsForSlot(
   packageOrSlot?: PackageCode | null,
 ): AddOnItem[] {
-  if (!packageOrSlot) return foodAddOns;
-  if (packageOrSlot === "D") {
-    return foodAddOns.filter(
-      (item) => !item.allowedSlots || item.allowedSlots.includes("A"),
-    );
+  if (!packageOrSlot) {
+    return foodAddOns.filter((item) => !item.fullMenuAddon || item.id === "lunch-addon");
   }
-  return foodAddOns.filter(
-    (item) => !item.allowedSlots || item.allowedSlots.includes(packageOrSlot),
-  );
+  if (packageOrSlot === "D") {
+    // Full 4 Food Menus render in their dedicated section inside Package D Add-Ons
+    return foodAddOns.filter((item) => !item.fullMenuAddon);
+  }
+  return foodAddOns.filter((item) => {
+    if (item.allowedPackages) {
+      return item.allowedPackages.includes(packageOrSlot);
+    }
+    return !item.allowedSlots || item.allowedSlots.includes(packageOrSlot);
+  });
 }
 
 export function getAllowedMealPlansForSlot(
   packageOrSlot?: PackageCode | null,
-): ("Breakfast Menu" | "Lunch Menu" | "Dinner Menu" | "North Indian Menu")[] {
+): ("Breakfast Menu" | "North Indian Menu" | "Lunch Menu" | "Dinner Menu")[] {
   if (packageOrSlot === "A") return ["Breakfast Menu"];
-  if (packageOrSlot === "B") return ["Dinner Menu", "North Indian Menu"];
+  if (packageOrSlot === "B") return ["Dinner Menu"];
   if (packageOrSlot === "D") return [];
-  return ["Breakfast Menu", "Lunch Menu", "Dinner Menu", "North Indian Menu"];
+  return ["Breakfast Menu", "North Indian Menu", "Lunch Menu", "Dinner Menu"];
 }
 
 /** ON REQUEST SERVICES (Additional services available on request) */

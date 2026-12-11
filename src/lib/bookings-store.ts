@@ -2,6 +2,7 @@ import { promises as fs } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { clampGuestCount, type PackageCode, type PackageDSession } from "@/lib/site-data";
+import { getSlotOverridesForDate } from "@/lib/slot-overrides-store";
 
 export type ScheduleSlotId = "A" | "B" | "C";
 export type AcOption = "without-ac" | "with-ac";
@@ -349,21 +350,18 @@ export function isValidDateString(date: string): boolean {
   );
 }
 
-/** Returns ONLY the schedule slots that remain completely unbooked on `date`. */
+export interface SlotAvailabilityStatus extends SlotDefinition {
+  available: boolean;
+  source?: "open" | "booked" | "manual_disabled" | "manual_enabled";
+  adminNote?: string;
+}
+
+/** Returns ONLY the schedule slots that remain available on `date` (respecting bookings + manual overrides). */
 export async function getAvailableSlotsForDate(
   date: string,
 ): Promise<SlotDefinition[]> {
-  if (!isValidDateString(date)) return [];
-  const bookings = await readAllBookings();
-  const occupied = getOccupiedBlockSet(bookings);
-
-  return SLOT_DEFINITIONS.filter((slot) =>
-    getRequiredBlocks(date, slot.id).every((block) => !occupied.has(block)),
-  );
-}
-
-export interface SlotAvailabilityStatus extends SlotDefinition {
-  available: boolean;
+  const statuses = await getSlotAvailabilityStatusForDate(date);
+  return statuses.filter((slot) => slot.available);
 }
 
 /** Returns ALL schedule slots annotated with green/red availability status for `date`. */
@@ -371,15 +369,39 @@ export async function getSlotAvailabilityStatusForDate(
   date: string,
 ): Promise<SlotAvailabilityStatus[]> {
   if (!isValidDateString(date)) return [];
-  const bookings = await readAllBookings();
+  const [bookings, overrides] = await Promise.all([
+    readAllBookings(),
+    getSlotOverridesForDate(date),
+  ]);
   const occupied = getOccupiedBlockSet(bookings);
 
-  return SLOT_DEFINITIONS.map((slot) => ({
-    ...slot,
-    available: getRequiredBlocks(date, slot.id).every(
+  return SLOT_DEFINITIONS.map((slot) => {
+    const override = overrides[slot.id];
+    if (override?.state === "disabled") {
+      return {
+        ...slot,
+        available: false,
+        source: "manual_disabled",
+        adminNote: override.note,
+      };
+    }
+    if (override?.state === "enabled") {
+      return {
+        ...slot,
+        available: true,
+        source: "manual_enabled",
+        adminNote: override.note,
+      };
+    }
+    const isOpen = getRequiredBlocks(date, slot.id).every(
       (block) => !occupied.has(block),
-    ),
-  }));
+    );
+    return {
+      ...slot,
+      available: isOpen,
+      source: isOpen ? "open" : "booked",
+    };
+  });
 }
 
 export interface CreateBookingInput {
@@ -434,11 +456,23 @@ export async function createBooking(
   }
 
   return withLock(async () => {
-    const bookings = await readAllBookings();
+    const [bookings, overrides] = await Promise.all([
+      readAllBookings(),
+      getSlotOverridesForDate(input.date),
+    ]);
+    const slotOverride = overrides[input.slotId];
+    if (slotOverride?.state === "disabled") {
+      return {
+        ok: false,
+        status: 409,
+        error: "This slot is currently disabled by management. Please choose another available slot or date.",
+      };
+    }
+
     const occupied = getOccupiedBlockSet(bookings);
     const needed = getRequiredBlocks(input.date, input.slotId);
 
-    if (needed.some((block) => occupied.has(block))) {
+    if (slotOverride?.state !== "enabled" && needed.some((block) => occupied.has(block))) {
       return {
         ok: false,
         status: 409,

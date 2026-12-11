@@ -7,14 +7,31 @@ import { ArrowRight, Phone, X } from "lucide-react";
 import { site } from "@/lib/site-data";
 import { goldButtonClass } from "@/lib/ui";
 
+const PROMO_STORAGE_KEY = "bk_promo_dismissed";
+
 export function PromoPopup() {
   const [isOpen, setIsOpen] = useState(false);
 
+  const dismiss = () => {
+    setIsOpen(false);
+    try {
+      window.sessionStorage.setItem(PROMO_STORAGE_KEY, "1");
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
   useEffect(() => {
-    // Open immediately on mount with a smooth slight delay for entrance animation
+    try {
+      if (window.sessionStorage.getItem(PROMO_STORAGE_KEY) === "1") return;
+    } catch {
+      // Ignore
+    }
+    if (window.location.hash && window.location.hash !== "#home") return;
+
     const timer = setTimeout(() => {
       setIsOpen(true);
-    }, 400);
+    }, 350);
 
     return () => clearTimeout(timer);
   }, []);
@@ -22,13 +39,12 @@ export function PromoPopup() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setIsOpen(false);
+        dismiss();
       }
     };
 
     if (isOpen) {
       window.addEventListener("keydown", handleKeyDown);
-      // Optional: Prevent background scrolling while modal is open
       document.body.style.overflow = "hidden";
     }
 
@@ -47,19 +63,19 @@ export function PromoPopup() {
       aria-label="Special Event Package Promotion"
       className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5"
     >
-      {/* Dark backdrop with blur */}
+      {/* Dark backdrop */}
       <div
-        onClick={() => setIsOpen(false)}
-        className="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity duration-300 animate-in fade-in"
+        onClick={dismiss}
+        className="fixed inset-0 bg-black/80"
       />
 
       {/* Modal Dialog Content */}
-      <div className="relative z-10 w-full max-w-lg overflow-hidden rounded-3xl border-2 border-gold/50 bg-forest-deep shadow-2xl transition-all duration-300 animate-in zoom-in-95 max-h-[92vh] flex flex-col">
+      <div className="relative z-10 w-full max-w-lg overflow-hidden rounded-3xl border-2 border-gold/50 bg-forest-deep shadow-2xl max-h-[92vh] flex flex-col">
         {/* Close Button */}
         <button
           type="button"
-          onClick={() => setIsOpen(false)}
-          className="absolute top-3 right-3 z-20 flex size-9 items-center justify-center rounded-full bg-black/60 text-ivory/90 backdrop-blur-md transition hover:bg-gold hover:text-forest-deep focus:outline-none focus:ring-2 focus:ring-gold"
+          onClick={dismiss}
+          className="absolute top-3 right-3 z-20 flex size-9 items-center justify-center rounded-full bg-black/75 text-ivory/90 transition hover:bg-gold hover:text-forest-deep focus:outline-none focus:ring-2 focus:ring-gold"
           aria-label="Close promotion popup"
         >
           <X className="size-5" />
@@ -71,7 +87,6 @@ export function PromoPopup() {
             src="/images/promo-banner.jpg"
             alt="Budzet Kalyanam - Sri Seetha Ramar Thirumana Mandapam - Package at Rs 1.00 Lakh"
             fill
-            priority
             sizes="(max-width: 640px) 100vw, 512px"
             className="object-contain"
           />
@@ -88,7 +103,7 @@ export function PromoPopup() {
           </a>
           <Link
             href="/#book"
-            onClick={() => setIsOpen(false)}
+            onClick={dismiss}
             className={`${goldButtonClass} !py-2.5 !px-5 text-xs font-bold`}
           >
             Check Dates / Book Online

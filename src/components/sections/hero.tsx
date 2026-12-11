@@ -49,7 +49,7 @@ export function Hero() {
 
       <div className={`${containerClass} relative z-10`}>
         <div className="max-w-4xl">
-          <div className="inline-flex items-center gap-3 rounded-full border border-gold-soft/30 bg-forest-deep/40 px-4 py-2 backdrop-blur-sm">
+          <div className="inline-flex items-center gap-3 rounded-full border border-gold-soft/30 bg-forest-deep/75 px-4 py-2">
             <Sparkles className="size-4 text-gold-soft" aria-hidden="true" />
             <span className="text-xs font-semibold tracking-[0.22em] text-gold-soft uppercase sm:text-sm">
               Concept · Budzet Kalyanam
@@ -59,25 +59,25 @@ export function Hero() {
             - Bridges the gap between dream weddings and affordability, making memorable celebrations accessible for every budget.
           </h1>
 
-          <div className="mt-5 max-w-2xl rounded-2xl border border-gold/35 bg-forest-deep/75 p-5 shadow-lux backdrop-blur-md sm:p-6">
+          <div className="mt-5 max-w-2xl rounded-2xl border border-gold/35 bg-forest-deep/90 p-5 shadow-lux sm:p-6">
             <p className="text-sm leading-7 text-ivory/90 sm:text-base text-justify">
               Modern weddings have increasingly become an expensive affair, often placing heavy financial stress on families. At Budzet Kalyanam, we believe a joyful, dignified celebration should always come with peace of mind. That’s why we created flexible, budget-friendly wedding packages tailored around your exact needs and financial comfort—handling the essentials with care so memorable celebrations become truly accessible to everyone.
             </p>
           </div>
 
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="/#package" className={goldButtonClass}>
+            <a href="#package" className={goldButtonClass}>
               Explore Packages &amp; Pricing
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-            </Link>
-            <Link href="/#menu" className={darkOutlineButtonClass}>
+            </a>
+            <a href="#menu" className={darkOutlineButtonClass}>
               <UtensilsCrossed className="size-4" aria-hidden="true" />
               View Food Menus
-            </Link>
-            <Link href="/#book" className={darkOutlineButtonClass}>
+            </a>
+            <a href="#book" className={darkOutlineButtonClass}>
               <CalendarCheck className="size-4" aria-hidden="true" />
               Book &amp; Timings
-            </Link>
+            </a>
             <a href="#location" className={darkOutlineButtonClass}>
               <Navigation className="size-4" aria-hidden="true" />
               Location
@@ -85,28 +85,43 @@ export function Hero() {
           </div>
 
           {/* 5-Step Easy Booking Flow in One Line */}
-          <div className="mt-8 rounded-2xl border border-gold/25 bg-forest-deep/80 p-3 backdrop-blur-md">
+          <div className="mt-8 rounded-2xl border border-gold/25 bg-forest-deep/90 p-3">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
               {[
-                { step: "Step 1", label: "Find Availability", href: "/#availability" },
-                { step: "Step 2", label: "Select Package", href: "/#package" },
-                { step: "Step 3", label: "Select Add-Ons", href: "/#package" },
+                { step: "Step 1", label: "Find Availability", href: "#availability" },
+                { step: "Step 2", label: "Select Package", href: "#package" },
+                { step: "Step 3", label: "Select Add-Ons", href: "#package" },
                 { step: "Step 4", label: "Review Cart", href: "/book" },
                 { step: "Step 5", label: "Payment Checkout & Info", href: "/book" },
-              ].map((item) => (
-                <Link
-                  key={item.step}
-                  href={item.href}
-                  className="flex items-center gap-2 rounded-xl border border-gold/20 bg-black/25 px-3 py-2 text-left transition hover:border-gold hover:bg-gold/15"
-                >
-                  <span className="shrink-0 rounded-md bg-gold/20 px-2 py-0.5 font-mono text-[11px] font-bold text-gold-soft">
-                    {item.step}
-                  </span>
-                  <span className="text-xs font-semibold text-ivory leading-tight">
-                    {item.label}
-                  </span>
-                </Link>
-              ))}
+              ].map((item) =>
+                item.href.startsWith("#") ? (
+                  <a
+                    key={item.step}
+                    href={item.href}
+                    className="flex items-center gap-2 rounded-xl border border-gold/20 bg-black/25 px-3 py-2 text-left transition hover:border-gold hover:bg-gold/15"
+                  >
+                    <span className="shrink-0 rounded-md bg-gold/20 px-2 py-0.5 font-mono text-[11px] font-bold text-gold-soft">
+                      {item.step}
+                    </span>
+                    <span className="text-xs font-semibold text-ivory leading-tight">
+                      {item.label}
+                    </span>
+                  </a>
+                ) : (
+                  <Link
+                    key={item.step}
+                    href={item.href}
+                    className="flex items-center gap-2 rounded-xl border border-gold/20 bg-black/25 px-3 py-2 text-left transition hover:border-gold hover:bg-gold/15"
+                  >
+                    <span className="shrink-0 rounded-md bg-gold/20 px-2 py-0.5 font-mono text-[11px] font-bold text-gold-soft">
+                      {item.step}
+                    </span>
+                    <span className="text-xs font-semibold text-ivory leading-tight">
+                      {item.label}
+                    </span>
+                  </Link>
+                ),
+              )}
             </div>
           </div>
         </div>

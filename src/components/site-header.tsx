@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Flower2, Menu, Phone, ShoppingCart, User, X } from "lucide-react";
-import { useCart } from "@/components/cart-provider";
+import { getLeadGreeting, useCart } from "@/components/cart-provider";
 import { navLinks, site } from "@/lib/site-data";
 import { containerClass } from "@/lib/ui";
 
@@ -25,10 +25,23 @@ export function SiteHeader() {
   const profileInitials = getInitials(leadSession?.name);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
+    let rafId = 0;
+    const updateScrolled = () => {
+      rafId = 0;
+      const next = window.scrollY > 40;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateScrolled);
+      }
+    };
+    updateScrolled();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
@@ -45,42 +58,37 @@ export function SiteHeader() {
     handleHash();
     window.addEventListener("hashchange", handleHash);
 
-    // Track active section on the single-page home view
-    if (pathname === "/") {
+    if (pathname === "/" && typeof IntersectionObserver !== "undefined") {
       const sectionIds = [
-        "contact",
-        "location",
-        "events",
-        "menu",
-        "package",
-        "availability",
-        "gallery",
-        "about",
         "home",
+        "about",
+        "gallery",
+        "availability",
+        "package",
+        "menu",
+        "events",
+        "location",
+        "contact",
       ];
-
-      const handleScrollSpy = () => {
-        if (window.scrollY < 160) {
-          setActiveHash("#home");
-          return;
-        }
-        for (const id of sectionIds) {
-          const el = document.getElementById(id);
-          if (el) {
-            const rect = el.getBoundingClientRect();
-            if (rect.top <= 180) {
-              setActiveHash(`#${id}`);
-              return;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              setActiveHash(`#${entry.target.id}`);
             }
           }
-        }
-      };
+        },
+        { rootMargin: "-25% 0px -65% 0px", threshold: 0 },
+      );
 
-      handleScrollSpy();
-      window.addEventListener("scroll", handleScrollSpy, { passive: true });
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      }
+
       return () => {
         window.removeEventListener("hashchange", handleHash);
-        window.removeEventListener("scroll", handleScrollSpy);
+        observer.disconnect();
       };
     }
 
@@ -89,12 +97,29 @@ export function SiteHeader() {
     };
   }, [pathname]);
 
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    setOpen(false);
+    if (pathname === "/" && href.startsWith("/#")) {
+      const hashId = href.slice(2);
+      const target = document.getElementById(hashId);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "auto", block: "start" });
+        setActiveHash(`#${hashId}`);
+        window.history.replaceState(null, "", href);
+      }
+    }
+  };
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 print:hidden ${
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 print:hidden ${
         scrolled
-          ? "border-b border-gold/20 bg-ivory/95 shadow-[0_8px_30px_-20px_rgba(18,55,46,0.5)] backdrop-blur-xl"
-          : "border-b border-white/10 bg-forest-deep/80 backdrop-blur-md lg:bg-transparent"
+          ? "border-b border-gold/20 bg-ivory shadow-[0_8px_24px_-18px_rgba(18,55,46,0.45)]"
+          : "border-b border-white/10 bg-forest-deep/90 lg:bg-forest-deep/70"
       }`}
     >
       <div className="mx-auto flex h-[76px] w-full max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -153,7 +178,8 @@ export function SiteHeader() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative whitespace-nowrap text-[13px] 2xl:text-sm font-medium tracking-wide transition-colors duration-300 after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:transition-all after:duration-300 ${
+                onClick={(e) => handleNavClick(e, link.href)}
+                className={`relative whitespace-nowrap text-[13px] 2xl:text-sm font-medium tracking-wide transition-colors duration-200 after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:transition-all after:duration-200 ${
                   isActive
                     ? "text-gold-soft font-semibold after:w-full after:bg-gold"
                     : scrolled
@@ -209,8 +235,11 @@ export function SiteHeader() {
               <span className="grid size-6 place-items-center rounded-full bg-gold text-[10px] font-extrabold text-forest-deep">
                 {profileInitials || <User className="size-3.5" />}
               </span>
-              <span className="hidden sm:inline max-w-[90px] truncate">
-                {leadSession.name.split(" ")[0] || "Profile"}
+              <span className="hidden sm:inline max-w-[140px] truncate">
+                {getLeadGreeting({
+                  ...leadSession,
+                  name: leadSession.name.split(" ")[0] || "Profile",
+                }).replace(/!$/, "")}
               </span>
             </button>
           )}
@@ -251,7 +280,7 @@ export function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
-              onClick={() => setOpen(false)}
+              onClick={(e) => handleNavClick(e, link.href)}
               tabIndex={open ? 0 : -1}
               className="border-b border-gold/10 py-3 font-display text-xl font-semibold text-forest transition-colors hover:text-gold-deep"
             >

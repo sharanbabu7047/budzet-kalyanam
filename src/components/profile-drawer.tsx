@@ -13,7 +13,7 @@ import {
   User,
   X,
 } from "lucide-react";
-import { useCart } from "@/components/cart-provider";
+import { getLeadGreeting, useCart } from "@/components/cart-provider";
 import type { StoredBooking } from "@/lib/bookings-store";
 
 function getInitials(name?: string): string {
@@ -92,7 +92,7 @@ export function ProfileDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-[105] flex justify-end bg-black/55 backdrop-blur-xs print:hidden"
+      className="fixed inset-0 z-[105] flex justify-end bg-black/60 print:hidden"
       role="dialog"
       aria-modal="true"
       aria-label="Customer Profile & Previous Bookings"
@@ -106,10 +106,11 @@ export function ProfileDrawer() {
             </div>
             <div>
               <h2 className="font-display text-xl font-bold leading-tight">
-                {leadSession.name}
+                {getLeadGreeting(leadSession)}
               </h2>
               <p className="text-xs font-mono text-gold-soft">
-                ID: {bookingId || leadSession.loginId}
+                ID: {bookingId || leadSession.loginId} ·{" "}
+                {leadSession.isReturningUser ? "Registered Account" : "New Member"}
               </p>
             </div>
           </div>

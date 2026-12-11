@@ -9,6 +9,7 @@ import {
   Droplets,
   Flame,
   Leaf,
+  Lock,
   Phone,
   Plus,
   ShoppingCart,
@@ -55,13 +56,14 @@ export function Lunch() {
     setMenuOptionSelection,
     cartAddOnIds,
     toggleAddOnInCart,
+    isLoggedIn,
   } = useCart();
 
   const lockedPackage = packageAdded ? (selectedPackageCode ?? selectedSlotId) : null;
   const isHallOnlyD = lockedPackage === "D";
   const allowedMealPlans = getAllowedMealPlansForSlot(lockedPackage);
   const allowedTabs: MenuTab[] = (
-    ["breakfast", "lunch", "dinner", "north-indian"] as MenuTab[]
+    ["breakfast", "north-indian", "lunch", "dinner"] as MenuTab[]
   ).filter((t) => allowedMealPlans.includes(TAB_TO_MEAL[t]));
   const effectiveTab: MenuTab = allowedTabs.includes(activeTab)
     ? activeTab
@@ -105,7 +107,7 @@ export function Lunch() {
   };
 
   const renderMenuItems = (items: MenuItemEntry[], menuName: MealPlanName) => (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-3.5 md:grid-cols-2">
       {items.map((item, index) => {
         const linkedAddOn = item.addOnId
           ? addOns.find((a) => a.id === item.addOnId)
@@ -115,42 +117,62 @@ export function Lunch() {
           : false;
         const optionKey = `${menuName} — ${item.name}`;
         const pickedOption = menuOptionSelections[optionKey];
+        const hasChoices =
+          Boolean(item.selectableOptions && item.selectableOptions.length > 0);
+        const spanFull = items.length % 2 === 1 && index === items.length - 1;
 
         return (
           <div
             key={item.name}
-            className="flex flex-col justify-between gap-2.5 rounded-xl border border-gold/25 bg-white p-3.5 transition duration-300 hover:border-gold hover:shadow-md"
+            className={`flex flex-col justify-between gap-3 rounded-2xl border p-4 sm:p-5 transition duration-300 ${
+              spanFull ? "md:col-span-2" : ""
+            } ${
+              pickedOption || addOnAdded
+                ? "border-gold/70 bg-white shadow-md ring-1 ring-gold/30"
+                : hasChoices
+                  ? "border-gold/35 bg-gradient-to-br from-white to-cream/40 hover:border-gold hover:shadow-sm"
+                  : "border-gold/20 bg-white hover:border-gold/50 hover:shadow-sm"
+            }`}
           >
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="grid size-8 shrink-0 place-items-center rounded-full border border-gold/30 bg-cream font-display text-xs font-bold text-gold-deep">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start gap-3.5 min-w-0">
+                <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl border border-gold/30 bg-cream font-display text-xs font-bold text-gold-deep">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <p className="text-[15px] font-bold text-forest leading-snug">
-                  {item.name}
-                </p>
+                <div className="min-w-0">
+                  <p className="font-display text-lg font-bold text-forest leading-snug">
+                    {item.name}
+                  </p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                    {item.description}
+                  </p>
+                </div>
               </div>
+
               {linkedAddOn && (
                 <button
                   type="button"
                   onClick={() => toggleAddOnInCart(linkedAddOn.id)}
-                  className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase transition ${
+                  className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider transition ${
                     addOnAdded
-                      ? "bg-forest text-gold-soft"
+                      ? "bg-forest text-gold-soft shadow-sm"
                       : "border border-gold/40 bg-cream text-forest hover:bg-gold hover:text-forest-deep"
                   }`}
                 >
                   {addOnAdded
                     ? "Added ✓"
                     : linkedAddOn.id === "water-bottle"
-                      ? "+ ₹10/ea"
+                      ? "+ ₹10 / Bottle"
                       : "+ Add (TBA)"}
                 </button>
               )}
             </div>
 
-            {item.selectableOptions && item.selectableOptions.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 border-t border-gold/15 pt-2">
+            {hasChoices && item.selectableOptions && (
+              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-gold/20 bg-cream/60 px-3 py-2.5">
+                <span className="text-[11px] font-bold tracking-wider text-gold-deep uppercase">
+                  Choose:
+                </span>
                 {item.selectableOptions.map((opt) => {
                   const chosen = pickedOption === opt;
                   return (
@@ -160,14 +182,14 @@ export function Lunch() {
                       onClick={() =>
                         handlePickMenuOption(menuName, item.name, opt)
                       }
-                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
+                      className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold transition ${
                         chosen
-                          ? "bg-forest text-gold-soft ring-1 ring-gold/50"
-                          : "border border-gold/30 bg-cream/80 text-forest hover:bg-gold/20"
+                          ? "bg-forest text-gold-soft shadow-sm ring-1 ring-gold/50"
+                          : "border border-gold/30 bg-white text-forest hover:border-gold hover:bg-gold/15"
                       }`}
                     >
                       {chosen ? (
-                        <Check className="size-3" />
+                        <Check className="size-3.5" />
                       ) : (
                         <Plus className="size-3 text-gold-deep" />
                       )}
@@ -321,6 +343,21 @@ export function Lunch() {
         </Reveal>
 
         {/* Package-Filtered Menu Tabs (Based on selected Package A / B / C / D) */}
+        {!isLoggedIn && (
+          <div className="mt-5 mx-auto max-w-3xl flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-semibold text-amber-950">
+            <span className="inline-flex items-center gap-1.5">
+              <Lock className="size-3.5 text-amber-700" />
+              Browse menus below — Login in Availability first to add dishes or food add-ons to your Cart.
+            </span>
+            <Link
+              href="/#availability"
+              className="rounded-full bg-forest px-3.5 py-1 text-[11px] font-bold text-gold-soft uppercase hover:bg-forest-deep"
+            >
+              Login to Select ↑
+            </Link>
+          </div>
+        )}
+
         {lockedPackage && (
           <div className="mt-5 mx-auto max-w-3xl rounded-full border border-gold/35 bg-white/90 px-4 py-2 text-center text-xs font-semibold text-forest shadow-sm">
             {lockedPackage === "A" && (
@@ -330,17 +367,21 @@ export function Lunch() {
             )}
             {lockedPackage === "B" && (
               <>
-                Showing <strong>Dinner Menus (South Indian &amp; North Indian)</strong> for Package B.
+                Showing <strong>Dinner Menu</strong> included in Package B.
               </>
             )}
             {lockedPackage === "C" && (
               <>
-                Showing all menus (<strong>Breakfast, Lunch &amp; Dinner</strong>) included in Package C.
+                Showing all 4 menus (<strong>Breakfast, North Indian, Lunch &amp; Dinner</strong>) included in Package C.
               </>
             )}
             {lockedPackage === "D" && (
               <>
-                <strong>Package D is Hall Rent Only</strong> — No included meal plan is bundled. Use Venue &amp; Food Add-Ons above for optional arrangements.
+                <strong>Package D is Hall Rent Only</strong> — All 4 Food Menus are available in a dedicated section under{" "}
+                <Link href="/#package" className="underline font-bold text-gold-deep">
+                  Package D Add-Ons ↑
+                </Link>
+                .
               </>
             )}
           </div>
@@ -348,62 +389,40 @@ export function Lunch() {
 
         {!isHallOnlyD && (
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-            {allowedTabs.includes("breakfast") && (
-              <button
-                type="button"
-                onClick={() => setActiveTab("breakfast")}
-                className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider transition ${
-                  effectiveTab === "breakfast"
-                    ? "bg-forest text-gold-soft shadow-md border border-gold/40"
-                    : "bg-ivory text-forest hover:bg-white border border-gold/20"
-                }`}
-              >
-                <Coffee className="size-4" />
-                Breakfast ({breakfastMenu.length})
-              </button>
-            )}
-            {allowedTabs.includes("lunch") && (
-              <button
-                type="button"
-                onClick={() => setActiveTab("lunch")}
-                className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider transition ${
-                  effectiveTab === "lunch"
-                    ? "bg-forest text-gold-soft shadow-md border border-gold/40"
-                    : "bg-ivory text-forest hover:bg-white border border-gold/20"
-                }`}
-              >
-                <Sun className="size-4" />
-                Lunch ({lunchMenu.length})
-              </button>
-            )}
-            {allowedTabs.includes("dinner") && (
-              <button
-                type="button"
-                onClick={() => setActiveTab("dinner")}
-                className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider transition ${
-                  effectiveTab === "dinner"
-                    ? "bg-forest text-gold-soft shadow-md border border-gold/40"
-                    : "bg-ivory text-forest hover:bg-white border border-gold/20"
-                }`}
-              >
-                <UtensilsCrossed className="size-4" />
-                Dinner ({dinnerMenu.length})
-              </button>
-            )}
-            {allowedTabs.includes("north-indian") && (
-              <button
-                type="button"
-                onClick={() => setActiveTab("north-indian")}
-                className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider transition ${
-                  effectiveTab === "north-indian"
-                    ? "bg-forest text-gold-soft shadow-md border border-gold/40"
-                    : "bg-ivory text-forest hover:bg-white border border-gold/20"
-                }`}
-              >
-                <Sparkles className="size-4" />
-                {lockedPackage === "B" ? "North Indian Dinner" : "North Indian"} ({northIndianMenu.length})
-              </button>
-            )}
+            {allowedTabs.map((tab) => {
+              const active = effectiveTab === tab;
+              const tabLabel =
+                tab === "breakfast"
+                  ? `Breakfast (${breakfastMenu.length})`
+                  : tab === "north-indian"
+                    ? `North Indian (${northIndianMenu.length})`
+                    : tab === "lunch"
+                      ? `Lunch (${lunchMenu.length})`
+                      : `Dinner (${dinnerMenu.length})`;
+              const Icon =
+                tab === "breakfast"
+                  ? Coffee
+                  : tab === "north-indian"
+                    ? Sparkles
+                    : tab === "lunch"
+                      ? Sun
+                      : UtensilsCrossed;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setActiveTab(tab)}
+                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider transition ${
+                    active
+                      ? "bg-forest text-gold-soft shadow-md border border-gold/40"
+                      : "bg-ivory text-forest hover:bg-white border border-gold/20"
+                  }`}
+                >
+                  <Icon className="size-4" />
+                  {tabLabel}
+                </button>
+              );
+            })}
           </div>
         )}
 
@@ -421,43 +440,48 @@ export function Lunch() {
                 )}
 
                 <div>
-                  <h4 className="text-sm font-bold tracking-wider text-gold-deep uppercase mb-4">
-                    Breakfast Menu Items (Click Any OR Choice to Add to Cart):
-                  </h4>
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                    <h4 className="text-xs sm:text-sm font-bold tracking-wider text-gold-deep uppercase">
+                      Breakfast Menu Items · Click Any Option Below to Customize Your Cart
+                    </h4>
+                    <span className="rounded-full bg-cream border border-gold/30 px-3 py-0.5 text-[11px] font-semibold text-forest">
+                      10 Items · 300 Guests Included
+                    </span>
+                  </div>
                   {renderMenuItems(breakfastMenu, "Breakfast Menu")}
                 </div>
 
                 {/* Package A: Optional Lunch Menu Add-On Card */}
                 {(!lockedPackage || lockedPackage === "A") && (
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-gold/35 bg-white p-5 shadow-sm">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border-2 border-gold/40 bg-gradient-to-r from-cream/90 via-white to-cream/70 p-5 sm:p-6 shadow-sm">
                     <div>
-                      <span className="inline-block rounded-full bg-gold/20 px-3 py-0.5 text-[11px] font-bold uppercase text-gold-deep">
+                      <span className="inline-block rounded-full bg-forest px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-gold-soft">
                         Package A Add-On · Price TBA
                       </span>
-                      <h5 className="font-display mt-1.5 text-xl font-bold text-forest">
-                        Add Lunch Menu to Morning Package A
+                      <h5 className="font-display mt-2 text-2xl font-bold text-forest">
+                        Add Full Lunch Menu to Morning Package A
                       </h5>
-                      <p className="mt-0.5 text-xs text-muted">
-                        Need traditional South Indian Banana Leaf Lunch after Breakfast? Add the Lunch Add-On (Price TBA) to your cart.
+                      <p className="mt-1 text-xs sm:text-sm text-muted">
+                        Need traditional South Indian Banana Leaf Lunch after Breakfast? Add the Lunch Add-On (Price TBA) directly to your cart.
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => toggleAddOnInCart("lunch-addon")}
-                      className={`shrink-0 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition ${
+                      className={`shrink-0 whitespace-nowrap inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-bold uppercase tracking-wider shadow-sm transition ${
                         lunchAddOnSelected
-                          ? "bg-forest text-gold-soft"
-                          : "border border-gold/40 bg-cream text-forest hover:bg-gold hover:text-forest-deep"
+                          ? "bg-forest text-gold-soft ring-2 ring-gold/40"
+                          : "bg-gold text-forest-deep hover:bg-gold-soft"
                       }`}
                     >
                       {lunchAddOnSelected ? (
                         <>
-                          <Check className="size-3.5" />
+                          <Check className="size-4" />
                           Lunch Add-On in Cart
                         </>
                       ) : (
                         <>
-                          <Plus className="size-3.5" />
+                          <Plus className="size-4" />
                           Add Lunch Menu (TBA)
                         </>
                       )}

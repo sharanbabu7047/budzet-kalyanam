@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -241,6 +242,12 @@ export default function EnquiriesDbPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/admin"
+              className="inline-flex items-center gap-2 rounded-full bg-forest px-4 py-2.5 text-xs font-bold text-gold-soft uppercase hover:bg-forest-deep"
+            >
+              Open Full Admin Portal (/admin)
+            </Link>
             <button
               type="button"
               onClick={() => void loadAll(tab)}
