@@ -182,9 +182,11 @@ export async function requestOtpForLead(input: {
   guests: string;
   preferredBookingId?: string;
   autoVerify?: boolean;
+  fixedOtp?: string;
 }): Promise<{ lead: PublicLeadProfile; otpCode: string }> {
   const normalizedPhone = normalizePhone(input.phone);
-  const otpCode = String(Math.floor(100000 + Math.random() * 900000));
+  const otpCode =
+    input.fixedOtp ?? String(Math.floor(100000 + Math.random() * 900000));
   const now = new Date().toISOString();
   const otpExpiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString();
 

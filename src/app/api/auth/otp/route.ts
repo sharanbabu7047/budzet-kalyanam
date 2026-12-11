@@ -191,7 +191,6 @@ export async function POST(request: NextRequest) {
       ? String(body.bookingId).trim()
       : undefined;
 
-    const requireOtp = process.env.REQUIRE_OTP_VERIFICATION === "true";
     const hasSmsProvider = Boolean(
       process.env.FAST2SMS_API_KEY ||
         (process.env.MSG91_AUTH_KEY && process.env.MSG91_TEMPLATE_ID) ||
@@ -200,8 +199,7 @@ export async function POST(request: NextRequest) {
           process.env.TWILIO_FROM_NUMBER) ||
         process.env.SMS_WEBHOOK_URL,
     );
-    const trialBypass =
-      process.env.TRIAL_BYPASS_OTP === "true" || (!requireOtp && !hasSmsProvider);
+    const trialBypass = process.env.TRIAL_BYPASS_OTP === "true";
 
     const { lead, otpCode } = await requestOtpForLead({
       name,
@@ -211,6 +209,7 @@ export async function POST(request: NextRequest) {
       guests,
       preferredBookingId,
       autoVerify: trialBypass,
+      fixedOtp: !hasSmsProvider ? "123456" : undefined,
     });
 
     if (trialBypass) {
