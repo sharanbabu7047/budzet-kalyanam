@@ -188,6 +188,9 @@ export function AvailabilityGate() {
         error?: string;
       };
       if (!res.ok) {
+        if (res.status === 401) {
+          void logoutLead();
+        }
         setAvailabilityError(data.error || "Unable to check availability.");
         return;
       }
@@ -309,7 +312,7 @@ export function AvailabilityGate() {
               <div className="mb-6 flex items-start gap-3 rounded-2xl border border-gold/30 bg-cream/70 p-4 text-sm text-forest">
                 <Lock className="mt-0.5 size-4 shrink-0 text-gold-deep" />
                 <p>
-                  Enter your name, mobile number, occasion, and guest count to receive your Booking / Login ID and check live date availability. (Trial Mode: instant verification active.)
+                  Enter your Name, Mobile Number, Email ID, Occasion, and Guest count to receive a 6-digit OTP and unlock live date availability.
                 </p>
               </div>
 
@@ -455,8 +458,7 @@ export function AvailabilityGate() {
                         </>
                       ) : (
                         <>
-                          6-digit OTP generated for <strong>{phone}</strong>. Check the Next.js server terminal or{" "}
-                          <code>data/leads.json</code> to read the code until SMS keys are added.
+                          Demo Mode: Enter OTP <strong className="font-mono">123456</strong> below for <strong>{phone}</strong> to verify and unlock live date availability.
                         </>
                       )}
                     </p>

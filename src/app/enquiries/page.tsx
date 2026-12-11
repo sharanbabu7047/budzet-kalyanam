@@ -1,14 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
   Download,
+  Lock,
+  LogOut,
   Mail,
   PhoneCall,
   Receipt,
   RefreshCw,
+  ShieldCheck,
   Users,
 } from "lucide-react";
 import type { StoredBooking } from "@/lib/bookings-store";
@@ -39,12 +42,54 @@ function formatInr(amount: number): string {
   return `₹${amount.toLocaleString("en-IN")}`;
 }
 
+const ADMIN_USER = "admin";
+const ADMIN_PASS = "admin@123";
+const ADMIN_SESSION_KEY = "bk_admin_authenticated";
+
 export default function EnquiriesDbPage() {
+  const [isAdminAuth, setIsAdminAuth] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    try {
+      return sessionStorage.getItem(ADMIN_SESSION_KEY) === "true";
+    } catch {
+      return false;
+    }
+  });
+  const [adminUser, setAdminUser] = useState("");
+  const [adminPass, setAdminPass] = useState("");
+  const [adminError, setAdminError] = useState<string | null>(null);
+
   const [tab, setTab] = useState<DbTab>("bookings");
   const [leadsData, setLeadsData] = useState<LeadsApiResponse | null>(null);
   const [bookingsData, setBookingsData] = useState<BookingsApiResponse | null>(null);
   const [inquiriesData, setInquiriesData] = useState<InquiriesApiResponse | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const handleAdminLogin = (e: FormEvent) => {
+    e.preventDefault();
+    if (adminUser.trim() === ADMIN_USER && adminPass === ADMIN_PASS) {
+      setIsAdminAuth(true);
+      setAdminError(null);
+      try {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, "true");
+      } catch {
+        // Ignore storage errors
+      }
+      return;
+    }
+    setAdminError("Invalid Admin Username or Password.");
+  };
+
+  const handleAdminLogout = () => {
+    setIsAdminAuth(false);
+    setAdminUser("");
+    setAdminPass("");
+    try {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   const loadAll = useCallback(async (currentTab: DbTab) => {
     setLoading(true);
@@ -70,6 +115,7 @@ export default function EnquiriesDbPage() {
   }, []);
 
   useEffect(() => {
+    if (!isAdminAuth) return;
     let active = true;
     const leadFilter = tab === "incomplete" ? "incomplete" : "all";
     Promise.all([
@@ -95,12 +141,87 @@ export default function EnquiriesDbPage() {
     return () => {
       active = false;
     };
-  }, [tab]);
+  }, [tab, isAdminAuth]);
 
   const csvHref =
     tab === "bookings"
       ? "/api/bookings?format=csv"
       : `/api/leads?filter=${tab === "incomplete" ? "incomplete" : "all"}&format=csv`;
+
+  if (!isAdminAuth) {
+    return (
+      <div className="min-h-screen bg-ivory pt-28 pb-20">
+        <div className={`${containerClass} flex justify-center`}>
+          <div className="w-full max-w-md overflow-hidden rounded-3xl border border-gold/30 bg-white shadow-lux">
+            <div className="border-b border-gold/20 bg-forest px-6 py-5 text-ivory">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/20 px-3 py-1 text-[11px] font-bold tracking-wider text-gold-soft uppercase">
+                <Lock className="size-3.5" />
+                Admin Portal
+              </span>
+              <h1 className="font-display mt-2 text-2xl font-bold">
+                Management Database Login
+              </h1>
+              <p className="mt-1 text-xs text-ivory/75">
+                Sign in with your administrator credentials to view customer OTP logins, availability checks, and bookings.
+              </p>
+            </div>
+
+            <form onSubmit={handleAdminLogin} className="space-y-4 p-6">
+              <div>
+                <label
+                  htmlFor="admin-user"
+                  className="block text-xs font-semibold tracking-wide text-forest uppercase"
+                >
+                  Admin Username *
+                </label>
+                <input
+                  id="admin-user"
+                  type="text"
+                  required
+                  placeholder="admin"
+                  value={adminUser}
+                  onChange={(e) => setAdminUser(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-gold/30 bg-ivory px-4 py-3 text-sm text-ink focus:border-gold focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="admin-pass"
+                  className="block text-xs font-semibold tracking-wide text-forest uppercase"
+                >
+                  Password *
+                </label>
+                <input
+                  id="admin-pass"
+                  type="password"
+                  required
+                  placeholder="Enter admin password"
+                  value={adminPass}
+                  onChange={(e) => setAdminPass(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-gold/30 bg-ivory px-4 py-3 text-sm text-ink focus:border-gold focus:outline-none"
+                />
+              </div>
+
+              {adminError && (
+                <div className="rounded-xl border border-maroon/30 bg-maroon/5 p-3 text-xs font-semibold text-maroon">
+                  {adminError}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-forest px-6 text-xs font-bold tracking-wider text-gold-soft uppercase shadow-md transition hover:bg-forest-deep"
+              >
+                <ShieldCheck className="size-4" />
+                Sign In to Admin Portal
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-ivory pt-28 pb-20">
@@ -135,6 +256,14 @@ export default function EnquiriesDbPage() {
               <Download className="size-3.5" />
               Export {tab === "bookings" ? "Orders" : "Leads"} CSV
             </a>
+            <button
+              type="button"
+              onClick={handleAdminLogout}
+              className="inline-flex items-center gap-2 rounded-full border border-maroon/30 bg-white px-4 py-2.5 text-xs font-bold text-maroon hover:bg-maroon/5"
+            >
+              <LogOut className="size-3.5" />
+              Logout
+            </button>
           </div>
         </div>
 
