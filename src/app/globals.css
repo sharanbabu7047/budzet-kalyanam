@@ -25,7 +25,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
 }
 
@@ -109,11 +108,10 @@ body {
 
 .reveal {
   opacity: 0;
-  transform: translateY(26px);
+  transform: translateY(10px);
   transition:
-    opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {

@@ -9,6 +9,7 @@ import {
   Clock3,
   Flame,
   Info,
+  Lock,
   Music,
   PartyPopper,
   Phone,
@@ -26,10 +27,13 @@ import {
   depositPolicy,
   eventPackages,
   getFoodAddOnsForSlot,
+  getMenuDetailsForAddOnId,
   getVenueAddOnsForOccasion,
   isCorporateOccasion,
   MAX_GUESTS,
+  occasionOptions,
   PACKAGE_D_SESSIONS,
+  packageDFullMenuAddOns,
   pricingRows,
   site,
   type AddOnItem,
@@ -55,7 +59,11 @@ export function WeddingPackage() {
     guestCount,
     setGuestCount,
     occasion,
+    setOccasion,
+    isLoggedIn,
     toggleAddOnInCart,
+    menuOptionSelections,
+    setMenuOptionSelection,
     setCartOpen,
   } = useCart();
 
@@ -63,6 +71,24 @@ export function WeddingPackage() {
   const [addOnsOpen, setAddOnsOpen] = useState(false);
   const [addOnTab, setAddOnTab] = useState<AddOnCategoryTab>("venue");
   const [termsOpen, setTermsOpen] = useState(false);
+  const [menuPreviewOverrides, setMenuPreviewOverrides] = useState<
+    Record<string, boolean>
+  >({});
+
+  const isMenuPreviewOpen = (id: string) =>
+    menuPreviewOverrides[id] ?? cartAddOnIds.includes(id);
+
+  const toggleMenuPreview = (id: string) => {
+    const nextOpen = !isMenuPreviewOpen(id);
+    setMenuPreviewOverrides((prev) => ({ ...prev, [id]: nextOpen }));
+    if (nextOpen && typeof document !== "undefined") {
+      requestAnimationFrame(() => {
+        document
+          .getElementById(`menu-preview-${id}`)
+          ?.scrollIntoView({ behavior: "auto", block: "nearest" });
+      });
+    }
+  };
 
   const activePackageCodeForDisplay: PackageCode =
     (packageAdded ? selectedPackageCode : null) ??
@@ -110,11 +136,10 @@ export function WeddingPackage() {
     return (
       <div
         key={item.id}
-        className={`flex flex-col justify-between rounded-2xl border p-5 transition ${
-          isAdded
-            ? "border-gold bg-white shadow-md ring-2 ring-gold/30"
-            : "border-gold/25 bg-ivory/95 hover:border-gold"
-        }`}
+        className={`flex flex-col justify-between rounded-2xl border p-5 transition ${isAdded
+          ? "border-gold bg-white shadow-md ring-2 ring-gold/30"
+          : "border-gold/25 bg-ivory/95 hover:border-gold"
+          }`}
       >
         <div>
           <div className="flex items-start justify-between gap-2 border-b border-gold/15 pb-3">
@@ -180,11 +205,10 @@ export function WeddingPackage() {
           <button
             type="button"
             onClick={() => toggleAddOnInCart(item.id)}
-            className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold tracking-wider uppercase transition ${
-              isAdded
-                ? "bg-forest text-gold-soft hover:bg-forest-deep"
-                : "border border-gold/40 bg-cream text-forest hover:bg-gold hover:text-forest-deep"
-            }`}
+            className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold tracking-wider uppercase transition ${isAdded
+              ? "bg-forest text-gold-soft hover:bg-forest-deep"
+              : "border border-gold/40 bg-cream text-forest hover:bg-gold hover:text-forest-deep"
+              }`}
           >
             {isAdded ? (
               <>
@@ -198,7 +222,127 @@ export function WeddingPackage() {
               </>
             )}
           </button>
+
+          {item.fullMenuAddon && (
+            <button
+              type="button"
+              onClick={() => toggleMenuPreview(item.id)}
+              className="flex w-full items-center justify-center gap-1 rounded-lg border border-gold/30 bg-white px-3 py-1.5 text-[11px] font-bold text-gold-deep uppercase tracking-wider hover:bg-cream"
+            >
+              {isMenuPreviewOpen(item.id)
+                ? "Hide Menu Items ↑"
+                : "View Menu Items ↓"}
+            </button>
+          )}
         </div>
+      </div>
+    );
+  };
+
+  const renderExpandedMenuDetails = (menuIds: string[]) => {
+    const activeIds = menuIds.filter((id) => isMenuPreviewOpen(id));
+    if (activeIds.length === 0) return null;
+
+    return (
+      <div className="space-y-4 pt-3">
+        {activeIds.map((id) => {
+          const details = getMenuDetailsForAddOnId(id);
+          if (!details) return null;
+          const isSelected = cartAddOnIds.includes(id);
+          return (
+            <div
+              key={id}
+              id={`menu-preview-${id}`}
+              className="rounded-2xl border-2 border-gold/45 bg-ivory p-4 sm:p-5 space-y-3"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gold/20 pb-2.5">
+                <div>
+                  <span className="text-[11px] font-bold tracking-wider text-gold-deep uppercase">
+                    {isSelected ? "Selected Menu in Cart ✓" : "Menu Preview"}
+                  </span>
+                  <h6 className="font-display text-lg sm:text-xl font-bold text-forest">
+                    {details.menuName} — All {details.items.length} Included Items
+                  </h6>
+                </div>
+                <span className="rounded-full bg-white border border-gold/30 px-3 py-0.5 text-[11px] font-bold text-forest">
+                  {details.items.length} Items
+                </span>
+              </div>
+
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                {details.items.map((dish, idx) => {
+                  const optKey = `${details.menuName} — ${dish.name}`;
+                  const chosenOpt = menuOptionSelections[optKey];
+                  const linkedAddOnId = dish.addOnId;
+                  const linkedAdded = linkedAddOnId
+                    ? cartAddOnIds.includes(linkedAddOnId)
+                    : false;
+
+                  return (
+                    <div
+                      key={dish.name}
+                      className="rounded-xl border border-gold/25 bg-white p-3 text-xs space-y-1.5"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-start gap-2 min-w-0">
+                          <span className="grid size-6 shrink-0 place-items-center rounded-md bg-cream font-mono text-[11px] font-bold text-gold-deep">
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          <div>
+                            <p className="font-bold text-forest leading-snug">
+                              {dish.name}
+                            </p>
+                            <p className="text-[11px] text-muted leading-snug">
+                              {dish.description}
+                            </p>
+                          </div>
+                        </div>
+                        {linkedAddOnId && (
+                          <button
+                            type="button"
+                            onClick={() => toggleAddOnInCart(linkedAddOnId)}
+                            className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${linkedAdded
+                              ? "bg-forest text-gold-soft"
+                              : "border border-gold/40 bg-cream text-forest hover:bg-gold"
+                              }`}
+                          >
+                            {linkedAdded ? "Added ✓" : "+ Add"}
+                          </button>
+                        )}
+                      </div>
+
+                      {dish.selectableOptions && dish.selectableOptions.length > 0 && (
+                        <div className="flex flex-wrap gap-1 border-t border-gold/15 pt-1.5">
+                          {(dish.selectableOptions as string[]).map((opt) => {
+                            const active = chosenOpt === opt;
+                            return (
+                              <button
+                                key={opt}
+                                type="button"
+                                onClick={() =>
+                                  setMenuOptionSelection(
+                                    optKey,
+                                    active ? null : (opt as string),
+                                  )
+                                }
+                                className={`rounded-full px-2 py-0.5 text-[10px] font-bold transition ${active
+                                  ? "bg-forest text-gold-soft"
+                                  : "border border-gold/30 bg-cream/70 text-forest hover:bg-gold/20"
+                                  }`}
+                              >
+                                {active ? `✓ ${opt}` : `+ ${opt}`}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
       </div>
     );
   };
@@ -224,8 +368,60 @@ export function WeddingPackage() {
           />
         </Reveal>
 
+        {/* Event Occasion Selector Above Packages (Syncs Live with Add-Ons) */}
+        <div className="mx-auto mt-8 max-w-4xl rounded-2xl border border-gold/35 bg-forest-deep/85 p-4 sm:p-5 text-ivory shadow-md backdrop-blur-md">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <label
+                htmlFor="package-occasion-select"
+                className="block text-xs font-bold tracking-wider text-gold-soft uppercase"
+              >
+                Select or Change Event Occasion
+              </label>
+              <p className="mt-0.5 text-xs text-ivory/75">
+                {isCorporateOccasion(occasion)
+                  ? "Corporate AV Add-Ons (Projector & Mic) are unlocked in Venue Services below."
+                  : "Venue & catering add-ons update live based on your occasion (select Corporate / Conference for Projector & Mic)."}
+              </p>
+            </div>
+            <select
+              id="package-occasion-select"
+              value={occasion}
+              onChange={(e) => {
+                const nextOcc = e.target.value;
+                setOccasion(nextOcc);
+                if (isCorporateOccasion(nextOcc)) {
+                  setAddOnsOpen(true);
+                  setAddOnTab("venue");
+                }
+              }}
+              className="rounded-xl border border-gold/45 bg-ivory px-4 py-2.5 text-sm font-semibold text-forest focus:border-gold focus:outline-none sm:min-w-[260px]"
+            >
+              {occasionOptions.map((opt) => (
+                <option key={opt} value={opt}>
+                  {opt}
+                </option>
+              ))}
+            </select>
+          </div>
+          {!isLoggedIn && (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-gold/20 pt-3 text-xs text-gold-soft">
+              <span className="inline-flex items-center gap-1.5 font-medium">
+                <Lock className="size-3.5" />
+                Login first in the Availability section to add packages &amp; add-ons to your Cart.
+              </span>
+              <Link
+                href="/#availability"
+                className="rounded-full bg-gold px-3.5 py-1 text-[11px] font-bold text-forest-deep uppercase hover:bg-gold-soft"
+              >
+                Login Now ↑
+              </Link>
+            </div>
+          )}
+        </div>
+
         {/* Package Selector Tabs (Hides unselected packages once chosen) */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           {visiblePackageTabs.map((pkg) => {
             const isSelected = currentPkg.packageCode === pkg.packageCode;
             return (
@@ -237,13 +433,14 @@ export function WeddingPackage() {
                   if (pkg.packageCode === "D") {
                     setAddOnTab("venue");
                   }
-                  addPackageToCart(pkg.packageCode, "with-ac");
+                  if (isLoggedIn) {
+                    addPackageToCart(pkg.packageCode, "with-ac");
+                  }
                 }}
-                className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider transition ${
-                  isSelected
-                    ? "bg-gold text-forest-deep shadow-md font-extrabold"
-                    : "bg-forest-deep/80 text-ivory/80 hover:bg-forest-deep hover:text-white border border-gold/25"
-                }`}
+                className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider transition ${isSelected
+                  ? "bg-gold text-forest-deep shadow-md font-extrabold"
+                  : "bg-forest-deep/80 text-ivory/80 hover:bg-forest-deep hover:text-white border border-gold/25"
+                  }`}
               >
                 {pkg.id === "package-a" && <Flame className="size-4" />}
                 {pkg.id === "package-b" && <Music className="size-4" />}
@@ -325,11 +522,10 @@ export function WeddingPackage() {
                             setAddOnTab("venue");
                             addPackageToCart("D", "with-ac", sessionKey);
                           }}
-                          className={`rounded-2xl border-2 p-5 text-left transition duration-300 ${
-                            active
-                              ? "border-gold bg-gold/25 shadow-lux ring-2 ring-gold/55"
-                              : "border-gold/50 bg-maroon-deep/50 hover:border-gold hover:bg-gold/15"
-                          }`}
+                          className={`rounded-2xl border-2 p-5 text-left transition duration-300 ${active
+                            ? "border-gold bg-gold/25 shadow-lux ring-2 ring-gold/55"
+                            : "border-gold/50 bg-maroon-deep/50 hover:border-gold hover:bg-gold/15"
+                            }`}
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-0.5 text-[11px] font-extrabold text-forest-deep uppercase">
@@ -359,11 +555,10 @@ export function WeddingPackage() {
                   <button
                     type="button"
                     onClick={() => addPackageToCart(currentPkg.packageCode, "with-ac")}
-                    className={`group relative w-full rounded-2xl border-2 p-5 sm:p-6 text-left transition duration-300 ${
-                      isCurrentPkgInCart
-                        ? "border-gold bg-gold/25 shadow-lux ring-2 ring-gold/55"
-                        : "border-gold/50 bg-maroon-deep/50 hover:border-gold hover:bg-gold/15"
-                    }`}
+                    className={`group relative w-full rounded-2xl border-2 p-5 sm:p-6 text-left transition duration-300 ${isCurrentPkgInCart
+                      ? "border-gold bg-gold/25 shadow-lux ring-2 ring-gold/55"
+                      : "border-gold/50 bg-maroon-deep/50 hover:border-gold hover:bg-gold/15"
+                      }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-gold px-3.5 py-1 text-xs font-extrabold tracking-wider text-forest-deep uppercase shadow-sm">
@@ -438,11 +633,10 @@ export function WeddingPackage() {
                     type="button"
                     onClick={() => setAddOnsOpen((prev) => !prev)}
                     aria-expanded={addOnsOpen}
-                    className={`inline-flex items-center gap-2 rounded-full border px-5 py-3 text-xs sm:text-sm font-bold tracking-wider uppercase transition ${
-                      addOnsOpen
-                        ? "border-gold bg-gold/25 text-gold-soft"
-                        : "border-gold/40 bg-black/25 text-ivory hover:bg-gold/15"
-                    }`}
+                    className={`inline-flex items-center gap-2 rounded-full border px-5 py-3 text-xs sm:text-sm font-bold tracking-wider uppercase transition ${addOnsOpen
+                      ? "border-gold bg-gold/25 text-gold-soft"
+                      : "border-gold/40 bg-black/25 text-ivory hover:bg-gold/15"
+                      }`}
                   >
                     <Plus className="size-4 text-gold-soft" />
                     Add-Ons ({cartAddOnIds.length} Selected)
@@ -470,12 +664,12 @@ export function WeddingPackage() {
                   >
                     View Cart
                   </button>
-                  <Link
-                    href="/#menu"
+                  <a
+                    href="#menu"
                     className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 px-4 py-2 text-xs font-semibold text-ivory hover:bg-white/10"
                   >
                     Select Food Menu ↓
-                  </Link>
+                  </a>
                 </div>
               </div>
 
@@ -514,23 +708,25 @@ export function WeddingPackage() {
                       <button
                         type="button"
                         onClick={() => setAddOnTab("food")}
-                        className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider transition ${
-                          effectiveAddOnTab === "food"
-                            ? "bg-forest text-gold-soft shadow-md"
-                            : "bg-white text-forest border border-gold/30 hover:bg-ivory"
-                        }`}
+                        className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider transition ${effectiveAddOnTab === "food"
+                          ? "bg-forest text-gold-soft shadow-md"
+                          : "bg-white text-forest border border-gold/30 hover:bg-ivory"
+                          }`}
                       >
                         <UtensilsCrossed className="size-4" />
-                        Food Menu ({visibleFoodAddOns.length})
+                        Food Menu (
+                        {currentPkg.packageCode === "D"
+                          ? packageDFullMenuAddOns.length + visibleFoodAddOns.length
+                          : visibleFoodAddOns.length}
+                        )
                       </button>
                       <button
                         type="button"
                         onClick={() => setAddOnTab("venue")}
-                        className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider transition ${
-                          effectiveAddOnTab === "venue"
-                            ? "bg-forest text-gold-soft shadow-md"
-                            : "bg-white text-forest border border-gold/30 hover:bg-ivory"
-                        }`}
+                        className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider transition ${effectiveAddOnTab === "venue"
+                          ? "bg-forest text-gold-soft shadow-md"
+                          : "bg-white text-forest border border-gold/30 hover:bg-ivory"
+                          }`}
                       >
                         <Sparkles className="size-4" />
                         Venue Service ({visibleVenueAddOns.length})
@@ -544,11 +740,53 @@ export function WeddingPackage() {
                     </p>
                   )}
 
-                  <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {effectiveAddOnTab === "food" && currentPkg.packageCode === "D" && (
+                    <div className="mt-6 rounded-2xl border-2 border-gold/40 bg-white/90 p-5 space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gold/20 pb-3">
+                        <div>
+                          <span className="text-[11px] font-bold tracking-wider text-gold-deep uppercase">
+                            Separate Section · Package D Catering Options
+                          </span>
+                          <h5 className="font-display text-xl font-bold text-forest">
+                            Full 4 Food Menus (Add Any Complete Menu to Cart · Price TBA)
+                          </h5>
+                        </div>
+                        <span className="rounded-full bg-cream border border-gold/30 px-3 py-0.5 text-[11px] font-bold text-forest">
+                          4 Full Menus
+                        </span>
+                      </div>
+                      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        {packageDFullMenuAddOns.map(renderAddOnItem)}
+                      </div>
+                      {renderExpandedMenuDetails(
+                        packageDFullMenuAddOns.map((m) => m.id),
+                      )}
+                    </div>
+                  )}
+
+                  {effectiveAddOnTab === "food" && currentPkg.packageCode === "D" && (
+                    <h5 className="mt-6 font-display text-lg font-bold text-forest">
+                      Individual Food &amp; Beverage Add-Ons
+                    </h5>
+                  )}
+
+                  <div
+                    className={
+                      effectiveAddOnTab === "food" && visibleFoodAddOns.length === 1
+                        ? "mt-4 grid gap-4 md:max-w-md"
+                        : "mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+                    }
+                  >
                     {(effectiveAddOnTab === "food" ? visibleFoodAddOns : visibleVenueAddOns).map(
                       renderAddOnItem,
                     )}
                   </div>
+
+                  {effectiveAddOnTab === "food" && currentPkg.packageCode === "A" && (
+                    <div className="mt-4">
+                      {renderExpandedMenuDetails(["lunch-addon"])}
+                    </div>
+                  )}
                 </div>
               )}
 

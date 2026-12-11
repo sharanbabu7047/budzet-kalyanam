@@ -43,6 +43,7 @@ export interface LeadRecord {
   missingFields: string[];
   bookingId?: string;
   specialRequests?: string;
+  isReturningUser?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -219,6 +220,7 @@ export async function requestOtpForLead(input: {
         otpCode: input.autoVerify ? undefined : otpCode,
         otpExpiresAt: input.autoVerify ? undefined : otpExpiresAt,
         otpVerified: input.autoVerify ? true : existing.otpVerified,
+        isReturningUser: true,
         status: input.autoVerify
           ? existing.status === "otp_pending" || existing.status === "completed"
             ? "logged_in"
@@ -244,6 +246,7 @@ export async function requestOtpForLead(input: {
       otpCode: input.autoVerify ? undefined : otpCode,
       otpExpiresAt: input.autoVerify ? undefined : otpExpiresAt,
       otpVerified: Boolean(input.autoVerify),
+      isReturningUser: false,
       status: input.autoVerify ? "logged_in" : "otp_pending",
       checkedDates: [],
       selectedDate: "",

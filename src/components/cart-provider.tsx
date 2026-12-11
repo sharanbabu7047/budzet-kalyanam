@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import {
   createContext,
   useCallback,
@@ -47,6 +48,11 @@ const GST_RATE = 0.18;
 
 export function formatInr(amount: number): string {
   return `₹${amount.toLocaleString("en-IN")}`;
+}
+
+export function getLeadGreeting(lead: PublicLeadProfile | null | undefined): string {
+  if (!lead) return "";
+  return lead.isReturningUser ? `Hello, ${lead.name}!` : `Welcome, ${lead.name}!`;
 }
 
 interface PersistedCartState {
@@ -125,6 +131,9 @@ interface CartContextValue {
   setCartOpen: (open: boolean) => void;
   profileOpen: boolean;
   setProfileOpen: (open: boolean) => void;
+  loginNotice: string | null;
+  clearLoginNotice: () => void;
+  isLoggedIn: boolean;
 
   activePackageSummary: {
     packageCode: PackageCode;
@@ -150,6 +159,7 @@ interface CartContextValue {
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
+  const router = useRouter();
   const [hydrated, setHydrated] = useState(false);
   const [leadSession, setLeadSessionState] = useState<PublicLeadProfile | null>(null);
   const [bookingId, setBookingId] = useState<string | null>(null);
@@ -164,16 +174,44 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [packageDSession, setPackageDSessionState] = useState<PackageDSession>("morning");
   const [selectedAcOption, setSelectedAcOption] = useState<AcOption>("with-ac");
   const [packageAdded, setPackageAdded] = useState(false);
-  const [menuSelection, setMenuSelection] = useState<MealPlanName | null>(null);
-  const [breakfastChoice, setBreakfastChoice] = useState<BreakfastChoice | null>(null);
+  const [menuSelection, setMenuSelectionState] = useState<MealPlanName | null>(null);
+  const [breakfastChoice, setBreakfastChoiceState] = useState<BreakfastChoice | null>(null);
   const [menuOptionSelections, setMenuOptionSelectionsState] = useState<Record<string, string>>({});
   const [cartAddOnIds, setCartAddOnIds] = useState<string[]>([]);
   const [addOnQuantities, setAddOnQuantities] = useState<Record<string, number>>({});
   const [cartOpen, setCartOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [loginNotice, setLoginNotice] = useState<string | null>(null);
 
   const syncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const loginNoticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const allocatingIdRef = useRef(false);
+
+  const isLoggedIn = Boolean(leadSession?.otpVerified);
+
+  const clearLoginNotice = useCallback(() => {
+    setLoginNotice(null);
+  }, []);
+
+  const requireLoginForCart = useCallback((): boolean => {
+    if (leadSession?.otpVerified) return true;
+    setLoginNotice(
+      "Please login first in the Availability section below/above before adding items to your cart.",
+    );
+    if (loginNoticeTimerRef.current) clearTimeout(loginNoticeTimerRef.current);
+    loginNoticeTimerRef.current = setTimeout(() => {
+      setLoginNotice(null);
+    }, 6000);
+    if (typeof document !== "undefined") {
+      const availEl = document.getElementById("availability");
+      if (availEl) {
+        availEl.scrollIntoView({ behavior: "auto", block: "start" });
+      } else {
+        router.push("/#availability");
+      }
+    }
+    return false;
+  }, [leadSession?.otpVerified, router]);
 
   // Hydrate saved cart & OTP session cleanly after mount
   useEffect(() => {
@@ -183,7 +221,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         if (raw) {
           const parsed = JSON.parse(raw) as Partial<PersistedCartState>;
           if (parsed.leadSession) setLeadSessionState(parsed.leadSession);
-          if (parsed.bookingId) setBookingId(parsed.bookingId);
+          const sessionVerified = Boolean(parsed.leadSession?.otpVerified);
+          if (parsed.bookingId && sessionVerified) setBookingId(parsed.bookingId);
           if (typeof parsed.guestCount === "number" && parsed.guestCount >= 1) {
             setGuestCountState(clampGuestCount(parsed.guestCount));
           }
@@ -191,27 +230,29 @@ export function CartProvider({ children }: { children: ReactNode }) {
           if (typeof parsed.specialRequests === "string") {
             setSpecialRequests(parsed.specialRequests);
           }
-          if (parsed.selectedDate) setSelectedDate(parsed.selectedDate);
-          if (parsed.selectedSlotId) setSelectedSlotId(parsed.selectedSlotId);
-          if (parsed.selectedPackageCode) {
-            setSelectedPackageCode(parsed.selectedPackageCode);
-          } else if (parsed.selectedSlotId) {
-            setSelectedPackageCode(parsed.selectedSlotId);
-          }
-          if (parsed.packageDSession) setPackageDSessionState(parsed.packageDSession);
-          setSelectedAcOption("with-ac");
-          if (typeof parsed.packageAdded === "boolean") setPackageAdded(parsed.packageAdded);
-          if (parsed.menuSelection) setMenuSelection(parsed.menuSelection);
-          if (parsed.breakfastChoice) setBreakfastChoice(parsed.breakfastChoice);
-          if (
-            parsed.menuOptionSelections &&
-            typeof parsed.menuOptionSelections === "object"
-          ) {
-            setMenuOptionSelectionsState(parsed.menuOptionSelections);
-          }
-          if (Array.isArray(parsed.cartAddOnIds)) setCartAddOnIds(parsed.cartAddOnIds);
-          if (parsed.addOnQuantities && typeof parsed.addOnQuantities === "object") {
-            setAddOnQuantities(parsed.addOnQuantities);
+          if (sessionVerified) {
+            if (parsed.selectedDate) setSelectedDate(parsed.selectedDate);
+            if (parsed.selectedSlotId) setSelectedSlotId(parsed.selectedSlotId);
+            if (parsed.selectedPackageCode) {
+              setSelectedPackageCode(parsed.selectedPackageCode);
+            } else if (parsed.selectedSlotId) {
+              setSelectedPackageCode(parsed.selectedSlotId);
+            }
+            if (parsed.packageDSession) setPackageDSessionState(parsed.packageDSession);
+            setSelectedAcOption("with-ac");
+            if (typeof parsed.packageAdded === "boolean") setPackageAdded(parsed.packageAdded);
+            if (parsed.menuSelection) setMenuSelectionState(parsed.menuSelection);
+            if (parsed.breakfastChoice) setBreakfastChoiceState(parsed.breakfastChoice);
+            if (
+              parsed.menuOptionSelections &&
+              typeof parsed.menuOptionSelections === "object"
+            ) {
+              setMenuOptionSelectionsState(parsed.menuOptionSelections);
+            }
+            if (Array.isArray(parsed.cartAddOnIds)) setCartAddOnIds(parsed.cartAddOnIds);
+            if (parsed.addOnQuantities && typeof parsed.addOnQuantities === "object") {
+              setAddOnQuantities(parsed.addOnQuantities);
+            }
           }
         }
       } catch {
@@ -299,6 +340,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const setLeadSession = useCallback((lead: PublicLeadProfile | null) => {
     setLeadSessionState(lead);
+    if (lead?.otpVerified) {
+      setLoginNotice(null);
+    }
     if (lead?.loginId) {
       setBookingId(lead.loginId);
     }
@@ -315,10 +359,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const logoutLead = useCallback(async () => {
     setLeadSessionState(null);
+    setBookingId(null);
     setAvailabilityChecked(false);
     setSlotStatuses([]);
     setSelectedDate("");
     setSelectedSlotId(null);
+    setSelectedPackageCode(null);
+    setPackageAdded(false);
+    setMenuSelectionState(null);
+    setBreakfastChoiceState(null);
+    setMenuOptionSelectionsState({});
+    setCartAddOnIds([]);
+    setAddOnQuantities({});
     try {
       await fetch("/api/auth/otp", {
         method: "POST",
@@ -330,8 +382,25 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const setMenuSelection = useCallback(
+    (menu: MealPlanName | null) => {
+      if (menu !== null && !requireLoginForCart()) return;
+      setMenuSelectionState(menu);
+    },
+    [requireLoginForCart],
+  );
+
+  const setBreakfastChoice = useCallback(
+    (choice: BreakfastChoice | null) => {
+      if (choice !== null && !requireLoginForCart()) return;
+      setBreakfastChoiceState(choice);
+    },
+    [requireLoginForCart],
+  );
+
   const setMenuOptionSelection = useCallback(
     (itemKey: string, choice: string | null) => {
+      if (choice !== null && !requireLoginForCart()) return;
       setMenuOptionSelectionsState((prev) => {
         if (!choice) {
           const next = { ...prev };
@@ -341,7 +410,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         return { ...prev, [itemKey]: choice };
       });
     },
-    [],
+    [requireLoginForCart],
   );
 
   const setPackageDSession = useCallback(
@@ -360,6 +429,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       acOption: AcOption = "with-ac",
       dSessionOverride?: PackageDSession,
     ) => {
+      if (!requireLoginForCart()) return;
       void acOption;
       const nextDSession = dSessionOverride ?? packageDSession;
       if (dSessionOverride) {
@@ -377,31 +447,29 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setPackageAdded(true);
 
       const allowedMenus = getAllowedMealPlansForSlot(packageOrSlot);
-      setMenuSelection((prev) => {
+      setMenuSelectionState((prev) => {
         if (packageOrSlot === "D") return null;
         if (prev && allowedMenus.includes(prev)) return prev;
         return allowedMenus[0] ?? null;
       });
       if (packageOrSlot === "B" || packageOrSlot === "D") {
-        setBreakfastChoice(null);
+        setBreakfastChoiceState(null);
       }
       setCartAddOnIds((prev) =>
         prev.filter((id) => {
           const item = addOns.find((a) => a.id === id);
-          if (item?.allowedPackages && !item.allowedPackages.includes(packageOrSlot)) {
-            return false;
+          if (item?.allowedPackages) {
+            return item.allowedPackages.includes(packageOrSlot);
           }
           if (item?.allowedSlots) {
-            if (packageOrSlot === "D") {
-              return item.allowedSlots.includes("A");
-            }
+            if (packageOrSlot === "D") return true;
             return item.allowedSlots.includes(packageOrSlot);
           }
           return true;
         }),
       );
     },
-    [packageDSession],
+    [packageDSession, requireLoginForCart],
   );
 
   const removePackageFromCart = useCallback(() => {
@@ -409,11 +477,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setSelectedPackageCode(null);
   }, []);
 
-  const toggleAddOnInCart = useCallback((id: string) => {
-    setCartAddOnIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    );
-  }, []);
+  const toggleAddOnInCart = useCallback(
+    (id: string) => {
+      if (!requireLoginForCart()) return;
+      setCartAddOnIds((prev) =>
+        prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+      );
+    },
+    [requireLoginForCart],
+  );
 
   const removeAddOnFromCart = useCallback((id: string) => {
     setCartAddOnIds((prev) => prev.filter((item) => item !== id));
@@ -468,8 +540,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setBookingId(null);
     setPackageAdded(false);
     setSelectedPackageCode(null);
-    setMenuSelection(null);
-    setBreakfastChoice(null);
+    setMenuSelectionState(null);
+    setBreakfastChoiceState(null);
     setMenuOptionSelectionsState({});
     setCartAddOnIds([]);
     setAddOnQuantities({});
@@ -611,15 +683,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
       });
   }, [hydrated, bookingId, cartItemCount, selectedDate]);
 
+  const leadLoginId = leadSession?.loginId;
+  const leadOtpVerified = Boolean(leadSession?.otpVerified);
+
   const syncLeadProgress = useCallback(
     async (explicitStatus?: "cart_active" | "payment_pending") => {
-      if (!leadSession?.otpVerified) return;
+      if (!leadOtpVerified || !leadLoginId) return;
       try {
         await fetch("/api/leads", {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            loginId: leadSession.loginId,
+            loginId: leadLoginId,
             bookingId: bookingId ?? undefined,
             occasion,
             guests: String(guestCount),
@@ -643,7 +718,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       }
     },
     [
-      leadSession,
+      leadOtpVerified,
+      leadLoginId,
       bookingId,
       occasion,
       guestCount,
@@ -663,15 +739,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
-    if (!hydrated || !leadSession?.otpVerified) return;
+    if (!hydrated || !leadOtpVerified) return;
     if (syncTimerRef.current) clearTimeout(syncTimerRef.current);
     syncTimerRef.current = setTimeout(() => {
       void syncLeadProgress();
-    }, 500);
+    }, 650);
     return () => {
       if (syncTimerRef.current) clearTimeout(syncTimerRef.current);
     };
-  }, [hydrated, leadSession?.otpVerified, syncLeadProgress]);
+  }, [hydrated, leadOtpVerified, syncLeadProgress]);
 
   const syncLeadStatus = useCallback(
     async (status: "cart_active" | "payment_pending") => {
@@ -682,64 +758,122 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const unifiedBookingId = leadSession?.loginId ?? bookingId;
 
-  const value: CartContextValue = {
-    leadSession,
-    setLeadSession,
-    logoutLead,
-    bookingId: unifiedBookingId,
-    guestCount,
-    setGuestCount,
-    occasion,
-    setOccasion,
-    specialRequests,
-    setSpecialRequests,
-    selectedDate,
-    setSelectedDate,
-    slotStatuses,
-    setSlotStatuses,
-    availabilityChecked,
-    setAvailabilityChecked,
-    selectedSlotId,
-    setSelectedSlotId,
-    selectedPackageCode,
-    packageDSession,
-    setPackageDSession,
-    selectedAcOption,
-    setSelectedAcOption,
-    packageAdded,
-    addPackageToCart,
-    removePackageFromCart,
-    menuSelection,
-    setMenuSelection,
-    breakfastChoice,
-    setBreakfastChoice,
-    menuOptionSelections,
-    setMenuOptionSelection,
-    cartAddOnIds,
-    addOnQuantities,
-    getAddOnQty,
-    setAddOnQty,
-    toggleAddOnInCart,
-    removeAddOnFromCart,
-    waterBottleQty,
-    setWaterBottleQty,
-    valetDriverQty,
-    setValetDriverQty,
-    cartOpen,
-    setCartOpen,
-    profileOpen,
-    setProfileOpen,
-    activePackageSummary,
-    resolvedCartAddOns,
-    packageBaseAmount,
-    addOnsBaseAmount,
-    subtotalBeforeGst,
-    gstAmount,
-    grandTotalWithGst,
-    cartItemCount,
-    clearCartItems,
-    syncLeadStatus,
-  };
+  const value = useMemo<CartContextValue>(
+    () => ({
+      leadSession,
+      setLeadSession,
+      logoutLead,
+      bookingId: unifiedBookingId,
+      guestCount,
+      setGuestCount,
+      occasion,
+      setOccasion,
+      specialRequests,
+      setSpecialRequests,
+      selectedDate,
+      setSelectedDate,
+      slotStatuses,
+      setSlotStatuses,
+      availabilityChecked,
+      setAvailabilityChecked,
+      selectedSlotId,
+      setSelectedSlotId,
+      selectedPackageCode,
+      packageDSession,
+      setPackageDSession,
+      selectedAcOption,
+      setSelectedAcOption,
+      packageAdded,
+      addPackageToCart,
+      removePackageFromCart,
+      menuSelection,
+      setMenuSelection,
+      breakfastChoice,
+      setBreakfastChoice,
+      menuOptionSelections,
+      setMenuOptionSelection,
+      cartAddOnIds,
+      addOnQuantities,
+      getAddOnQty,
+      setAddOnQty,
+      toggleAddOnInCart,
+      removeAddOnFromCart,
+      waterBottleQty,
+      setWaterBottleQty,
+      valetDriverQty,
+      setValetDriverQty,
+      cartOpen,
+      setCartOpen,
+      profileOpen,
+      setProfileOpen,
+      loginNotice,
+      clearLoginNotice,
+      isLoggedIn,
+      activePackageSummary,
+      resolvedCartAddOns,
+      packageBaseAmount,
+      addOnsBaseAmount,
+      subtotalBeforeGst,
+      gstAmount,
+      grandTotalWithGst,
+      cartItemCount,
+      clearCartItems,
+      syncLeadStatus,
+    }),
+    [
+      leadSession,
+      setLeadSession,
+      logoutLead,
+      unifiedBookingId,
+      guestCount,
+      setGuestCount,
+      occasion,
+      setOccasion,
+      specialRequests,
+      selectedDate,
+      slotStatuses,
+      selectedSlotId,
+      availabilityChecked,
+      selectedPackageCode,
+      packageDSession,
+      setPackageDSession,
+      selectedAcOption,
+      packageAdded,
+      addPackageToCart,
+      removePackageFromCart,
+      menuSelection,
+      setMenuSelection,
+      breakfastChoice,
+      setBreakfastChoice,
+      menuOptionSelections,
+      setMenuOptionSelection,
+      cartAddOnIds,
+      addOnQuantities,
+      getAddOnQty,
+      setAddOnQty,
+      toggleAddOnInCart,
+      removeAddOnFromCart,
+      waterBottleQty,
+      setWaterBottleQty,
+      valetDriverQty,
+      setValetDriverQty,
+      cartOpen,
+      profileOpen,
+      loginNotice,
+      clearLoginNotice,
+      isLoggedIn,
+      activePackageSummary,
+      resolvedCartAddOns,
+      packageBaseAmount,
+      addOnsBaseAmount,
+      subtotalBeforeGst,
+      gstAmount,
+      grandTotalWithGst,
+      cartItemCount,
+      clearCartItems,
+      syncLeadStatus,
+    ],
+  );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

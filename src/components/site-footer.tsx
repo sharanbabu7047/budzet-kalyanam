@@ -79,8 +79,16 @@ export function SiteFooter() {
               <li>Advance reservations confirmed upon inquiry</li>
               <li>
                 <Link
-                  href="/enquiries"
+                  href="/admin"
                   className="text-gold-soft underline hover:text-ivory"
+                >
+                  Admin Portal (Slot Controls &amp; DB)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/enquiries"
+                  className="text-ivory/80 underline hover:text-gold-soft"
                 >
                   Staff Lead &amp; Enquiry DB
                 </Link>
