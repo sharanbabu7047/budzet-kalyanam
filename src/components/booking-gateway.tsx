@@ -29,11 +29,13 @@ import {
   eventPackages,
   getAllowedMealPlansForSlot,
   getFoodAddOnsForSlot,
+  getMenuDetailsForAddOnId,
   getVenueAddOnsForOccasion,
   isCorporateOccasion,
   MAX_GUESTS,
   occasionOptions,
   PACKAGE_D_SESSIONS,
+  packageDFullMenuAddOns,
   site,
   type AddOnItem,
   type PackageCode,
@@ -168,11 +170,15 @@ export function BookingGateway() {
       const statuses = data.slotStatuses ?? [];
       setSlotStatuses(statuses);
       setAvailabilityChecked(true);
-      const firstGreen = statuses.find((s) => s.available);
-      if (firstGreen) {
-        setSelectedSlotId(firstGreen.id);
-      } else {
+      if (!packageAdded) {
         setSelectedSlotId(null);
+      } else if (activePackageCode !== "D" && selectedSlotId) {
+        const stillAvailable = statuses.some(
+          (s) => s.id === selectedSlotId && s.available,
+        );
+        if (!stillAvailable) {
+          setSelectedSlotId(null);
+        }
       }
     } catch {
       setAvailabilityError("Network error while checking availability.");
@@ -191,8 +197,8 @@ export function BookingGateway() {
       setBookingError("Please complete OTP login first.");
       return;
     }
-    if (!selectedDate || !activeSlotAvailable) {
-      setBookingError("Please select a green available slot before checkout.");
+    if (!selectedDate || !packageAdded || !activeSlotAvailable) {
+      setBookingError("Please click & select an available green slot/package before checkout.");
       return;
     }
     if (!allTermsAccepted) {
@@ -561,53 +567,134 @@ export function BookingGateway() {
                             </button>
                           </div>
                         )}
-                        <div className="grid gap-2.5 sm:grid-cols-3">
-                          {(packageAdded && selectedSlotId
-                            ? slotStatuses.filter((s) => s.id === selectedSlotId)
-                            : slotStatuses
-                          ).map((slot) => {
-                            const isChosen =
-                              slot.available && effectiveSlotId === slot.id;
-                            if (!slot.available) {
-                              return (
-                                <div
-                                  key={slot.id}
-                                  className="rounded-xl border border-red-400 bg-red-50 p-3 text-xs text-red-900"
-                                >
-                                  <div className="flex items-center justify-between font-bold">
-                                    <span>{slot.packageCode}</span>
-                                    <span className="inline-flex items-center gap-1 text-red-700">
-                                      <XCircle className="size-3.5" /> Red · Booked
-                                    </span>
-                                  </div>
-                                  <p className="mt-1">{slot.timing}</p>
-                                </div>
+                        {!(packageAdded && activePackageCode === "D") && (
+                          <div className="grid gap-2.5 sm:grid-cols-3">
+                            {(packageAdded && selectedSlotId
+                              ? slotStatuses.filter((s) => s.id === selectedSlotId)
+                              : slotStatuses
+                            ).map((slot) => {
+                              const isChosen = Boolean(
+                                packageAdded &&
+                                  slot.available &&
+                                  effectiveSlotId === slot.id &&
+                                  activePackageCode !== "D",
                               );
-                            }
-                            return (
-                              <button
-                                key={slot.id}
-                                type="button"
-                                onClick={() => {
-                                  setSelectedSlotId(slot.id);
-                                  addPackageToCart(slot.id, "with-ac");
-                                }}
-                                className={`rounded-xl border p-3 text-left text-xs transition ${isChosen
-                                  ? "border-green-700 bg-green-100 text-green-950 ring-2 ring-green-600/30"
-                                  : "border-green-500 bg-green-50 text-green-900 hover:bg-green-100"
-                                  }`}
-                              >
-                                <div className="flex items-center justify-between font-bold">
-                                  <span>{slot.packageCode}</span>
-                                  <span className="inline-flex items-center gap-1 text-green-700">
-                                    <Check className="size-3.5" /> Green · Open
-                                  </span>
-                                </div>
-                                <p className="mt-1">{slot.timing}</p>
-                              </button>
-                            );
-                          })}
-                        </div>
+                              if (!slot.available) {
+                                return (
+                                  <div
+                                    key={slot.id}
+                                    className="rounded-xl border border-red-400 bg-red-50 p-3 text-xs text-red-900"
+                                  >
+                                    <div className="flex items-center justify-between font-bold">
+                                      <span>{slot.packageCode}</span>
+                                      <span className="inline-flex items-center gap-1 text-red-700">
+                                        <XCircle className="size-3.5" /> Red · Booked
+                                      </span>
+                                    </div>
+                                    <p className="mt-1">{slot.timing}</p>
+                                  </div>
+                                );
+                              }
+                              return (
+                                <button
+                                  key={slot.id}
+                                  type="button"
+                                  onClick={() => {
+                                    setSelectedSlotId(slot.id);
+                                    addPackageToCart(slot.id, "with-ac");
+                                  }}
+                                  className={`rounded-xl border-2 p-3 text-left text-xs transition ${isChosen
+                                    ? "border-gold bg-forest text-ivory shadow-md ring-2 ring-gold/60"
+                                    : "border-green-400 bg-white text-green-950 hover:border-green-600 hover:bg-green-50/70"
+                                    }`}
+                                >
+                                  <div className="flex items-center justify-between gap-2 font-bold">
+                                    <span className={isChosen ? "text-gold" : "text-green-900"}>
+                                      {slot.packageCode}
+                                    </span>
+                                    {isChosen ? (
+                                      <span className="inline-flex items-center gap-1 rounded-full bg-gold px-2 py-0.5 text-[10px] font-extrabold text-forest-deep uppercase">
+                                        <Check className="size-3" /> Selected
+                                      </span>
+                                    ) : (
+                                      <span className="inline-flex items-center gap-1 rounded-full border border-green-500 bg-green-50 px-2 py-0.5 text-[10px] font-bold text-green-800 uppercase">
+                                        <span className="size-1.5 rounded-full bg-green-600" /> Available
+                                      </span>
+                                    )}
+                                  </div>
+                                  <p className={`mt-1 ${isChosen ? "text-gold-soft" : "text-green-900"}`}>
+                                    {slot.timing}
+                                  </p>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+
+                        {(!packageAdded || activePackageCode === "D") && (
+                          <div className="rounded-xl border border-gold/40 bg-ivory p-3 space-y-2">
+                            <p className="text-[11px] font-bold tracking-wider text-gold-deep uppercase">
+                              Package D · Hall Rent Only (8 Hrs ₹15,000 / 24 Hrs ₹30,000 + GST)
+                            </p>
+                            <div className="grid gap-2 sm:grid-cols-3">
+                              {(Object.keys(PACKAGE_D_SESSIONS) as PackageDSession[]).map(
+                                (sKey) => {
+                                  const sess = PACKAGE_D_SESSIONS[sKey];
+                                  const avail = slotStatuses.some(
+                                    (s) => s.id === sess.physicalSlotId && s.available,
+                                  );
+                                  const picked =
+                                    packageAdded &&
+                                    activePackageCode === "D" &&
+                                    packageDSession === sKey;
+                                  if (!avail) {
+                                    return (
+                                      <div
+                                        key={sKey}
+                                        className="rounded-lg border border-red-300 bg-red-50 p-2 text-[11px] text-red-900"
+                                      >
+                                        <span className="font-bold">{sess.shortLabel}</span> · Red
+                                      </div>
+                                    );
+                                  }
+                                  return (
+                                    <button
+                                      key={sKey}
+                                      type="button"
+                                      onClick={() =>
+                                        addPackageToCart("D", "with-ac", sKey)
+                                      }
+                                      className={`rounded-lg border-2 p-2.5 text-left text-[11px] transition ${
+                                        picked
+                                          ? "border-gold bg-forest text-ivory font-bold shadow-sm ring-2 ring-gold/60"
+                                          : "border-green-400 bg-white text-green-950 hover:border-green-600 hover:bg-green-50/70"
+                                      }`}
+                                    >
+                                      <div className="flex items-center justify-between gap-1 font-bold">
+                                        <span className={picked ? "text-gold" : "text-green-900"}>
+                                          {sess.shortLabel}
+                                        </span>
+                                        {picked ? (
+                                          <span className="rounded-full bg-gold px-1.5 py-0.5 text-[9px] font-extrabold text-forest-deep uppercase">
+                                            Selected ✓
+                                          </span>
+                                        ) : (
+                                          <span className="inline-flex items-center gap-1 rounded-full border border-green-500 bg-green-50 px-1.5 py-0.5 text-[9px] font-bold text-green-800 uppercase">
+                                            <span className="size-1.5 rounded-full bg-green-600" /> Open
+                                          </span>
+                                        )}
+                                      </div>
+                                      <div className="mt-1 flex items-center justify-between">
+                                        <span className="font-bold">{sess.displayPrice}</span>
+                                        <span className="text-[10px] opacity-85">{sess.timing}</span>
+                                      </div>
+                                    </button>
+                                  );
+                                },
+                              )}
+                            </div>
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
@@ -851,9 +938,45 @@ export function BookingGateway() {
                         {visibleVenueAddOns.map(renderAddOnCheckbox)}
                       </div>
                     </div>
+                    {activePackageCode === "D" && (
+                      <div className="rounded-2xl border border-gold/35 bg-cream/60 p-4 space-y-3">
+                        <p className="text-xs font-bold tracking-wider text-gold-deep uppercase">
+                          Full 4 Event Food Menus (Separate Package D Catering Add-Ons · Price TBA)
+                        </p>
+                        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+                          {packageDFullMenuAddOns.map(renderAddOnCheckbox)}
+                        </div>
+                        {packageDFullMenuAddOns
+                          .filter((m) => cartAddOnIds.includes(m.id))
+                          .map((m) => {
+                            const details = getMenuDetailsForAddOnId(m.id);
+                            if (!details) return null;
+                            return (
+                              <div
+                                key={m.id}
+                                className="rounded-xl border border-gold/35 bg-white p-3.5 text-xs space-y-2"
+                              >
+                                <p className="font-bold text-forest">
+                                  {details.menuName} — {details.items.length} Items:
+                                </p>
+                                <div className="flex flex-wrap gap-1.5">
+                                  {details.items.map((dish, idx) => (
+                                    <span
+                                      key={dish.name}
+                                      className="rounded-full border border-gold/25 bg-ivory px-2.5 py-0.5 text-[11px] font-medium text-forest"
+                                    >
+                                      {idx + 1}. {dish.name}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            );
+                          })}
+                      </div>
+                    )}
                     <div>
                       <p className="mb-2 text-xs font-bold tracking-wider text-gold-deep uppercase">
-                        Food Menu Add-Ons ({currentPkg.code})
+                        Food Item Add-Ons ({currentPkg.code})
                       </p>
                       <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                         {visibleFoodAddOns.map(renderAddOnCheckbox)}

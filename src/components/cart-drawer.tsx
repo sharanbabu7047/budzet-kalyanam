@@ -11,7 +11,7 @@ import {
   UtensilsCrossed,
   X,
 } from "lucide-react";
-import { formatInr, useCart } from "@/components/cart-provider";
+import { formatInr, getLeadGreeting, useCart } from "@/components/cart-provider";
 import { addOns, MAX_GUESTS } from "@/lib/site-data";
 
 export function CartDrawer() {
@@ -46,7 +46,7 @@ export function CartDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-[120] flex justify-end bg-black/50 backdrop-blur-xs"
+      className="fixed inset-0 z-[120] flex justify-end bg-black/60"
       role="dialog"
       aria-modal="true"
       aria-label="Booking Cart Drawer"
@@ -93,7 +93,7 @@ export function CartDrawer() {
             {leadSession?.otpVerified ? (
               <div className="space-y-1 text-forest">
                 <p className="font-bold">
-                  Logged in: {leadSession.name} ({leadSession.loginId})
+                  {getLeadGreeting(leadSession)} ({leadSession.loginId})
                 </p>
                 <p className="text-muted">Occasion: {occasion}</p>
                 {selectedDate ? (
