@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Flower2, Menu, Phone, ShoppingCart, User, X } from "lucide-react";
+import { ArrowUpRight, Menu, Phone, ShoppingCart, User, X } from "lucide-react";
 import { getLeadGreeting, useCart } from "@/components/cart-provider";
 import { navLinks, site } from "@/lib/site-data";
 import { containerClass } from "@/lib/ui";
@@ -129,15 +130,14 @@ export function SiteHeader() {
           onClick={() => setOpen(false)}
           aria-label={`${site.name} — home`}
         >
-          <span
-            className={`grid size-9 shrink-0 place-items-center rounded-full border transition-colors duration-500 ${
-              scrolled
-                ? "border-gold/60 text-gold-deep"
-                : "border-gold-soft/70 text-gold-soft"
-            }`}
-          >
-            <Flower2 className="size-4" strokeWidth={1.5} aria-hidden="true" />
-          </span>
+          <Image
+            src="/images/logo.png"
+            alt={`${site.name} Logo`}
+            width={44}
+            height={44}
+            priority
+            className="size-10 shrink-0 rounded-full object-contain shadow-sm ring-1 ring-gold/40 sm:size-11"
+          />
           <span className="leading-tight whitespace-nowrap">
             <span
               className={`font-display block text-base font-semibold tracking-wide transition-colors duration-500 sm:text-lg ${

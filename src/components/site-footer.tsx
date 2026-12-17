@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Flower2, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone, Shield } from "lucide-react";
 import { navLinks, site } from "@/lib/site-data";
 import { containerClass } from "@/lib/ui";
 
@@ -10,9 +11,13 @@ export function SiteFooter() {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-full border border-gold/50 text-gold-soft">
-                <Flower2 className="size-5" strokeWidth={1.4} aria-hidden="true" />
-              </span>
+              <Image
+                src="/images/logo.png"
+                alt={`${site.name} Logo`}
+                width={48}
+                height={48}
+                className="size-12 shrink-0 rounded-full object-contain shadow-sm ring-1 ring-gold/40"
+              />
               <div>
                 <p className="font-display text-lg font-semibold">{site.name}</p>
                 <p className="text-[11px] tracking-[0.24em] text-gold-soft uppercase">
@@ -75,24 +80,9 @@ export function SiteFooter() {
             </h3>
             <ul className="mt-5 space-y-2.5 text-sm text-ivory/75">
               <li>{site.cancellationPolicy}</li>
-              <li>Security Deposit: {site.securityDeposit}</li>
+              <li>Security Deposit: {site.securityDeposit} (No GST)</li>
+              <li>{site.cookingWater}</li>
               <li>Advance reservations confirmed upon inquiry</li>
-              <li>
-                <Link
-                  href="/admin"
-                  className="text-gold-soft underline hover:text-ivory"
-                >
-                  Admin Portal (Slot Controls &amp; DB)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/enquiries"
-                  className="text-ivory/80 underline hover:text-gold-soft"
-                >
-                  Staff Lead &amp; Enquiry DB
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -123,9 +113,19 @@ export function SiteFooter() {
           <p className="text-xs text-ivory/55">
             © {site.copyrightYear} {site.name}. All rights reserved.
           </p>
-          <p className="text-xs text-ivory/55">
-            Traditional South Indian Event &amp; Convention Venue · Korattur, Chennai
-          </p>
+          <div className="flex items-center gap-3">
+            <p className="text-xs text-ivory/55">
+              Traditional South Indian Event &amp; Convention Venue · Korattur, Chennai
+            </p>
+            <Link
+              href="/admin"
+              title="Admin Portal"
+              aria-label="Admin Portal"
+              className="grid size-7 shrink-0 place-items-center rounded-full border border-gold/25 bg-forest text-gold-soft/75 transition hover:border-gold hover:bg-gold hover:text-forest-deep"
+            >
+              <Shield className="size-3.5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
