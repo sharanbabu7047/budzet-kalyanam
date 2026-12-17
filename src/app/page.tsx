@@ -32,6 +32,7 @@ const structuredData = {
       alternateName: "Budzet Kalyanam",
       description: site.description,
       url: SITE_URL,
+      logo: `${SITE_URL}/images/logo.png`,
       hasMap: site.mapsUrl,
       telephone: "+91-7845374747",
       email: site.email,
